@@ -104,6 +104,7 @@ export default defineConfig({
   themeConfig: {
     nav: [
       { text: 'Research', link: '/' },
+      { text: 'Projects', link: '/projects/health-consultant-graphrag' },
       { text: 'Contact', link: '/contact' }
     ],
 
