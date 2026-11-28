@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://maoya.me/sitemap.xml
+Sitemap: https://leaf.name/sitemap.xml
+# LLMs Index: https://leaf.name/llms.txt

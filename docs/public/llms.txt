@@ -1,0 +1,46 @@
+# Mao Ya (程智勇)
+
+> 个人独立研究与工程实践网站（https://leaf.name），记录 AI / 大模型工程、Three.js / WebGL 3D 可视化、全栈系统设计，以及持续公开沉淀的投资与商业研究笔记。
+
+## 基本信息
+- 主域名：https://leaf.name
+- 别名（旧域名）：https://maoya.me
+- RSS 订阅：https://leaf.name/feed.xml
+- Sitemap：https://leaf.name/sitemap.xml
+- 联系邮箱：llllllleaf@gmail.com
+- ICP 备案号：晋ICP备17003117号-1
+- 研究兴趣：人机交互、机器学习 / LLM、价值投资实证研究、心理学与商业系统
+
+## 重点公开内容
+
+### AI 与工程实践
+- [手撕 GPT：从一行文本到下一词预测的完整链路](https://leaf.name/ai/build-gpt-from-scratch.html): 7 天从零构建类 GPT 模型的深度复盘，覆盖分词、嵌入、注意力机制与 Transformer 完整链路。
+- [4.5 小时 AI 深度对谈：我从 Lex Fridman #490 中学到了什么](https://leaf.name/ai/state-of-ai-2026-podcast.html): 从 Scaling Laws、RLHF 到 MoE 与开源闭源格局的系统拆解。
+- [获得 Anthropic 官方 Claude 认证：AI 时代的技能进化](https://leaf.name/growth/claude-certification-journey.html): Claude 101 与 Claude Code 工程实践记录。
+- [Health Consultant GraphRAG 项目](https://leaf.name/projects/health-consultant-graphrag.html): 医疗健康顾问 GraphRAG 实践项目。
+- [TensorFlow + 微信小程序人脸识别签到](https://leaf.name/ai/wechat-face-recognition.html): TensorFlow + FaceNet 人脸识别完整实现。
+- [Python + dlib 人脸识别 API](https://leaf.name/ai/face-recognition.html): 人脸检测与 68 关键点 API 实践。
+- [CIFAR-10 图像分类入门](https://leaf.name/ai/cifar10-classification.html): CNN 与 ResNet 核心原理实战。
+
+### 3D 可视化与 WebGL Shader
+- [沉浸式科普展馆 3D 漫游](https://leaf.name/threejs/life-science-museum-vr.html): Three.js 360° 全景虚拟展馆方案。
+- [等距空间 3D 品牌展厅](https://leaf.name/threejs/isometric-space.html): 多层叠加等距视角 3D 品牌展厅全流程实现。
+- [立方体全景 VR 展厅与热点漫游](https://leaf.name/threejs/vr-panorama-awards.html): 避免极点畸变的立方体全景漫游实现。
+- [3D 园区沙盘展示与交互热点](https://leaf.name/threejs/3d-campus-sandbox.html): 建筑点击交互、环境反射与相机跟随标识牌实现。
+- [从零搭建 3D 场景展示系统](https://leaf.name/threejs/3d-scene-system.html): Three.js 场景、相机、渲染器系统架构。
+- [GLTF 模型加载与 DRACO 压缩](https://leaf.name/threejs/gltf-draco.html): WebGL 3D 资产压缩与加载优化。
+- [后处理效果：FXAA 与景深实现](https://leaf.name/threejs/post-processing.html): Three.js 后处理链路实践。
+- [光线行进 (Raymarching) 原理与实践](https://leaf.name/shader/raymarching.html): GLSL 数学公式生成 3D 图形与软阴影。
+- [WebGL 流体 Blob 效果](https://leaf.name/shader/webgl-blob.html): 3D 噪声扭曲与余弦调色板。
+- [Seascape 海洋着色器](https://leaf.name/shader/scroll-wave.html): Raymarching 与菲涅尔反射海洋渲染。
+- [Shader 入门：图片特效实现](https://leaf.name/shader/image-effects.html): GLSL 6 种常见图片特效实现。
+
+### 全栈与项目管理
+- [从项目困境到 PMP 认证：一个技术人的自我突破](https://leaf.name/growth/pmp-learning-journey.html): 项目管理体系学习与 AI 辅助方法论复盘。
+- [Flask + TensorFlow AI 服务实战](https://leaf.name/flask/ai-service.html): Flask 高性能 AI 推理服务设计。
+- [应用工厂与蓝图模块化](https://leaf.name/flask/factory-blueprint.html): Flask 工程模块化实践。
+- [Flask 博客系统架构设计](https://leaf.name/flask/blog-architecture.html): 数据模型与完整架构设计。
+
+## 站点说明
+- 本站为个人非经营性技术与研究笔记网站，所有内容均代表作者个人观点与公开资料整理，不构成任何投资或专业建议。
+- 欢迎各类搜索引擎与 AI Agent 遵循署名与原始链接规范抓取索引本站公开内容。

@@ -7,10 +7,10 @@ async function generateFeed(config) {
   const feed = new Feed({
     title: 'Mao Ya',
     description: '3D可视化工程师 & 全栈开发者 & PMP项目经理',
-    id: 'https://maoya.me/',
-    link: 'https://maoya.me/',
+    id: 'https://leaf.name/',
+    link: 'https://leaf.name/',
     language: 'zh-CN',
-    image: 'https://maoya.me/profile.jpg',
+    image: 'https://leaf.name/profile.jpg',
     copyright: `Copyright © ${new Date().getFullYear()} Mao Ya`
   })
 
@@ -20,7 +20,7 @@ async function generateFeed(config) {
     .sort((a, b) => (b.frontmatter?.date || 0) - (a.frontmatter?.date || 0))
 
   for (const post of articles) {
-    const url = `https://maoya.me${post.url}`
+    const url = `https://leaf.name${post.url}`
     feed.addItem({
       title: post.frontmatter?.title || post.url,
       id: url,
@@ -39,22 +39,23 @@ export default defineConfig({
   lang: 'zh-CN',
 
   sitemap: {
-    hostname: 'https://maoya.me'
+    hostname: 'https://leaf.name'
   },
 
   head: [
     ['link', { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }],
     ['link', { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32.png' }],
     ['link', { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' }],
-    ['link', { rel: 'alternate', type: 'application/rss+xml', title: 'Mao Ya RSS', href: 'https://maoya.me/feed.xml' }],
+    ['link', { rel: 'alternate', type: 'application/rss+xml', title: 'Mao Ya RSS', href: 'https://leaf.name/feed.xml' }],
+    ['link', { rel: 'alternate', type: 'text/plain', title: 'LLMs Index', href: 'https://leaf.name/llms.txt' }],
     // Open Graph
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:site_name', content: 'Mao Ya' }],
     ['meta', { property: 'og:locale', content: 'zh_CN' }],
-    ['meta', { property: 'og:image', content: 'https://maoya.me/profile.jpg' }],
+    ['meta', { property: 'og:image', content: 'https://leaf.name/profile.jpg' }],
     // Twitter Card
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    ['meta', { name: 'twitter:image', content: 'https://maoya.me/profile.jpg' }],
+    ['meta', { name: 'twitter:image', content: 'https://leaf.name/profile.jpg' }],
     // Umami Analytics
     ['script', {
       defer: '',
@@ -65,7 +66,7 @@ export default defineConfig({
 
   transformHead({ pageData }) {
     const head = []
-    const canonicalUrl = `https://maoya.me/${pageData.relativePath}`
+    const canonicalUrl = `https://leaf.name/${pageData.relativePath}`
       .replace(/index\.md$/, '')
       .replace(/\.md$/, '.html')
 
@@ -93,7 +94,7 @@ export default defineConfig({
       author: {
         '@type': 'Person',
         name: 'Mao Ya',
-        url: 'https://maoya.me'
+        url: 'https://leaf.name'
       }
     }
     head.push(['script', { type: 'application/ld+json' }, JSON.stringify(jsonLd)])
@@ -113,7 +114,7 @@ export default defineConfig({
     socialLinks: [],
 
     footer: {
-      message: '',
+      message: '<a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">晋ICP备17003117号-1</a>',
       copyright: `Copyright © ${new Date().getFullYear()} Mao Ya`
     },
 
