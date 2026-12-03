@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /preview/
 
 Sitemap: https://leaf.name/sitemap.xml
 # LLMs Index: https://leaf.name/llms.txt

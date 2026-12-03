@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2318181B'/><text x='16' y='22' text-anchor='middle' font-size='16' fill='white' font-family='sans-serif'>图</text></svg>" />
+<title>《高能量·宏观漫谈》全景大图 · 5期 (#110–#114)</title>
+<style>
+  :root {
+    --bg: #F6F6F3;
+    --surface: #FFFFFF;
+    --surface-subtle: #FAFAF8;
+    --border: #E5E5E0;
+    --border-strong: #CFCFC8;
+    --text: #18181B;
+    --text-muted: #52525B;
+    --text-faint: #8A8A93;
+    --accent: #1D4ED8;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 6px 20px rgba(0,0,0,0.08);
+    --radius: 10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  /* 顶部主导航 */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(246, 246, 243, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 24px;
+  }
+  .topbar-inner {
+    max-width: 1720px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #18181B;
+    color: #FFFFFF;
+  }
+  .brand-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+  .brand-sub {
+    font-size: 12px;
+    color: var(--text-faint);
+  }
+
+  /* 主视图切换 Tab */
+  .view-tabs {
+    display: inline-flex;
+    background: #EAEAE5;
+    padding: 3px;
+    border-radius: 9px;
+    gap: 2px;
+  }
+  .view-tab {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    padding: 5px 14px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .view-tab:hover { color: var(--text); }
+  .view-tab.active {
+    background: #FFFFFF;
+    color: var(--text);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .search-input {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12px;
+    width: 210px;
+    color: var(--text);
+    outline: none;
+  }
+  .search-input:focus { border-color: #18181B; }
+  .btn-ghost {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .btn-ghost:hover { border-color: var(--border-strong); color: var(--text); }
+  .btn-ghost.active { background: #18181B; color: #FFFFFF; border-color: #18181B; }
+
+  /* 子工具栏 */
+  .subbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 24px;
+  }
+  .subbar-inner {
+    max-width: 1720px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .pill-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .sub-hint {
+    font-size: 11.5px;
+    color: var(--text-faint);
+  }
+
+  /* 视图容器 */
+  .view-section { display: none; }
+  .view-section.active { display: block; }
+  .page-wrap {
+    max-width: 1720px;
+    margin: 0 auto;
+    padding: 16px 24px 60px;
+  }
+
+  /* ================= 视图 1：时间轴 × 主题泳道大图 ================= */
+  .atlas-scroll {
+    overflow-x: auto;
+    padding-bottom: 12px;
+  }
+  .atlas-grid {
+    display: grid;
+    grid-template-columns: 158px repeat(var(--ep-count, 5), minmax(265px, 1fr));
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    min-width: 1180px;
+  }
+
+  /* 左上角角标 & 顶部期数时间轴头 */
+  .atlas-corner {
+    background: var(--surface-subtle);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .atlas-corner-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-faint);
+    letter-spacing: 0.4px;
+  }
+  .atlas-corner-stats {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 6px;
+    line-height: 1.6;
+  }
+
+  .ep-col-head {
+    background: var(--surface-subtle);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 13px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 7px;
+    position: relative;
+  }
+  .ep-col-head:last-child { border-right: none; }
+  .ep-col-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .ep-num-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: #18181B;
+    color: #FFFFFF;
+  }
+  .ep-date {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-faint);
+    font-variant-numeric: tabular-nums;
+  }
+  .ep-col-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.35;
+  }
+  .ep-col-thesis {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .ep-col-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding-top: 4px;
+    border-top: 1px dashed var(--border);
+  }
+  .src-mix {
+    font-size: 10.5px;
+    color: var(--text-faint);
+    display: flex;
+    gap: 6px;
+  }
+  .open-single-btn {
+    border: 1px solid var(--border);
+    background: #FFFFFF;
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .open-single-btn:hover { background: #18181B; color: #FFFFFF; border-color: #18181B; }
+
+  /* 泳道行标签 */
+  .lane-label {
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 12px;
+    background: var(--lane-bg, #FAFAF8);
+    border-left: 4px solid var(--lane-color, #64748B);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 6px;
+  }
+  .lane-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--lane-color, var(--text));
+  }
+  .lane-count {
+    font-size: 11px;
+    color: var(--text-faint);
+  }
+  .lane-focus-btn {
+    align-self: flex-start;
+    margin-top: 4px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.85);
+    color: var(--text-muted);
+    font-size: 10.5px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .lane-focus-btn:hover, .lane-focus-btn.active {
+    background: var(--lane-color);
+    color: #FFFFFF;
+    border-color: var(--lane-color);
+  }
+
+  /* 泳道单元格 */
+  .lane-cell {
+    position: relative;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: #FFFFFF;
+    min-height: 120px;
+  }
+  .lane-cell::before {
+    /* 泳道横向演进轨道线 */
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 26px;
+    height: 2px;
+    background: var(--lane-color, #CBD5E1);
+    opacity: 0.14;
+    pointer-events: none;
+  }
+  .lane-cell.last-col { border-right: none; }
+  .lane-cell.empty-cell {
+    background: repeating-linear-gradient(
+      -45deg,
+      #FCFCFA,
+      #FCFCFA 6px,
+      #F7F7F4 6px,
+      #F7F7F4 12px
+    );
+    align-items: center;
+    justify-content: center;
+  }
+  .empty-dot {
+    font-size: 11px;
+    color: #C4C4CC;
+  }
+
+  /* 泳道内精简卡片 */
+  .mini-card {
+    position: relative;
+    z-index: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--lane-color, #64748B);
+    border-radius: 8px;
+    padding: 8px 9px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+  .mini-card:hover {
+    border-color: var(--border-strong);
+    border-left-color: var(--lane-color, #64748B);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+  }
+  .mini-card.dimmed { opacity: 0.16; }
+  .mini-card.matched {
+    box-shadow: 0 0 0 2px #1D4ED8, 0 4px 14px rgba(29, 78, 216, 0.15);
+    opacity: 1;
+  }
+  .mini-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    margin-bottom: 4px;
+  }
+  .mini-badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--bg);
+    color: var(--text-muted);
+  }
+  .mb-public { background: #ECFDF5; color: #047857; }
+  .mb-team { background: #FEF3C7; color: #B45309; }
+  .mb-private { background: #FFEDD5; color: #C2410C; }
+  .mb-bet { background: #FEF2F2; color: #B91C1C; }
+  .mb-books { background: #F5F3FF; color: #6D28D9; }
+  .mb-axioms { background: #EEF2FF; color: #4338CA; }
+  .mb-splice { background: #FFFBEB; color: #B45309; }
+
+  .mini-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.36;
+    margin-bottom: 3px;
+  }
+  .mini-sum {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.42;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .mini-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    margin-top: 5px;
+  }
+  .mini-tag {
+    font-size: 10px;
+    color: var(--text-faint);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    padding: 0 5px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .mini-tag:hover { border-color: #18181B; color: var(--text); }
+  .mini-tag.active { background: #1D4ED8; color: #FFFFFF; border-color: #1D4ED8; }
+
+  /* 高频共振标签条 */
+  .resonance-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+    padding: 8px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+  }
+  .res-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-faint);
+    margin-right: 4px;
+  }
+  .res-chip {
+    font-size: 11.5px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-subtle);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .res-chip:hover { border-color: #18181B; color: var(--text); }
+  .res-chip.active { background: #1D4ED8; color: #FFFFFF; border-color: #1D4ED8; }
+
+  /* ================= 视图 2：单期 4 列因果流图 ================= */
+  .single-ep-header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3.5px solid #18181B;
+    border-radius: 9px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .timeline-strip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    margin-bottom: 16px;
+  }
+  .timeline-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .timeline-label { font-size: 11px; font-weight: 700; color: var(--text-faint); }
+  .timeline-track {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
+  }
+  .t-node {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 9px;
+    cursor: pointer;
+    text-align: left;
+  }
+  .t-node.phase-present { background: #18181B; border-color: #18181B; color: #FFFFFF; }
+  .t-node.phase-present .t-sub { color: #D4D4D8; }
+  .t-node.phase-future { border-style: dashed; border-color: #D97706; background: #FFFDF7; }
+  .t-node.active { box-shadow: 0 0 0 2px #1D4ED8; border-color: #1D4ED8; }
+  .t-date { font-size: 11.5px; font-weight: 700; }
+  .t-sub { font-size: 11px; color: var(--text-faint); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .board-wrap { position: relative; }
+  .edges-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+    overflow: visible;
+  }
+  .edge-path { fill: none; stroke: #94A3B8; stroke-width: 1.3; opacity: 0.24; transition: opacity 0.16s ease, stroke-width 0.16s ease; }
+  .edge-path.dimmed { opacity: 0.05; }
+  .edge-path.highlighted { opacity: 0.92; stroke-width: 2.2; }
+  .edge-label-bg { fill: #FFFFFF; stroke: #E2E8F0; stroke-width: 1; rx: 4; ry: 4; opacity: 0; }
+  .edge-label-text { font-size: 10px; fill: #334155; font-weight: 600; text-anchor: middle; dominant-baseline: central; opacity: 0; }
+  .edge-label-group.visible .edge-label-bg, .edge-label-group.visible .edge-label-text { opacity: 0.96; }
+
+  .columns {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 50px;
+    align-items: start;
+  }
+  .col { display: flex; flex-direction: column; gap: 11px; }
+  .col-header {
+    padding: 0 2px 6px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+  }
+  .col-title { font-size: 12.5px; font-weight: 700; }
+  .col-sub { font-size: 11px; color: var(--text-faint); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3.5px solid var(--bucket-color, #64748B);
+    border-radius: var(--radius);
+    padding: 10px 12px 9px;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transition: opacity 0.16s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .card:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
+  .card.dimmed { opacity: 0.18; }
+  .card.highlighted { opacity: 1; }
+  .card.selected { box-shadow: 0 0 0 2px var(--bucket-color, #18181B), 0 8px 22px rgba(15,23,42,0.12); opacity: 1; }
+  .card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 5px; }
+  .card-title { font-size: 13px; font-weight: 700; line-height: 1.38; margin-bottom: 4px; }
+  .card-summary {
+    font-size: 12px; color: var(--text-muted); line-height: 1.48;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .card-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 7px; gap: 6px; }
+  .prov-badge { font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 4px; flex-shrink: 0; }
+  .prov-src { background: #F1F5F9; color: #334155; }
+  .prov-inf { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
+
+  /* ================= 视图 3：跨期聚合账本 ================= */
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .kpi-label { font-size: 11px; color: var(--text-faint); font-weight: 600; }
+  .kpi-val { font-size: 22px; font-weight: 800; color: var(--text); margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .kpi-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  .ledger-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .ledger-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  .ledger-table th, .ledger-table td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .ledger-table th {
+    background: var(--surface-subtle);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-faint);
+  }
+  .ledger-table tr:hover td { background: #FAFAF8; cursor: pointer; }
+
+  /* 右侧原文溯源抽屉 */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(24, 24, 27, 0.18);
+    z-index: 60;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease;
+  }
+  .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+  .drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(480px, 92vw);
+    height: 100vh;
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    box-shadow: -12px 0 36px rgba(0, 0, 0, 0.12);
+    z-index: 70;
+    transform: translateX(100%);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    flex-direction: column;
+  }
+  .drawer.open { transform: translateX(0); }
+  .drawer-head {
+    padding: 16px 20px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .drawer-close {
+    border: 1px solid var(--border);
+    background: var(--surface-subtle);
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  .drawer-body {
+    padding: 16px 20px 28px;
+    overflow-y: auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  .drawer-sec-title { font-size: 11px; font-weight: 700; color: var(--text-faint); margin-bottom: 6px; }
+  .drawer-summary {
+    font-size: 13px;
+    line-height: 1.65;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 13px;
+  }
+  .quote-item {
+    border: 1px solid var(--border);
+    border-left: 3px solid #94A3B8;
+    border-radius: 7px;
+    padding: 9px 11px;
+    margin-bottom: 8px;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .quote-item.playing {
+    background: #EFF6FF;
+    border-color: #93C5FD;
+  }
+  .quote-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+  .quote-play-btn {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: #1D4ED8;
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    padding: 2px 8px;
+    border-radius: 5px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.14s ease;
+  }
+  .quote-play-btn:hover { background: #1D4ED8; color: #FFFFFF; border-color: #1D4ED8; }
+  .quote-ext-link {
+    font-size: 11px;
+    color: var(--text-faint);
+    text-decoration: none;
+    padding: 1px 6px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+  }
+  .quote-ext-link:hover { color: var(--text); border-color: var(--border); background: var(--surface-subtle); }
+  .quote-text { font-size: 12.5px; color: var(--text-muted); line-height: 1.6; }
+
+  /* 悬浮原声秒播条 */
+  .audio-dock {
+    position: fixed;
+    right: 20px;
+    bottom: 18px;
+    z-index: 90;
+    width: min(440px, calc(100vw - 32px));
+    background: rgba(24, 24, 27, 0.95);
+    color: #FFFFFF;
+    border-radius: 12px;
+    padding: 10px 13px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.28);
+    backdrop-filter: blur(12px);
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .audio-dock.open { display: flex; }
+  .audio-dock-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11.5px;
+  }
+  .audio-dock-title {
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .audio-dock-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .audio-mini-btn {
+    border: 1px solid rgba(255,255,255,0.22);
+    background: rgba(255,255,255,0.08);
+    color: #E4E4E7;
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .audio-mini-btn:hover { background: rgba(255,255,255,0.2); color: #FFFFFF; }
+  .audio-dock audio {
+    width: 100%;
+    height: 32px;
+    outline: none;
+  }
+  .link-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .link-chip {
+    font-size: 11.5px;
+    padding: 4px 9px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface-subtle);
+    cursor: pointer;
+  }
+  .link-chip:hover { border-color: #18181B; background: #FFFFFF; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-badge" id="brandBadge"></span>
+      <span class="brand-title">《高能量·宏观漫谈》认知全景大图</span>
+      <span class="brand-sub" id="brandSub"></span>
+    </div>
+
+    <div class="view-tabs" id="mainTabs">
+      <button class="view-tab active" data-view="atlas">1. 时间轴 × 泳道大图</button>
+      <button class="view-tab" data-view="single">2. 单期因果流图</button>
+      <button class="view-tab" data-view="ledger">3. 跨期聚合账本 (2.2–2.6)</button>
+    </div>
+
+    <div class="search-box">
+      <input class="search-input" id="searchInput" type="search" placeholder="搜关键词跨期高亮（如 黄金 / AI / 地产）" />
+      <button class="btn-ghost" id="globalResetBtn">重置</button>
+    </div>
+  </div>
+</header>
+
+<!-- 视图 1：时间轴 × 主题泳道大图 -->
+<section class="view-section active" id="view-atlas">
+  <div class="subbar">
+    <div class="subbar-inner">
+      <div class="pill-group" id="atlasFilters">
+        <button class="btn-ghost active" data-af="core">核心演进（加工+押注）</button>
+        <button class="btn-ghost" data-af="all">全部节点</button>
+        <button class="btn-ghost" data-af="sources">2.2 信源渠道</button>
+        <button class="btn-ghost" data-af="splice">2.3 拼接与历史</button>
+        <button class="btn-ghost" data-af="books">2.6 书架与公理</button>
+        <button class="btn-ghost" data-af="bets">押注与校准</button>
+      </div>
+      <span class="sub-hint">横向看 5 期演进 · 点卡片看逐字稿原话 · 点标签跨期共振高亮</span>
+    </div>
+  </div>
+  <div class="page-wrap">
+    <div class="resonance-bar" id="resonanceBar"></div>
+    <div class="atlas-scroll">
+      <div class="atlas-grid" id="atlasGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 视图 2：单期 4 列因果流图 -->
+<section class="view-section" id="view-single">
+  <div class="subbar">
+    <div class="subbar-inner">
+      <div class="pill-group" id="epSwitcher"></div>
+      <div class="pill-group" id="singleFilters">
+        <button class="btn-ghost active" data-sf="all">全部脉络</button>
+        <button class="btn-ghost" data-sf="sources">信源</button>
+        <button class="btn-ghost" data-sf="splice">拼接/历史</button>
+        <button class="btn-ghost" data-sf="books">书架/公理</button>
+        <button class="btn-ghost" data-sf="bets">押注/校准</button>
+      </div>
+    </div>
+  </div>
+  <div class="page-wrap">
+    <div class="single-ep-header" id="singleEpHeader"></div>
+    <section class="timeline-strip">
+      <div class="timeline-head">
+        <span class="timeline-label">本期时间跨度（历史对照 ← 录制锚点 → 未来验证窗）· 点击筛选</span>
+      </div>
+      <div class="timeline-track" id="singleTimeline"></div>
+    </section>
+    <section class="board-wrap" id="singleBoardWrap">
+      <svg class="edges-svg" id="singleSvg"></svg>
+      <div class="columns" id="singleColumns"></div>
+    </section>
+  </div>
+</section>
+
+<!-- 视图 3：跨期聚合账本 -->
+<section class="view-section" id="view-ledger">
+  <div class="subbar">
+    <div class="subbar-inner">
+      <div class="pill-group" id="ledgerTabs">
+        <button class="btn-ghost active" data-lt="sources">2.2 跨期信源地图</button>
+        <button class="btn-ghost" data-lt="splice">2.3 拼接与历史类比库</button>
+        <button class="btn-ghost" data-lt="books">2.6 书架与底层公理</button>
+        <button class="btn-ghost" data-lt="bets">市场实验 · 押注总账</button>
+        <button class="btn-ghost" data-lt="calibration">2.4/2.5 盲区与自我校准</button>
+      </div>
+      <span class="sub-hint">同一份 JSON 自动跨期聚合 · 点击任意行弹出原话抽屉</span>
+    </div>
+  </div>
+  <div class="page-wrap">
+    <div class="kpi-row" id="kpiRow"></div>
+    <div class="ledger-panel" id="ledgerPanel"></div>
+  </div>
+</section>
+
+<!-- 全局右侧原文溯源抽屉 -->
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <div>
+      <div id="drawerMeta" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px;"></div>
+      <h2 id="drawerTitle" style="font-size:15.5px;line-height:1.4;"></h2>
+    </div>
+    <button class="drawer-close" id="drawerClose" title="关闭 (ESC)">×</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<script>
+const EPISODES = [{"schema_version": "1.0", "episode": {"id": "ep110", "macro_num": 110, "vol": "Vol.234", "title": "全球流动性的困境与中国五类经济主体的金融结构转型（9.2录制）", "recorded_date": "2026-09-02", "published_date": "2026-09-07", "duration_min": 87.2, "transcript_file": "transcripts/2026-09-07_宏观漫谈110.txt", "one_line_thesis": "全球流动性已现见顶征兆（港股新股破发 × 发达债市齐抛 × 美债/股市/AI私募信贷三方抢万亿 × 英伟达启“以租代买”与现金流腰斩），而中国则借四年特殊周期促成五类经济主体转向直接融资，并以现房新政、贴息化债与险资长钱转换器重构居民资产负债表与 A 股慢牛筹码。", "audio_url": "https://media.xyzcdn.net/62c6ae08c4eaa82b112b9c84/lhNq7GZmGP9XILd_T-RQR4e4E-4A.m4a", "xyz_episode_url": "https://www.xiaoyuzhoufm.com/episode/6a9e786ea0210c197dced93c", "apple_url": "https://podcasts.apple.com/us/podcast/vol-234-%E5%AE%8F%E8%A7%82%E6%BC%AB%E8%B0%88110-%E5%85%A8%E7%90%83%E6%B5%81%E5%8A%A8%E6%80%A7%E7%9A%84%E5%9B%B0%E5%A2%83%E4%B8%8E%E4%B8%AD%E5%9B%BD%E4%BA%94%E7%B1%BB%E7%BB%8F%E6%B5%8E%E4%B8%BB%E4%BD%93%E7%9A%84%E9%87%91%E8%9E%8D%E7%BB%93%E6%9E%84%E8%BD%AC%E5%9E%8B-9-2%E5%BD%95%E5%88%B6/id1635271946?i=1000788262181&uo=4"}, "buckets": [{"id": "liquidity", "name": "美元流动性周期", "color": "#2563EB", "bg": "#EFF6FF"}, {"id": "politics", "name": "政治周期与地缘", "color": "#7C3AED", "bg": "#F5F3FF"}, {"id": "industry_fin", "name": "AI 产业与金融杠杆", "color": "#D97706", "bg": "#FFFBEB"}, {"id": "china_macro", "name": "中国宏观与资产重配", "color": "#059669", "bg": "#ECFDF5"}, {"id": "noise_filter", "name": "筛噪与边界校准", "color": "#64748B", "bg": "#F1F5F9"}], "time_anchors": [{"id": "t_hist_71", "label": "1971–1982", "sub": "美元脱锚 · 滞胀 · 沃尔克纪律", "phase": "past", "node_ids": ["M2", "M3", "M4"]}, {"id": "t_hist_00", "label": "1999–2001", "sub": "思科以租代买 · AMC剥离 · 中国入世", "phase": "past", "node_ids": ["M2", "M4", "O1"]}, {"id": "t_hist_08", "label": "2008–2020", "sub": "三年半QE → 7月无上限 · 一次半泡沫", "phase": "past", "node_ids": ["F2", "M2", "O2"]}, {"id": "t_hist_22", "label": "2022–2026 H1", "sub": "四年特殊周期 · 五类主体转向 · 50万亿定存", "phase": "past", "node_ids": ["I5", "F3", "F4", "O4"]}, {"id": "t_now", "label": "2026-09-02", "sub": "本期录制锚点", "phase": "present", "node_ids": ["I1", "I2", "I3", "I4", "I5", "I6", "F0", "F1", "O3", "O5"]}, {"id": "t_fut_q3", "label": "2026 Q3–2027 Q1", "sub": "AI三季报验真 · 英伟达右侧窗口", "phase": "future", "node_ids": ["F3", "O1", "O3"]}, {"id": "t_fut_27", "label": "2027-01", "sub": "保险资产负债匹配新规实施 · 定存到期潮", "phase": "future", "node_ids": ["I3", "M1", "O4"]}, {"id": "t_fut_long", "label": "长期（数轮周期）", "sub": "泡沫出清 vs 全球滞胀 · 居民资产十年大转移", "phase": "future", "node_ids": ["I6", "O2", "O4"]}], "nodes": [{"id": "I1", "col": 1, "type": "input", "source_kind": "public", "source_kind_label": "公开市场与宏观会议", "bucket": "liquidity", "title": "发达债市齐抛 × 美股超70万亿 × G20/杰克逊霍尔", "summary": "欧美日韩英主要发达经济体债券遭抛售、收益率飙升（连美短债齐升），全球股市利好难涨；美股总市值超 70 万亿美元（超 29 万亿 GDP 的 2.3 倍）；G20 财长行长会与杰克逊霍尔央行年会密集表态维护美元强势预期。", "provenance": "源", "tags": ["全球债市抛售", "美股市值GDP比", "杰克逊霍尔", "G20"], "quotes": [{"ts": "07:21", "text": "你看过去几天的新闻，说欧美日韩英全球主要发达经济体的债券都出了问题，收益率都飙升……全球的债券都在遭到抛售。"}, {"ts": "19:05", "text": "美国的资本市场现在已经是超过 70 万亿美金，所以它已经是 GDP 的超过 2.3 倍了事实上。"}, {"ts": "21:05", "text": "刚开完的不管是 G20 的行长和财长，还是央行们开的杰克逊霍尔会议，不管是财政部部长还是联储主席，都在竭尽全力踩非常难踩的独木桥平衡。"}]}, {"id": "I2", "col": 1, "type": "input", "source_kind": "public", "source_kind_label": "公开财报与财经媒体", "bucket": "industry_fin", "title": "大厂半年报折价 × 《巴伦周刊》揭英伟达现金流 × 手机涨价", "summary": "7 月底科技大厂半年报凡 CAPEX 打光自由现金流者（含谷歌、增发阿里）均遭资本市场折价；苹果 7 月提价 1000 元、国产安卓阵营跟进宣布涨价；英伟达启动“以租代买”，《巴伦周刊》指出其自由现金流环比减半、应收账款远高于历史。", "provenance": "源", "tags": ["英伟达现金流", "以租代买", "巴伦周刊", "手机提价"], "quotes": [{"ts": "11:44", "text": "在 7 月份底大家开始公布半年报的时候，对于上半年做了激进资本化投入、把自由现金流打光的这些中大型互联网公司，资本市场都给了折价，即使谷歌也没能逃过这个命运，也包括最近增发的阿里。"}, {"ts": "12:48", "text": "7 月份苹果先宣布提价 1000 块钱，昨天我们看见国产安卓手机阵营宣布要涨价……大家二季度卖掉的产品是一季度前备好库存的，还没充分受到涨价冲击。"}, {"ts": "16:42", "text": "《巴伦周刊》写了一个文章：在英伟达很好的财报背后，现金流去哪了？英伟达公布财报里面自由现金流环比少了一半，且有远高于历史的应收款项。"}]}, {"id": "I3", "col": 1, "type": "input", "source_kind": "public", "source_kind_label": "公开港股与政策数据", "bucket": "china_macro", "title": "港股新股破发 × 7月社融6:3 × 化债/现房/保险新政齐出", "summary": "港股空窗两周后昨日两只新股（工业机器人与跨境电商名企）齐破发、10 亿 IPO 基石炒作基金兑付异常；7 月社融贷款占 60%、直接融资 30%+，居民存贷双降、非银存款增；6 月《求是》提修复居民资产负债表，随后落地切高息贷、消费/小微科创贴息、现房销售通知、2027-01 实施保险久期新规、主动 ETF 获批及 54 号文。", "provenance": "源", "tags": ["港股破发", "7月社融", "现房新政", "保险久期新规"], "quotes": [{"ts": "00:33", "text": "昨天香港正好有两只新股上市，一只是工业机器人相关的重要企业，一只是跨境电商相关的著名企业，这两个新股上市都破发了。"}, {"ts": "29:33", "text": "从 7 月的金融数据来看，银行提供的贷款占当期社会融资的 60%，直接融资相关（发行的债和股）大概占了另外的 30% 出头。"}, {"ts": "42:24", "text": "今年 6 月份《求是》第一次提出并且明示了所谓居民资产负债表的再平衡与修复问题……第一把高息贷砍掉了，两周前出了消费贷和小微企业科创贷贴息，上周出了房地产通知。"}]}, {"id": "I4", "col": 1, "type": "input", "source_kind": "team", "source_kind_label": "峰瑞内部专项研究", "bucket": "industry_fin", "title": "团队追踪：美 AI 数据中心受阻 & 存储 40 年周期 PE 陷阱", "summary": "团队专项追踪美国年初公布的 AI 数据中心 CAPEX，发现二季度中旬起普遍受环评、州法律审批、薄弱电网/配套发电设施及周边居民投票阻挠而延期或缩水；内部同事研究 80 年代以来存储芯片长周期，发现高 CAPEX 周期行业不能看 PE（低个位数 PE 恰是见顶信号），须看 PB。", "provenance": "源", "tags": ["美数据中心延期", "存储40年周期", "低PE见顶陷阱", "PB估值"], "quotes": [{"ts": "13:56", "text": "我们特定跟踪了一下美国宣布的这些 AI 数据中心：更严格的环评、州政府法律审批、美国电网不行及配套发电设施、周边老百姓投票支持或反对……二季度中旬以来进度和规模都受到干扰。"}, {"ts": "39:12", "text": "我们同事做了个非常简单的研究，做的是存储行业，80 年代开始已经经历好几个这样的周期了：在这种高资本性投入的高周期行业当中，主要是看 PB，看 PE 不大行。"}, {"ts": "39:36", "text": "它的结论是：当 PE 来到个位数，尤其是低单个位数的时候，一般都是见顶的时候；当看起来最赚钱的时候，基本上就是要快出问题的时候。"}]}, {"id": "I5", "col": 1, "type": "input", "source_kind": "private", "source_kind_label": "一级圈层与机构交流", "bucket": "china_macro", "title": "圈层一线体感：抢 DeepSeek 份额 × 香港补税饭局 × 险资交流", "summary": "重要朋友打新港股亏钱来询；近一个半月超高净值个人微信打听 DeepSeek 专项基金份额，基金业协会已卡专项备案；香港董事会饭局听闻超高净值 3 个月内补税冲击股权信托现金流；与大型保险公司投资部交流印证长钱入市与历史高息保单息差损压力；福建鞋服 LP 复盘入世后完整转型周期。", "provenance": "源", "tags": ["DeepSeek专项", "香港补税饭局", "险资投资部", "福建LP"], "quotes": [{"ts": "36:07", "text": "在最近的一个半月里，有人在微信上找到我问说：你们有没有 DeepSeek 的份额……那这也是专项基金的形态，基金协会现在在备案的时候来卡住专项基金这个事。"}, {"ts": "38:15", "text": "我去香港开董事会顺便大家吃饭喝酒聊天的时候，听他们讲了讲（补税）：对较早做资产信托安排的人有影响，如果是放了一大堆股权而非现金，不一定有那么多现金来补税。"}, {"ts": "01:07:21", "text": "这是我上次跟一个大保险公司投资部的人交流，我跟他讲了所有这些观察到的中国金融和资本市场的变化，他从体感上认同其中较多一部分。"}]}, {"id": "I6", "col": 1, "type": "input", "source_kind": "public", "source_kind_label": "公开机构报告与中报", "bucket": "china_macro", "title": "高盛资产大转移报告 × 保险/券商中报 × 国家队退茅台前十大", "summary": "高盛报告称中国未来十年以上面临几十万亿居民资产配置转移；国家队二季度卖宽基平准并退出茅台前十大，接盘几乎全为保险公司；保险中报分红险大卖且利润高增靠投资收益，券商中报因科创板跟投/直投大芯片大模型赚大钱；车企内卷（比亚迪国内亦卷），8 月 PMI 49 点几，中国生物医药对外授权全球占比飙升。", "provenance": "源", "tags": ["高盛报告", "保险中报", "国家队换筹", "医药BD授权"], "quotes": [{"ts": "41:05", "text": "最近高盛写过一个文章，说中国面临着一个在之后十年以上周期里几十万亿居民资产的配置转移，这句话是非常正确的。"}, {"ts": "57:54", "text": "前一段茅台发财报的时候，普遍炒作国家队在二季度退出茅台的前十大，但是新进的这些人几乎全部都是保险公司。"}, {"ts": "01:04:11", "text": "看今年上半年保险所发布的业绩，跟券商很像：保险主营业务有增长，但贡献利润和收入高增的主要是投资收益……上半年主要产品增长是分红险。"}]}, {"id": "F0", "col": 2, "type": "framing", "bucket": "noise_filter", "title": "【筛噪定性】破发率常态 · 技术与股价剥离 · PE陷阱 · PMI环比", "summary": "四道前置筛噪纠偏：① 港股注册制正常破发率应 ~50%，上半年 10%+ 才是短期投机失真；② 看空 AI 股票/周期 ≠ 看空 AI 技术价值，须剥离讨论；③ 高 CAPEX 周期股低 PE 是见顶假象而非便宜；④ PMI/CPI/PPI 皆为环比数据，只表较上月边际变化，勿当同比误读。", "provenance": "源", "tags": ["筛噪规则", "技术vs股价", "环比误区", "破发常态"], "quotes": [{"ts": "03:33", "text": "纯市场化机制大概在一半上下（破发率）总体上是合理的，因为这样最少你不会把资金吸引到去博这个更大概率能赚钱的短期投机上。"}, {"ts": "09:11", "text": "这跟是不是看空 AI 本身没关系，就是说 AI 本身还是有价值，但是 AI 股票和 AI 公司可以分开来再说。"}, {"ts": "40:15", "text": "PMI 包括 CPI、PPI 因为它是环比数据，所以它更多预示的情况是这个月比上个月好还是比上个月差，它不是拿同一个指标来同比。"}]}, {"id": "F1", "col": 2, "type": "framing", "bucket": "liquidity", "title": "【桶1·美元潮汐】全球流动性见顶 × “三方抢万亿” × 美元/黄金跷跷板", "summary": "流动性见顶即“新钱不够”：资产越高，推升需更大体量且更冒险的增量资金承接止盈盘；美国内部美债（第一优先级）、70 万亿+ 股市与万亿级 AI 数据中心私募信贷三方抢钱，叠加全球高息防美元虹吸；短期避险在“美元（计息+高流动性）”与“黄金（无息保值）”间呈跷跷板。", "provenance": "源", "tags": ["流动性见顶", "三方抢钱", "美元黄金跷跷板"], "quotes": [{"ts": "06:00", "text": "今天全球都有一点流动性见顶的问题了。流动性见顶简单来讲就是新钱不够了……随着越涨越高，每次进来的新钱既需要更冒险，又需要规模更大一些。"}, {"ts": "20:25", "text": "只在美国内部，用来做数据中心的私募信贷、进一步推高资本市场（股市）和美债，这三方也都在抢一个最少都是万亿级别以上的钱。"}, {"ts": "23:28", "text": "只要美元表现出强势预期，大概大家就会从黄金去一点美元；美元一表现出弱势状况同时还有风险担忧，大家就会去黄金，短期就是这么个简单的跷跷板。"}]}, {"id": "F2", "col": 2, "type": "framing", "bucket": "politics", "title": "【桶2·政治周期】联储“独木桥” × 政治阻断出清 × 全球民粹撕裂", "summary": "美财政部与联储陷独木桥：不能升息（破平衡）也不能降息（露弱势致资金出逃），只剩“鹰派吆喝”和“制造地缘风险（如重启美伊紧张）”引避险回流；政治力量屡屡阻断泡沫出清（如川普上任吵架打断 15–18 升息周期），叠加一次半放水激化各国贫富差距与不可逆的民粹撕裂。", "provenance": "源", "tags": ["联储独木桥", "地缘造险", "川普打断加息", "全球民粹"], "quotes": [{"ts": "21:54", "text": "你不能动利息还要保持强势，只有俩选项：要不然拼命吆喝鹰派维护美元强势预期，第二件事就是制造风险，不管重启美伊还是其他地区的紧张，制造出恐慌让钱出于避险回流。"}, {"ts": "01:22:42", "text": "川普在他的上一任当中干扰了这个流程，把升息周期给打断了，跟鲍威尔吵很久不让他升息，通过减税让选民和美国大企业支持他。"}, {"ts": "01:23:48", "text": "贫富差距在各国都会激化，这是你今天看见的所有民粹，这是改变社会结构的一件事，因为这是一次半泡沫挪一块在 15 年周期里发生的变化。"}]}, {"id": "F3", "col": 2, "type": "framing", "bucket": "industry_fin", "title": "【桶3·AI产业与金融】CAPEX 叙事反转 × 三季度逆风共振 × 一级降温", "summary": "一季度大厂激进宣布 CAPEX → 二季度全产业链怕涨价囤货最 FOMO（用旧库存毛利未损）→ 7 月底半年报市场风向骤变“谁激进惩罚谁”，三季度叠加美国基建延期与上游涨价反噬；英伟达启“以租代买”保增速、自由现金流腰斩；国内一级热门赛道亦因 54 号文、美元追平进度、港股解禁破发而降温。", "provenance": "源", "tags": ["CAPEX反转", "全产业链FOMO", "一级市场降温", "港股解禁"], "quotes": [{"ts": "12:13", "text": "在今年一季度之前，资本市场还是谁花钱激进我觉得谁厉害，到大家公布半年报的时候，就变成了谁激进惩罚谁。"}, {"ts": "15:26", "text": "于是三季度这个不利因素就都回来了：进度不如预期、规模不如预期、资本市场不奖励激进花钱，当然也包括库存消耗完后原材料涨价这些事。"}, {"ts": "27:38", "text": "26 年下半年有些 25 年港股上市的公司到解禁阶段，从几百亿港币变成几十亿或百把亿，加上国资 54 号文刹车与美元追平进度，一级市场在热门赛道上开始变冷静了。"}]}, {"id": "F4", "col": 2, "type": "framing", "bucket": "china_macro", "title": "【桶4·中国宏观】五类主体全转向 × 居民资产负债表修复 × A股四层筹码", "summary": "借 22–26 特殊四年（两年无人投→国资大赚→两年超高退出与跟风），政府（土地→股权财政）、金融（银行直投/险资/券商）、规上企业、小微创业、中高净值个人五类主体全扭向直接融资；居民端以“切高息贷 + 定向贴息 + 现房销售稳房价分母”去杠杆防负向螺旋；A 股以“保险蓝筹底仓 → 公募/指数 → 证金汇金与主动 ETF 平准 → 高频交易”搭建慢牛筹码结构。", "provenance": "源", "tags": ["五类经济主体", "居民资产负债表", "现房拆链", "A股四层筹码"], "quotes": [{"ts": "37:32", "text": "中国的金融结构调整，居然借了这一次 AI 加资本周期，在一个极特殊没人投资的两年加上极特殊超高热度的两年退出里，用了四年时间就在政府到个人这五个主体里都转过来了。"}, {"ts": "51:08", "text": "（现房新政）稳定资产价格，把老百姓从投资驱动的房地产循环当中的融资对象角色摘出来，变成消费者单独的纯粹角色，同时把整个风险重置回纯开发全链条。"}, {"ts": "01:02:09", "text": "所谓我们老讲的慢牛，不是由于它本身既慢且牛，它要在慢牛的基础上先做一个筹码结构出来：底层是偏长的，中间是偏平准的，上面是交易频率高一些。"}]}, {"id": "M1", "col": 3, "type": "synthesis", "subkind": "splice", "bucket": "china_macro", "title": "【结构拼接】居民表修复 × 险资转换器 × 商保补创新药内需闭环", "summary": "将零散新政拼接为同一套金融基础设施工程：砍高息贷、定向贴息、现房销售、50 万亿定存到期分流、分红险大卖、险资权益敞口开至 30% 及 2027 久期新规、主动 ETF 精准平准，共同构成“居民撤离地产 → 保险做金融结构转换器 → 长钱锁死 A 股蓝筹 → 承接新质生产力直接融资”闭环；并拼接产业升级阶梯：生物医药 BD 出海相当于 2012 年立讯精密代工阶段，唯缺“商保保消费升级”补齐内需。", "provenance": "源", "tags": ["结构拼接", "险资转换器", "商保创新", "金融闭环"], "quotes": [{"ts": "51:34", "text": "《求是》杂志提出再平衡和修复居民端资产负债表，中国出了一大堆相关政策其实都可以归拢到同一件事上：挪出空间，第一用于消费，第二让居民从 70% 房产慢慢转向参与直接融资循环。"}, {"ts": "01:09:03", "text": "对于保险机构来看，它承担的角色也是居民资产负债表的金融结构转换器，因为怎么从不动产转到金融资产配置上，你不可能全靠自己配。"}, {"ts": "01:14:06", "text": "中国生物医药今天的对外授权，就相当于 2012 年没有自主品牌之前的精密制造代工企业（如立讯精密）；今天最后差的那一环是内需，需要商保的创新，医保保基础，商保才能保消费升级。"}]}, {"id": "M2", "col": 3, "type": "synthesis", "subkind": "history", "bucket": "liquidity", "title": "【历史五组对照】1971 脱锚 · 2000 思科 · 99 AMC · 日本现房 · 煤钢整合", "summary": "五组跨时空镜像：① 1971 脱锚→滞胀→沃尔克最后守纪律→08 三年半审慎 QE→20 七个月无上限 QE，累积“一次半泡沫”；② 2000 崩盘前半年思科/北电“以租代买”对照英伟达；③ 1999–2000 AMC 剥离银行坏账对照今日一刀切高息贷；④ 90 年代日本现房化 + 中国煤钢下行期国资整合对照房企出清；⑤ 2001 福建鞋服入世与 2012 消费电子/2019 蔚来对照今日医药与高附加值产业。", "provenance": "源", "tags": ["1971脱锚", "思科以租代买", "99AMC", "日本90年代", "煤钢整合"], "quotes": [{"ts": "18:02", "text": "在思科的最后半年，就是互联网泡沫崩盘的半年之前，思科包括北电所有这些人都用了以租代买……从这个意义上看，也许英伟达也到了需要借助以租代买推动收入增长的状况。"}, {"ts": "49:28", "text": "（现房全链条市场化）其实在日本 90 年代之后发生过一模一样的……在中国国情里边，这个事更有可能会像煤炭或者矿产行业经历的两轮整合过程是一样的。"}, {"ts": "01:19:45", "text": "08 年之后美联储花了三年半的时间做了三次半量宽，还相对尽量审慎；回到 20 年这一次，一上来就是无上限，用了七个月就完成了金融危机之后三年半的 QE 总规模。"}]}, {"id": "M3", "col": 3, "type": "synthesis", "subkind": "books", "bucket": "politics", "title": "【明引书架与人物】比利时前财长央行著作 · 《巴伦周刊》· 巴菲特/沃尔克/马斯克", "summary": "明引书目与媒体：比利时前财政部长（经济学家）剖析央行行长“神秘之手”制造流动性的著作（拟后续携另两本书推荐）、《巴伦周刊》英伟达现金流调查、高盛居民资产转移报告、《求是》文章；人物与企业锚点：保罗·沃尔克、巴菲特（黄金无复利论 & 401K 起飞）、马斯克（技术无限供给消解贫富分化论）、思科/北电、立讯精密、蔚来李斌、比亚迪、大疆/影石、茅台、DeepSeek/长鑫/长存/宇树。", "provenance": "源", "tags": ["比利时财长著作", "巴伦周刊", "巴菲特", "沃尔克", "马斯克"], "quotes": [{"ts": "23:20", "text": "巴菲特就不认为黄金是资产，因为它不产生利息、没有复利，他才会认为（能产生复利的）是一个值得投资的资产。"}, {"ts": "01:21:02", "text": "我说的那本书作者是比利时财政部部长、也是个经济学家，他说央行行长现在觉得自己又神秘又专业又厉害，又有干预经济的能力，经过多次验证就会越来越激进地使用印钱手段。"}, {"ts": "01:25:15", "text": "马斯克讲的一句话是有道理的：等到技术革命到一定程度之后钱不重要了、供给无限丰富，你也不用讲什么贫富分化了——他们提出以技术为终极手段来解决这个问题。"}]}, {"id": "M4", "col": 3, "type": "synthesis", "subkind": "axioms", "bucket": "liquidity", "title": "【隐含底层公理】增量资金递减律 · 第一名定左右侧 · 财富消灭出清律", "summary": "从全期推演反推的 3 条隐含公理（未点名作者但全程驱动判断）：① 资产上涨本质是增量资金游戏，价格越高每推一层需更大体量且更冒险的新钱承接止盈盘，新钱枯竭即见顶；② 资本周期拐点不看边缘杂音，只看行业第一名能否续创新高；③ 信用货币超发堆积的流动性唯有靠危机“凭空消灭财富”方能出清，央行每次阻止出清叠新泡，必换来长期滞胀与社会撕裂。", "provenance": "推", "tags": ["增量资金递减律", "第一名定右侧", "财富消灭出清律"], "quotes": [{"ts": "06:24", "text": "你要买的东西的平均价格变高了，所以要拉动整体上涨，需要的钱就比以前多了很多，也需要钱的冒险程度比以前高……每往上推一层总有一些人想要止盈套现离场。"}, {"ts": "09:27", "text": "历史上看都很有意思，就只看第一名的公司股价能不能创新高：能创新高资本周期就还在向上，不能创新高就可能进了右侧下行周期。"}, {"ts": "01:21:53", "text": "每一次这么多的流动性怎么能保持它不持续通胀呢？你只能消灭一次财富、消灭一次钱，等着下一次危机把钱凭空消失掉一大部分，一些金融资产作为坏账一把就没了。"}]}, {"id": "O1", "col": 4, "type": "output", "subkind": "bet", "bucket": "industry_fin", "title": "【硬押注 #1】英伟达或逼近右侧拐点，AI 算力链三季度承压", "summary": "押注全球流动性见顶叠加“CAPEX 惩罚 + 美数据中心基建延期 + 涨价侵蚀毛利 + 英伟达启动以租代买且自由现金流腰斩”，以第一名英伟达能否续创新高检验 AI 资本周期是否正式拐入右侧（参照思科当年推以租代买后约半年的崩盘窗口）。", "provenance": "源", "bet_window": "2026 Q3 ~ 2027 Q1", "bet_status": "待验证", "tags": ["英伟达右侧拐点", "AI三季报逆风", "思科半年窗口"], "quotes": [{"ts": "09:32", "text": "只看第一名的公司股价能不能创新高，如果第一名不能创新高，就可能进了右侧、进了资本市场的下行周期。"}, {"ts": "16:34", "text": "英伟达最近推出了以租代买，简单来讲就要激进地开始了以租代买策略……这是比较激进的想要推动收入增长的方法。"}, {"ts": "18:28", "text": "主要是流动性我觉得差不多可能会到顶的原因，我买了一点点空仓来看一眼，这一二三四五最后有多少跟想的一样，就当做个社会实验了。"}]}, {"id": "O2", "col": 4, "type": "output", "subkind": "bet", "bucket": "liquidity", "title": "【硬押注 #2】“两把达摩克利斯之剑”：一次半深跌或全球长期滞胀", "summary": "给出跨周期宏大分叉判断：① 15 年累积的“一次半”超级泡沫一旦破裂，理论上须深跌至少“一次半”；② 但各国央行与总统均难容忍真出清，大概率更快更激进推出更大 QE 叠新泡，若泡沫不消则全球（除中国外）将长期陷入滞胀与不可逆的社会阶层撕裂。", "provenance": "源", "bet_window": "2026-09 ~ 长期（数轮周期）", "bet_status": "待验证", "tags": ["一次半泡沫出清", "全球长期滞胀", "达摩克利斯之剑"], "quotes": [{"ts": "01:24:03", "text": "假定泡沫破掉，它理论上最少要破一次半，就是跌一个狠狠的；但由于央行和总统都不能允许，也许会再有一次更大的量宽。"}, {"ts": "01:24:26", "text": "如果央行每一次比上一次都更快更激进地持续扩表，有一个不幸的结论：可能滞胀在全球都会以某种形式较长存在，直到你把这些泡消掉。"}, {"ts": "01:26:09", "text": "这两把达摩克利斯之剑：一把是累积至少一次半泡沫的破裂，另一把是不停往上加泡沫造成全世界社会阶层几乎不可逆的分裂和分化。"}]}, {"id": "O3", "col": 4, "type": "output", "subkind": "action", "bucket": "industry_fin", "title": "【操作与仓位动作】极小无杠杆英伟达空仓实验 × 永不做一级专项基金", "summary": "二级动作：上周四英伟达财报微涨后建极小**无杠杆**空仓做流动性实验，明确回避每日重置杠杆做空工具（如海力士/三星杠杆产品高波动把收益磨光）；一级纪律：自 2022 年起向 LP 承诺不再发单项目专项基金，杜绝高热度赛道无分散风险敞口。", "provenance": "源", "tags": ["无杠杆空仓", "避开杠杆磨损", "拒做专项基金"], "quotes": [{"ts": "08:10", "text": "上周四英伟达发完财报涨了一下之后，我买了一点点英伟达的空仓，但是不加杠杆，纯粹是为了做一个流动性实验……它不带杠杆所以没有磨损。"}, {"ts": "08:32", "text": "它不像买海力士、三星加杠杆的，每日重置杠杆只要波动率大，涨 3% 跌 2% 涨 5% 跌 7% 基本上就把所有收益全都磨掉了。"}, {"ts": "36:25", "text": "我们从 22 年之后就跟 LP 讲不再做任何的专项基金了，因为里面只有一个项目没有风险回避和资产配置逻辑，碰上资本周期下行很可能一地鸡毛。"}]}, {"id": "O4", "col": 4, "type": "output", "subkind": "second_order", "bucket": "china_macro", "title": "【二阶推演】社融奔 5:4 × 房企国资化 × 险资承接 50 万亿定存 × 商保兴医药", "summary": "四条中国结构性演变：① 社融从 6:3 进一步向 5:4 演进，居民资产从 70% 房产、10%+ 金融资产长周期向金融资产迁移；② 现房新政出清后存活房企毛利提升、国企占优（复刻煤钢），新房缩量稳二手房与资产分母；③ 25–27 H1 到期的 50 万亿定存按“还贷→定存→银行理财→分红险→公私募”梯次迁移，险资背负历史高息保单息差损且获 30% 权益敞口，必成 A 股蓝筹长钱核心；④ 商保创新补齐医药内需后，生物医药有望复刻消费电子/新能源车从代工到自主品牌之路。", "provenance": "源", "tags": ["社融5:4", "房企国资化", "50万亿定存迁移", "商保补医药"], "quotes": [{"ts": "53:17", "text": "最终的资产配置在居民端会形成转移，从原来 70% 的房产慢慢转换到跟中国融资结构一样的直接融资金融资产，比今天的 10% 多一点肯定要显著提高。"}, {"ts": "49:41", "text": "在纯市场化平衡之后，还能继续做的房企毛利会变高、对融资能力要求变高，也许国企房地产有更大优势，更有可能像煤炭、钢铁经历过的整合出清。"}, {"ts": "01:14:20", "text": "中国今天在医药上最后差的那一环就是内需，需要商保的创新：医保保基础，商保才能保消费升级，用一线疗法接住已经很强的生物医药产业。"}]}, {"id": "O5", "col": 4, "type": "output", "subkind": "calibration", "bucket": "noise_filter", "title": "【边界与校准】6 处显性不知声明 + 贴息猜想当场复盘校准", "summary": "显性边界与诚实免责：① 没仔细看过美股历史破发率；② 全球流动性见顶后具体演化与左右拐点“谁也猜不出”；③ 20–22 年所募一级基金子弹是否打光“很难统计”；④ 超高净值补税细节“不太涉及只听了个大概”；⑤ 英伟达以租代买原因与推主动 ETF 动机均明示“个人揣测、非投资建议”；⑥ 危机与分化最终走向“不知道”。当期校准：两期前预测财政千亿定向资金为“贴息”命中，但曾猜“会不会贴房贷”落空——实际落于消费贷与小微科创贷。", "provenance": "源", "tags": ["显性边界", "揣测免责", "贴息复盘校准"], "quotes": [{"ts": "09:48", "text": "永远也没有办法有人能猜得出来哪是顶，和什么是正好的左侧到右侧的拐点。"}, {"ts": "34:23", "text": "（20 到 22 年募的基金）这些子弹打光了吗？那我就不知道了，这个市场很难统计了。"}, {"ts": "44:02", "text": "两周以前出了贴息，我们当时还猜过一下会不会贴房贷，后来没有贴到房贷，但贴到了消费贷以及小微企业科创贷这些方向上。"}]}], "edges": [{"from": "I1", "to": "F1", "label": "债市齐抛验水位"}, {"from": "I1", "to": "F2", "label": "G20/杰克逊霍尔独木桥"}, {"from": "I2", "to": "F0", "label": "剥离AI技术与股价"}, {"from": "I2", "to": "F3", "label": "CAPEX惩罚+以租代买"}, {"from": "I3", "to": "F0", "label": "港股破发率/PMI环比"}, {"from": "I3", "to": "F1", "label": "港股破发映流动性"}, {"from": "I3", "to": "F4", "label": "社融6:3+三政齐出"}, {"from": "I4", "to": "F0", "label": "高CAPEX看PB不看PE"}, {"from": "I4", "to": "F3", "label": "美数据中心受阻延期"}, {"from": "I5", "to": "F3", "label": "一级降温+专项热"}, {"from": "I5", "to": "F4", "label": "个人转向+险资印证"}, {"from": "I6", "to": "F4", "label": "十年大转移+险资接筹"}, {"from": "I6", "to": "M1", "label": "高盛报告+险资中报"}, {"from": "F0", "to": "O1", "label": "剔除PE错觉"}, {"from": "F0", "to": "O5", "label": "指标与视角纠偏"}, {"from": "F1", "to": "M2", "label": "三方抢钱溯印钞史"}, {"from": "F1", "to": "M3", "label": "巴菲特黄金无息论"}, {"from": "F1", "to": "M4", "label": "增量资金递减律"}, {"from": "F2", "to": "M2", "label": "打断加息叠泡沫"}, {"from": "F2", "to": "M3", "label": "央行神秘之手著作"}, {"from": "F3", "to": "M2", "label": "思科以租代买镜像"}, {"from": "F3", "to": "M4", "label": "第一名定左右侧"}, {"from": "F4", "to": "M1", "label": "五主体×险资闭环"}, {"from": "F4", "to": "M2", "label": "AMC/日本现房/煤钢"}, {"from": "M1", "to": "O4", "label": "长钱转换+商保内需"}, {"from": "M2", "to": "O1", "label": "思科半年崩盘窗"}, {"from": "M2", "to": "O2", "label": "一次半泡沫推演"}, {"from": "M3", "to": "O2", "label": "技术解 vs 滞胀解"}, {"from": "M4", "to": "O1", "label": "第一名定右侧"}, {"from": "M4", "to": "O2", "label": "财富消灭出清律"}, {"from": "O1", "to": "O3", "label": "无杠杆空仓实验"}, {"from": "I5", "to": "O3", "label": "禁发单项目专项"}, {"from": "F4", "to": "O4", "label": "社融5:4+房企国资化"}, {"from": "I5", "to": "O5", "label": "子弹与补税不可查"}, {"from": "I3", "to": "O5", "label": "贴息范围复盘校准"}]}, {"schema_version": "1.0", "episode": {"id": "ep111", "macro_num": 111, "vol": "Vol.236", "title": "中美元首会谈、AI发展边界与全球资金的“蓄水池”逻辑", "recorded_date": "2026-09底（未明示）", "published_date": "2026-10-01", "duration_min": 81.4, "transcript_file": "transcripts/2026-10-01_宏观漫谈111.txt", "one_line_thesis": "中美元首会谈以顶层定性换取年底贸易休战延期（跨美国购物季）；AI 产业正撞上“物理白盒化 × 边际成本不递减 × 基模云化低毛利”三重边界；叠加美日加息 25bp 却压不住美债、Oracle 债九折折价与全球无水可抽，AI 举债 CAPEX 已触发负向循环。", "audio_url": "https://media.xyzcdn.net/62c6ae08c4eaa82b112b9c84/lr8INDDUcIxNsLhCklIiwE32CNgj.m4a", "xyz_episode_url": "https://www.xiaoyuzhoufm.com/episode/6abdb921e742e36efcbd55a8", "apple_url": "https://podcasts.apple.com/us/podcast/vol-236-%E5%AE%8F%E8%A7%82%E6%BC%AB%E8%B0%88111-%E4%B8%AD%E7%BE%8E%E5%85%83%E9%A6%96%E4%BC%9A%E8%B0%88-ai%E5%8F%91%E5%B1%95%E8%BE%B9%E7%95%8C%E4%B8%8E%E5%85%A8%E7%90%83%E8%B5%84%E9%87%91%E7%9A%84-%E8%93%84%E6%B0%B4%E6%B1%A0-%E9%80%BB%E8%BE%91/id1635271946?i=1000792492732&uo=4"}, "buckets": [{"id": "liquidity", "name": "美元流动性周期", "color": "#2563EB", "bg": "#EFF6FF"}, {"id": "politics", "name": "政治周期与地缘", "color": "#7C3AED", "bg": "#F5F3FF"}, {"id": "industry_fin", "name": "AI 产业与金融杠杆", "color": "#D97706", "bg": "#FFFBEB"}, {"id": "china_macro", "name": "中国宏观与资产重配", "color": "#059669", "bg": "#ECFDF5"}, {"id": "noise_filter", "name": "筛噪与边界校准", "color": "#64748B", "bg": "#F1F5F9"}], "time_anchors": [{"id": "t_hist_94", "label": "1994–2000", "sub": "两轮升息 · 亚洲危机与科网泡沫", "phase": "past", "node_ids": ["F1", "M2"]}, {"id": "t_hist_15", "label": "2014–2018", "sub": "自动驾驶1.0 · 垂直云热潮 · 15–18升息", "phase": "past", "node_ids": ["I4", "F3", "M2", "O2"]}, {"id": "t_hist_22", "label": "2022–2025", "sub": "疫情后激进抽水 · 中国居民存钱回流", "phase": "past", "node_ids": ["F1", "F4", "M1"]}, {"id": "t_now", "label": "2026-10-01", "sub": "本期发布 · 中美会谈 · 美日加息25bp", "phase": "present", "node_ids": ["I1", "I2", "I3", "I4", "I5", "I6", "F0", "O3", "O5"]}, {"id": "t_fut_11", "label": "2026-11", "sub": "美国中期选举 · 国会两院格局定盘", "phase": "future", "node_ids": ["I1", "F2", "O1"]}, {"id": "t_fut_27q1", "label": "2027-01", "sub": "贸易暂缓延期至1月10日 · 短期加息验真", "phase": "future", "node_ids": ["I1", "F2", "O1", "O4"]}, {"id": "t_fut_3_5y", "label": "2029–2031", "sub": "3–5年基模云化与独立模型终局验真", "phase": "future", "node_ids": ["M2", "O2", "O3", "O4"]}], "nodes": [{"id": "I1", "col": 1, "type": "input", "source_kind": "public", "source_kind_label": "公开政策与地缘", "bucket": "politics", "title": "中美元首访美会谈 × 贸易暂缓延至1月10日 × 周边外交", "summary": "中方临行前才官宣访美（未带企业家，美方小圆桌云集 AI/芯片巨头及马斯克）；核心为 4–6 人小范围会谈与茶叙；唯一定量成果是将去年吉隆坡贸易休战从 11 月延至次年 1 月 10 日；访美前日本首相突击访美，川普同时达成格陵兰岛协议；主席晚宴演讲强调 AI 须在人的管控之下。", "provenance": "源", "tags": ["中美元首会谈", "贸易延期1.10", "日本突击访美", "AI管控"], "quotes": [{"ts": "01:22", "text": "从最后的结果上来看，这次的对话大概都是一些定性的内容，唯一定量的就是把原来去年吉隆坡达成的延期……本来是延迟到今年26年的11月份……延期两个月（到1月10号），跨完了整个购物季。"}, {"ts": "03:46", "text": "就在我们访美到美的前两天，日本首相还突击访问了一下美国，紧急要求约见了 Trump 大概很短的时间……（另）赶在这个时间点上达成丹麦关于格陵兰岛的协议等等。"}, {"ts": "06:47", "text": "他单独提到人工智能本身的时候，就说人工智能应该还是需要在人的能力管控之下，为人类进步的发展做出相关的贡献。"}]}, {"id": "I2", "col": 1, "type": "input", "source_kind": "public", "source_kind_label": "公开产业与债市", "bucket": "industry_fin", "title": "Anthropic 蒸馏风波 × Meta Muse 宕机 × Oracle 债九折甩卖", "summary": "访美前 Anthropic 指控中国大模型“蒸馏”并引川普发推，叠加前员工爆料安全争议及 Michael Burry 评论其增长平缓；Meta 个人助理 Muse 爆火后迅速宕机难续；Oracle 举债建数据中心发不可抗力声明延期交付，近 200 亿美元债券二级市场跌破九折；多层全栈大云厂增速超预期。", "provenance": "源", "tags": ["Anthropic", "Meta Muse", "Oracle九折债", "大云超预期"], "quotes": [{"ts": "06:05", "text": "我宁可相信个别包括 Michael Burry 对这件事的评价，就是说它的增长有一定的挑战，或者增长比较大的压力变平缓了，所以提出了要控制 AI 发展之类的话题。"}, {"ts": "19:01", "text": "包括前两天 Meta 发布的 Muse，就是一个个人助理，一度变成特别火，但是接下来出现了很多问题，宕机的问题、服务不能持续的问题等等。"}, {"ts": "36:03", "text": "Oracle 甲骨文公司有一个比较大的用债来建的数据中心出现了两个问题：第一个发了一个不可抗力不能如期交付；第二个对应的不到两百亿的债在二级市场上被小于票面九折交易。"}]}, {"id": "I3", "col": 1, "type": "input", "source_kind": "public", "source_kind_label": "公开宏观与市场数据", "bucket": "liquidity", "title": "美日港加息 25bp × 美债压不住 × 美股蓝筹与就业失速", "summary": "美联储加息 25bp 且偏鹰（定价年内再加一次），DXY 从 99 升至 101；日港跟加 25bp 但日元仍在 155–158 低位；10Y/2–3Y 美债收益率压不住反回高位；美房贷利率 7%+ 致建筑掉出就业主力、仅剩政府医疗撑就业；耐克被踢标普 100，剥离中国的麦当劳 Q2 仅增 0.8%、股价跌 30%；美股市值 75 万亿达 GDP 2.5 倍。", "provenance": "源", "tags": ["美日加息25bp", "美债高位", "DXY101", "麦当劳/耐克"], "quotes": [{"ts": "35:20", "text": "美国升了一次息，第二天日本也升了一次，大家都是 25 个基点……美联储持续保持鹰派，使得市场定价美国今年之内还会再加一次。"}, {"ts": "55:18", "text": "耐克被踢出了标普 100……刚刚发财报的麦当劳也跌了 30%，二季度增长只有 0.8%，三季度还预跌……麦当劳的中国已经卖掉了，所以它确实代表美国为主体的市场本身。"}, {"ts": "01:16:58", "text": "（升息压制中短长期美债收益率）这件事看起来只在升息的那几天起了作用，之后这一周又回到了没有升息前接近甚至更高的水平……美元指数从 99 来到了 101。"}]}, {"id": "I4", "col": 1, "type": "input", "source_kind": "team", "source_kind_label": "峰瑞内部研究与复盘", "bucket": "industry_fin", "title": "内部二级复盘：15–17 垂直云长期结局 & AI 投资边界研判", "summary": "安排二级团队复盘 2015–2017 年在 A 股与港股上市的垂直云公司，确认 5 年维度（17–23）长期回报远低于当年预期；结合峰瑞自身广覆盖 AI/具身多条技术路线的内部讨论，明确投资视角需从“追逐能力上限”转向关注“能力边界与白盒化”。", "provenance": "源", "tags": ["二级复盘", "垂直云结局", "内部投资会", "能力边界"], "quotes": [{"ts": "32:07", "text": "我前两天还让我们二级市场上的同事单独看了一眼当年这些垂直云，包括在国内上的两个小云和香港上的个别云，他们在 2015 到 2017 年都非常非常热。"}, {"ts": "34:48", "text": "如果你拿五年，以当年 17 年到 23 年的垂直云来看，应该都跟当年大家预期要赚的钱差得非常非常远。"}, {"ts": "12:01", "text": "这跟我们在内部投资讲的事也是一样，我就说可能之前大家比较多关注的是能力上限，也许在这个阶段也应该关注一下能力的边界。"}]}, {"id": "I5", "col": 1, "type": "input", "source_kind": "public", "source_kind_label": "公开中国金融数据", "bucket": "china_macro", "title": "中国 7–8 月存款搬家 × 直接融资 5:5 × 人民币坚挺", "summary": "7–8 月居民存款同比少增、非银存款增加，定存利率差与今明到期潮驱动资金缓步流向固收/债项；潘功胜回应 8 月数据，今年前 8 月直接融资（含专项债、城投债）与间接融资比例已达 5:5；年内加强离岸在岸资金出境及税务管理；近两季美元走强、新兴货币普贬下人民币保持未贬。", "provenance": "源", "tags": ["7-8月金融数据", "直接融资5:5", "潘功胜", "人民币汇率"], "quotes": [{"ts": "42:40", "text": "7 月和 8 月份的中国金融数据，我们对应看到了存款少增，存款少增的部分对应了非银金融机构的存款增长，存款在缓慢搬家，增加比较多的还是固收和债项。"}, {"ts": "43:28", "text": "潘功胜行长回应了 8 月金融数据……今年前 8 个月从央行统计数据上来讲，直接融资和间接融资已经是 5 比 5 了，各占一半。"}, {"ts": "01:20:14", "text": "在过去的两个季度，在美元指数有波动甚至上升、大部分新兴国家的汇率都贬值比较多的情况下，人民币汇率保持了没贬。"}]}, {"id": "I6", "col": 1, "type": "input", "source_kind": "private", "source_kind_label": "一级圈层动态观察", "bucket": "industry_fin", "title": "一级圈层实况：财务投资人抢投 Kimi × Q2 具身“去 L”共识", "summary": "一线一级市场观察：① 先上市的两家大模型主要由国资赚大钱，著名财务投资人（PE/VC）错失后集体“亡羊补牢”抢投未上市的 Kimi，致未上市标的估值反超已上市最高市值（智谱）；② 今年 Q2 起投资圈在机器人大脑路线上开始形成共识，从纯语言标注（VLA/VLM）向无“L”、偏物理数学方向偏移。", "provenance": "源", "tags": ["财务投资人抢筹", "Kimi估值倒挂", "智谱", "具身去L共识"], "quotes": [{"ts": "28:51", "text": "大部分著名财务投资人没有在大模型身上赚到太多钱，主要是国资在先上市的两个大模型上赚了最多钱……从去年开始还剩一个没上市的就是 Kimi，各路财务投资人都在亡羊补牢。"}, {"ts": "35:04", "text": "一级市场还没有上市的那两个模型标的公司，他们的一级市场估值都已经超过了已经上市的现市值最高的智谱了。"}, {"ts": "25:13", "text": "从今年的二季度开始，投资行业已经开始有一点点共识，大家从 L 系列（VLA/VLM）往没有 L 系列进展，往更多的物理和数学这边偏过来一点点。"}]}, {"id": "F0", "col": 2, "type": "framing", "bucket": "noise_filter", "title": "【筛噪定性】降权 AI 营销新词、安全公关与“未带企业家”表象", "summary": "剔除三层市场噪音：① 每隔两三月冒出的新词（Agent/龙虾/Harness/RSI/JEV）多为单一方向能力延伸，不等于新范式；② Anthropic 蒸馏指控与安全爆料夹杂增长放缓下的公关营销，但安全边界讨论本身是泡沫步入下行期的周期必然；③ 访美未带企业家是因中选前只做顶层定性对表，非忽视经贸。", "provenance": "源", "tags": ["筛噪规则", "新词去魅", "上行能力/下行边界"], "quotes": [{"ts": "07:40", "text": "AI 大模型在过去一年造了无数多词出来，从 Agent、龙虾、Harness、RSI 到 JEV，每隔两三个月就造一批新名词……大概都只是模型能力在一个方向或角度上的延伸。"}, {"ts": "08:45", "text": "在资本市场的上行周期或泡沫周期里，大家探讨的都是能力问题；等到开始有一部分应用普及、进入资本市场下行周期，大家就要探索边界问题或者安全问题。"}, {"ts": "03:16", "text": "可能这次没有谈特别具体和细节的问题……大概就是非常顶层的、关于这个特定时间点上一些关键问题的定性意见交换。"}]}, {"id": "F1", "col": 2, "type": "framing", "bucket": "liquidity", "title": "【桶1·美元潮汐】全球资金“三蓄水池”模型 × 美国三难困境", "summary": "构建核心分析框架：全社会资金分三池（池1 存款最安静 → 池2 债/固收 → 池3 股票/地产/加密风险资产，外加黄金侧池），受“央行印钱下雨 / 风险偏好互倒 / 美元靠恐慌与持续升息跨国抽水”三力驱动。当下全球未先放水且各国筑坝已难抽水；美国陷入保美债、保美股、保美元信用三难，AI 举债与美债抢水致长债利率压不下。", "provenance": "源", "tags": ["三蓄水池模型", "跨国抽水", "保美债/美股/信用三难"], "quotes": [{"ts": "39:11", "text": "全世界大概有这样几个池子：最深最平静的是存款；再不保险一点是债和固收理财；再激进一点是股票、房地产等风险资产，还有黄金……金融资产 1–3 年的中短期波动更多是由钱推动。"}, {"ts": "47:24", "text": "几乎只有美国能主要利用升降息周期和地缘恐慌，从别的国家的三个池子里抽水……关键看大家预期这是短期过程还是持续一年以上的升息过程，以及别国池子剩的水够不够抽。"}, {"ts": "01:01:09", "text": "美国政府决策层要平衡三件事：第一保美债，第二保美股，第三不要让大家认为长期美元和美债信用受损……今天 AI CAPEX 全靠发债，还抢了美债发行的资金量。"}]}, {"id": "F2", "col": 2, "type": "framing", "bucket": "politics", "title": "【桶2·政治周期】中美元首“定性对表” × 川普中选外交窗口", "summary": "元首会谈核心是锁定大框架与相互摸底：因美国中期选举在即、两院构成可能变动，中方不会签过细长期定量条款，先换取休战延至 1 月 10 日保外贸购物季；川普借访美与格陵兰协议攒中选外交筹码；AI 芯片（美想卡华为昇腾卖 H100/H200 既赚钱又抑国产 GPU，中方必拒）分歧太具体未上桌。", "provenance": "源", "tags": ["顶层定性", "中选约束", "芯片卡位分歧"], "quotes": [{"ts": "02:50", "text": "美国希望卡着华为昇腾的性能来放 AI 芯片（H100/H200），因为这样既增加它的商业规模，又可以适当抑制中国自己的 GPU 发展，但是中国会不同意这件事。"}, {"ts": "04:30", "text": "今天你做的定量或者具体细节规定，马上就赶上美国的中期选举了，如果它的两院构成还有一些变动，也会导致今天说的事在之后变成什么样还不能完全确定。"}, {"ts": "05:11", "text": "这个时候访美对川普的中期选举肯定也有点帮助，包括达成丹麦格陵兰岛协议，都是为了巩固他在中选里提倡的美国影响力。"}]}, {"id": "F3", "col": 2, "type": "framing", "bucket": "industry_fin", "title": "【桶3·AI 产业金融】三重边界：物理白盒 × 边际成本 × 云化低毛利", "summary": "从技术、商业到金融拆穿 AI 估值约束：① 黑盒模型在数字世界容忍“六指穿模”，进物理世界零容忍必须“越物理越白盒”，LLM 未必是世界/物理模型底座（需跨半个道）；② AI 单人 Token 变动成本难像互联网趋零，低价值场景难商业化；③ 基模终局趋向“云化/基础设施化”，低毛利却靠 8%–10%+ 高息借债建算力中心，Oracle 九折债已现成本×利率×交付负循环。", "provenance": "源", "tags": ["越物理越白盒", "边际成本刚性", "基模云化", "负向循环"], "quotes": [{"ts": "15:16", "text": "如果进了物理世界……你不能随便穿模，会要求越物理越白盒，需要加越来越多的物理或数学规律和约束，使它最少是可理解、可解释和可调教的。"}, {"ts": "18:05", "text": "人工智能最大的问题是它的边际成本并不能像互联网模式那样接近于零，每一个人都是一个单独的 Token 服务成本，它其实更像物理世界。"}, {"ts": "01:19:19", "text": "一旦基模云化、基础设施化，就不容易有高年化收益；假定发债成本是 10%，你要产生收益年化最少要到 15% 以上，基础设施类的事很难做到。"}]}, {"id": "F4", "col": 2, "type": "framing", "bucket": "china_macro", "title": "【桶4·中国宏观】直接融资 5:5 转型 × 蓄水池缓搬 × 人民币防线", "summary": "用三蓄水池定位中国资金流向：24–25H1 资金缩回最安静的存款池，26 年 7–8 月起在低利率与定存到期推动下缓慢由池1（存款）流向池2（固收/债项理财），风险偏好仍保守尚未大举入池3（股市/地产）；底层金融结构已跃迁至直接/间接融资 5:5；全球唯二低息大国中，中国借资本管制筑坝 + 更核心的贸易结算结构变化稳住人民币，与日元溃败形成鲜明对照。", "provenance": "源", "tags": ["存款缓搬家", "直接融资转型", "资本筑坝", "贸易结算猜想"], "quotes": [{"ts": "44:23", "text": "中国今天因为大家的风险偏好都比较低，所以更多是从存款转去了债项所对应的理财端蓄水池，暂时还没有很多流到第三个最跌宕起伏的池子里。"}, {"ts": "53:54", "text": "另外一个保持低息的大经济体就是中国，中国有巨大储蓄，但因为有资本管制，加上今年做了离岸在岸资金出境和税务管理规则，所以钱不太好被吸走。"}, {"ts": "01:20:36", "text": "（人民币没贬）资本管制和外汇控制只贡献一小部分原因，更大的贡献和比例可能跟全球的贸易结构和贸易结算方式有关。"}]}, {"id": "M1", "col": 3, "type": "synthesis", "subkind": "splice", "bucket": "liquidity", "title": "【核心拼接】美元“反常识”潮汐律 × AI 基建高息举债错配", "summary": "两处关键跨层拼接：① **跨国抽水覆写教科书利率逻辑**（李丰 2024 年后悟出）：全球先大放水前提下，美国持续升息靠跨国抽水补回的水量远超本土股转债流失量，反推美股先跌后涨（22Q1–24 底）；反之当风险资产池已淤满全球热钱，一旦进入持续降息预期，外流全球将超本土回补，反致美股先涨后跌。② **产业终局拼上债市利率**：把“基模云化 = 低毛利基建”与“8–10%+ 高息举债 CAPEX + 上游存储/电力涨价”咬合，揭示商业回报与融资成本的不可持续负循环。", "provenance": "源", "tags": ["反常识潮汐", "跨国抽水覆写", "高息×低毛利错配"], "quotes": [{"ts": "01:09:26", "text": "这是我到 24 年之后确切说才发现的：如果全世界先有放水周期，美国持续升息抽进来的水量远超本土股票倒到债里的水量，反造成先跌后持续涨；降息若池3已淤满，反会先涨后持续跌。"}, {"ts": "01:04:20", "text": "上游存储和发电设施涨价推高算力中心建造成本，叠加发债成本上升与交付延期、收入不确定，开始出现递进的负向循环过程。"}, {"ts": "01:19:46", "text": "假定成本是 10%，你要产生收益年化最少到 15% 以上，基础设施类很难达到 15% 到 20%，所以这些一大串是全套起来的。"}]}, {"id": "M2", "col": 3, "type": "synthesis", "subkind": "history", "bucket": "liquidity", "title": "【历史四组对照】94–00 两轮升息 · 15–18 抽水 · 15–17 垂直云 · 14–17 智驾", "summary": "四组历史坐标系校准当下：① 94–96 升息引爆 97 亚洲危机 + 99–00 短升息借科索沃战争抽刚发行欧元顶出最后泡沫并刺破，对照 22 年大抽水 + 26 年二次加息（但今次缺大经济体溃败可供抽血）；② 15–18 升息周期被川普按停（仅抽一半）对照今次博弈；③ 15–17 垂直云热潮最终寡头化、5 年回报惨淡对照大模型；④ 14–17 自动驾驶泡沫由拼上限转向 L2/L3 安全边界对照 AI。", "provenance": "源", "tags": ["94-00周期", "科索沃抽欧元", "垂直云寡头化", "智驾L2/L3"], "quotes": [{"ts": "01:05:17", "text": "互联网周期经历了两轮升息：94–96 造成亚洲金融危机，99–00 短升息借科索沃战争抽了欧元的水顶住最后疯狂，最终刺破互联网泡沫。"}, {"ts": "01:08:45", "text": "本来是 15 到 18 的升息周期，后来被特朗普按停了，所以那是一个凑巧抽水抽了一半的阶段。"}, {"ts": "32:41", "text": "IaaS 当云真正变成普及化之后，考察的是全链条能力，很难通过垂直化很好生存下来，所以一定会寡头化；自动驾驶 14–17 年泡沫后出事故才有了 L2/L3 安全规定。"}]}, {"id": "M3", "col": 3, "type": "synthesis", "subkind": "books", "bucket": "liquidity", "title": "【明引书架与案例】《货币战争》·《日本式衰退》· 动物进化类比", "summary": "明引书目：《货币战争》（宋鸿兵，曾与其小范围面聊，重翻称当下更有收获）、《日本式衰退》（解析安倍经济学后日央行狂买国债与风险资产的“三边跷跷板”，作中国悲观极限参照）；明引人物/标杆：Michael Burry、克林顿（信息高速公路）、马斯克、黄仁勋、潘功胜、金沙江创投、特斯拉 FSD、耐克/麦当劳/Taco Bell、Oracle、华为昇腾；跨学科类比：动物无语言仍能物理捕食与协作。", "provenance": "源", "tags": ["《货币战争》", "《日本式衰退》", "Michael Burry", "动物无语言类比"], "quotes": [{"ts": "38:45", "text": "我前两天翻了当年很著名那本书叫《货币战争》，我还认识宋鸿兵还跟他聊过天……以前没看过，前两天翻了一遍之后，今天大家如果看这本书应该会收获更大一些。"}, {"ts": "01:15:15", "text": "有一本写得很有意思的书叫《日本式衰退》……安倍经济学那开始，日本央行持有了最大规模的风险资产和债，财政部发的债由央行买单，成了一个很难踩的三边跷跷板。"}, {"ts": "26:59", "text": "在没有语言的各种动物群体里，不影响它们逃避捕食、运动判断、抓东西……语言本身是降了维的，总是有信息缺失的。"}]}, {"id": "M4", "col": 3, "type": "synthesis", "subkind": "axioms", "bucket": "liquidity", "title": "【隐含底层公理】信用货币扩贫富 · 技术“上限→边界” · 基建低毛利铁律", "summary": "从全篇推理反推的 3 条隐含公理（未点名学派但全程驱动推演）：① **信用货币贫富铁律**：脱钩黄金后放水增速永超实体，资金涌入金融资产互抬价格，必然拉大贫富分化并转化为政治/地缘冲突；② **技术演化两段律**：泡沫上行期追上限、应用出界与下行期用白盒/物理定律定安全边界；③ **基础设施终局律**：一旦技术商品化调用且变动成本刚性，定价权归于成本结构，必由横向规模 + 纵向全栈寡头通吃。", "provenance": "推", "tags": ["脱金放水铁律", "上限转边界", "全栈寡头收敛"], "quotes": [{"ts": "37:51", "text": "只要钱的规模迅速增加，实体经济增长赶不上钱增长的速度，钱最后都会去各种金融资产里博弈抬价，不可避免导致有钱人赚更多钱、贫富分化拉大、积累社会矛盾。"}, {"ts": "11:51", "text": "在你不清楚能力边界和安全边界的情况下，它一定会有出界的行为……进了物理世界一旦出问题，就要求它可控制、越物理越白盒。"}, {"ts": "34:30", "text": "一到基础设施就是个低毛利生意，全靠横向规模和纵向产业能力链条（服务→模型→算力中心→自研硬件）来摊薄成本。"}]}, {"id": "O1", "col": 4, "type": "output", "subkind": "bet", "bucket": "liquidity", "title": "【硬押注 #1】本轮联储加息偏短期（2–3次），难现大规模跨国抽水", "summary": "判断本次美日加息属偏短期调节（市场预期 2 次、最长 3 次），非 1–1.5 年持续强加息周期；因全球无先期宽松蓄水、无大经济体溃败（日本虽脆弱但被迫跟加，日元 155–158 仍有破位风险）且中国筑坝，美国难大规模抽水，加息也未压下美债收益率；短期对港股与新兴市场构成流动性压力。", "provenance": "源", "bet_window": "2026 Q4 ~ 2027 Q1", "bet_status": "待验证", "tags": ["短期加息2-3次", "无大水可抽", "港股短压", "日元158破位"], "quotes": [{"ts": "54:50", "text": "你问我，我认为它最少是个偏短期的行为……这一轮升息按照现在短期预期，只有两次或最长三次。"}, {"ts": "01:07:31", "text": "这一次全球应该很难大规模被抽水，因为没有哪一个大经济体出现明显溃败并且资金可以大规模自由进出，可能唯一的例外就是日本。"}, {"ts": "59:48", "text": "从短期来看，升息（叠加年内不止一次预期）对港股是有压力的，它能及时反应国际资金在中国离岸资产上的流动性问题。"}]}, {"id": "O2", "col": 4, "type": "output", "subkind": "bet", "bucket": "industry_fin", "title": "【硬押注 #2】3–5 年基模云化寡头收割，独立纯模型长期回报远低预期", "summary": "3–5 年中期押注：基础模型将重演 2015 年后 IaaS 垂直云路径，商品化并退化为低毛利基础设施，独立单层模型公司 5 年回报将远低于当下高估值预期，最终由全栈（应用+模型+AIDC+自研芯片）大厂胜出；具身/世界模型将持续从带语言（VLA/VLM）向无“L”物理数学路线迁移。", "provenance": "源", "bet_window": "2029 ~ 2031（3–5年）", "bet_status": "待验证", "tags": ["基模云化", "独立模型跑输", "全栈大厂胜出", "具身去L"], "quotes": [{"ts": "31:15", "text": "看中期三五年，基础模型的能力也许最终会云化……做一层可能不一定够，做模型的人不一定能做成云，但做云的人如果基模迭代慢下来会很容易赶上。"}, {"ts": "34:42", "text": "按照今天的上行状况拿两年也许可以赚到钱；如果你拿五年，以当年 17 年到 23 年的垂直云来看，应该都跟当年大家预期要赚的钱差得非常非常远。"}, {"ts": "26:36", "text": "（具身从 L 往物理数学白盒偏）往后看会越来越可能出现偏到这边来，我最少不认为今天大语言基础模型就是将来各种 AI 的基础模型。"}]}, {"id": "O3", "col": 4, "type": "output", "subkind": "action", "bucket": "industry_fin", "title": "【投资动作】一级转向“白盒边界” × 严分大模型 2 年博弈 vs 5 年持有", "summary": "明确两项投资实操纪律：① 科技投资停止单纯追逐“能力上限”与营销新词，转向布局物理/数学白盒约束、安全边界与跨出纯 LLM 延长线的新架构；② 面对未上市大模型估值倒挂（超已上市智谱），必须按持有期限切割：2 年内做上市/流动性博弈尚有空间，但 5 年持有需严防云化杀估值与“亡羊补牢”高价接盘。", "provenance": "源", "tags": ["布局白盒边界", "严分持有期限", "警惕高价追筹"], "quotes": [{"ts": "12:01", "text": "这跟我们在内部投资讲的事也是一样：可能之前大家比较多关注的是能力上限，也许在这个阶段也应该关注一下能力的边界（加白盒与可控性）。"}, {"ts": "29:54", "text": "各路财务投资人都在拼命亡羊补牢……至于是不是为时未晚，我觉得要分短期（拿两年）和中期（拿五年）。"}, {"ts": "01:00:41", "text": "在这个时间点上，最难判断和最有意思的预期，就是你要看看最后这件事在靠借钱建数据中心的成长性公司上要怎么博弈。"}]}, {"id": "O4", "col": 4, "type": "output", "subkind": "second_order", "bucket": "industry_fin", "title": "【二阶推演】云端收费逼出端侧小模型 · 持续降息反致美股外流 · 外贸吃满 Q4", "summary": "三条反直觉二阶推演：① 因 AI 单次 Token 成本刚性、广告须贵 10x+ 才盖得住，云端先在高付费场景（编程/游戏）收费，79%–99% 日常低价值需求将被迫迁往免费**端侧小模型**（手机/PC）；② 若美未来开启持续 1 年+ 降息，淤满全球热钱的池3外流将超本土债转股，反演变为美股“先涨后持续跌”；③ 休战延至 1 月 10 日让外贸企业完整吃下占全年 ~40% 的 Q4 购物季。", "provenance": "源", "tags": ["端侧小模型崛起", "降息外流陷阱", "外贸Q4购物季"], "quotes": [{"ts": "21:17", "text": "第一阶段普及只能在高付费意愿或中高价值场景（编程、游戏）先出现；一旦普遍收费，大部分日常非高价值使用习惯就要转到不收费的端侧小模型，解决 79% 到 99% 的需求。"}, {"ts": "01:12:02", "text": "（一旦触发持续降息预期）在美国境内从一二池导到第三个池子的钱，反而不及从第三个池子流出到全世界其他池子的钱，所以会出现短期先涨、然后持续下降。"}, {"ts": "02:03", "text": "延期到 1 月 10 号跨完了黑五一直到元旦的整个购物季，对外贸企业（季度大致 2:2:2:4 分布）肯定是个好事。"}]}, {"id": "O5", "col": 4, "type": "output", "subkind": "calibration", "bucket": "noise_filter", "title": "【边界与校准】认错芯片会谈预判 + 5 处显性不知 + 悬置人民币之谜", "summary": "显性校准与诚实声明：① **当场校准**：原猜元首会谈必谈 AI 芯片（H100/H200 vs 昇腾），结果太具体并未兑现；② **认知回溯**：坦承美元持续升息靠跨国抽水反推美股涨，自己直到 2024 年后才发现；③ **5 处显性不知**：不知贸易延期 2 个月为何定 1 月 10 日、具身/世界模型太早期完全看不清且定义混乱、不知本轮加息具体持续多久、个别特殊路线模型暂不评价；④ **主动悬置**：人民币抗贬背后涉及全球贸易结构与结算方式变迁，留待下期拆解。", "provenance": "源", "tags": ["芯片预判未兑现", "24年后才悟透", "具身看不清", "留白下期"], "quotes": [{"ts": "02:40", "text": "有一个我预期了一下但后来没有兑现的是，本来我猜这次一定会谈谈跟人工智能芯片有关的问题……后来想可能太具体了，所以也没有在谈话当中体现。"}, {"ts": "24:05", "text": "（大模型公司号称做具身模型）实际今天太早期，完全看不清……世界模型大家定义不一样，到今天也没有非常清楚。"}, {"ts": "01:20:43", "text": "（人民币汇率没贬）外汇管制能贡献一小部分，但更大原因跟全球贸易结构和贸易结算方式有关，这个我们可以到下一趴再来讲。"}]}], "edges": [{"from": "I1", "to": "F0", "label": "降权未带企业家"}, {"from": "I1", "to": "F2", "label": "定性对表+延期"}, {"from": "I1", "to": "F3", "label": "AI管控边界信号"}, {"from": "I1", "to": "O5", "label": "芯片未上桌校准"}, {"from": "I2", "to": "F0", "label": "降权蒸馏/安全噪音"}, {"from": "I2", "to": "F3", "label": "Muse成本+Oracle债"}, {"from": "I3", "to": "F1", "label": "美债高企+经济裂痕"}, {"from": "I3", "to": "F4", "label": "日港跟加对照中国"}, {"from": "I4", "to": "F3", "label": "垂直云复盘+边界研判"}, {"from": "I5", "to": "F4", "label": "存款搬家+直接融资5:5"}, {"from": "I6", "to": "F3", "label": "Kimi抢筹+具身去L"}, {"from": "I6", "to": "O5", "label": "具身太早显性不知"}, {"from": "F0", "to": "M4", "label": "上行拼上限·下行画边界"}, {"from": "F1", "to": "M1", "label": "跨国抽水覆写利率"}, {"from": "F1", "to": "M2", "label": "94-00与15-18对照"}, {"from": "F1", "to": "M3", "label": "货币战争×日本衰退"}, {"from": "F1", "to": "M4", "label": "脱金放水扩贫富"}, {"from": "F2", "to": "O1", "label": "中选制约政策持续"}, {"from": "F2", "to": "O4", "label": "延至1.10保Q4外贸"}, {"from": "F3", "to": "M1", "label": "高息举债×低毛利基建"}, {"from": "F3", "to": "M2", "label": "垂直云+智驾历史对照"}, {"from": "F3", "to": "M3", "label": "动物无语言物理控制"}, {"from": "F3", "to": "M4", "label": "基建低毛利收敛律"}, {"from": "F3", "to": "O4", "label": "Token成本逼出端侧"}, {"from": "F4", "to": "O1", "label": "中国筑坝缩减抽水池"}, {"from": "F4", "to": "O5", "label": "留白人民币贸易结算"}, {"from": "M1", "to": "O1", "label": "短期加息难成大抽水"}, {"from": "M1", "to": "O4", "label": "持续降息反致池3外流"}, {"from": "M2", "to": "O1", "label": "今次缺溃败抽血源"}, {"from": "M2", "to": "O2", "label": "垂直云映射基模云化"}, {"from": "M3", "to": "O2", "label": "无语言路径佐证去L"}, {"from": "M4", "to": "O2", "label": "全栈寡头化推演"}, {"from": "M4", "to": "O3", "label": "一级转向白盒边界"}, {"from": "O2", "to": "O3", "label": "5年终局约束高价追筹"}]}, {"schema_version": "1.0", "episode": {"id": "ep112", "macro_num": 112, "vol": "Vol.238", "title": "全球资本市场，集体“缺钱”？", "recorded_date": "2026-10-20", "published_date": "2026-10-20", "duration_min": 86.8, "transcript_file": "transcripts/2026-10-20_宏观漫谈112.txt", "one_line_thesis": "2020–21 史诗放水推高各蓄水池后，全球已进入“无新水、互抽水”的流动性见顶期：连美元抽水也边际递减且顾此失彼（美债/美股/AI债/IPO全面抢水），未来两周半（议息×三季报×中选）将迎剧烈震荡；中国则以出口撑底、助贷出清、公募再平衡与平准子弹构筑提前防御。", "audio_url": "https://media.xyzcdn.net/62c6ae08c4eaa82b112b9c84/lptdvCfn8Elgq5cwD6ZgmqO5zmdS.m4a", "xyz_episode_url": "https://www.xiaoyuzhoufm.com/episode/6ad73cbbef67611cac7972a7", "apple_url": "https://podcasts.apple.com/us/podcast/vol-238-%E5%AE%8F%E8%A7%82%E6%BC%AB%E8%B0%88112-%E5%85%A8%E7%90%83%E8%B5%84%E6%9C%AC%E5%B8%82%E5%9C%BA-%E9%9B%86%E4%BD%93-%E7%BC%BA%E9%92%B1/id1635271946?i=1000797245337&uo=4"}, "buckets": [{"id": "liquidity", "name": "美元流动性周期", "color": "#2563EB", "bg": "#EFF6FF"}, {"id": "politics", "name": "政治周期与地缘", "color": "#7C3AED", "bg": "#F5F3FF"}, {"id": "industry_fin", "name": "AI 产业与金融杠杆", "color": "#D97706", "bg": "#FFFBEB"}, {"id": "china_macro", "name": "中国宏观与资产重配", "color": "#059669", "bg": "#ECFDF5"}, {"id": "noise_filter", "name": "筛噪与边界校准", "color": "#64748B", "bg": "#F1F5F9"}], "time_anchors": [{"id": "t_hist_97", "label": "1994–2000", "sub": "分税制 · 97亚危机 · 00切坏账", "phase": "past", "node_ids": ["M2", "M3", "F4"]}, {"id": "t_hist_08", "label": "2008–2018", "sub": "08危机 · 12放结汇 · 14汇改 · 18资管新规", "phase": "past", "node_ids": ["M2", "M3", "F2"]}, {"id": "t_hist_21", "label": "2020–2024", "sub": "史诗放水 · 21出口撑盘 · 蓄水池推顶", "phase": "past", "node_ids": ["F1", "M2", "F4"]}, {"id": "t_hist_26h1", "label": "2026 Q1–Q3", "sub": "3–5月美伊抽水 · Q2最FOMO · 7月大跌 · 8月新规", "phase": "past", "node_ids": ["I2", "I4", "F1", "F3", "F4"]}, {"id": "t_now", "label": "2026-10-20", "sub": "本期发布锚点 · 全球集体缺水", "phase": "present", "node_ids": ["I1", "I2", "I3", "I4", "I5", "I6", "F0", "O3", "O5"]}, {"id": "t_fut_nov", "label": "2026-10末–11初", "sub": "两周半窗：议息 · 三季报 · 中选 · 助贷T+3", "phase": "future", "node_ids": ["I3", "F2", "O1", "O2", "O3"]}, {"id": "t_fut_dec", "label": "2026-12–2027初", "sub": "12/1公募新规 · 中美关税缓和到期 · 全年GDP验真", "phase": "future", "node_ids": ["I4", "F4", "O2", "O4"]}], "nodes": [{"id": "I1", "col": 1, "type": "input", "source_kind": "public", "source_kind_label": "公开市场数据", "bucket": "liquidity", "title": "9月联储升息 × 美债高位发债 × 全球股汇承压", "summary": "9 月美联储升息推强美元，新兴市场汇率承压维稳（印度等）、日韩港股动荡、欧洲汇率及法国国债现收益率危机；美国 200–300 亿美元国债发债竞标倍数高、一级交易商兜底占比降，但长端收益率未降；美股 9 月底反弹呈产业链跷跷板，大跌后美债收益率才回落。", "provenance": "源", "tags": ["9月升息", "美债长端利率", "法国国债", "产业链跷跷板"], "quotes": [{"ts": "29:45", "text": "美国在 9 月份的升息显然造成了美元的强势……新兴市场的汇率大部分都受到了比较大的压力，日韩和香港股市也有很大挑战，法国国债也出现了收益率问题。"}, {"ts": "31:26", "text": "（美债发行）竞标倍率是比较高的，负责兜底的一级交易商占比显著低了，但是收益率没下去……钱要求你付出的代价并没有低。"}, {"ts": "32:28", "text": "美股科技股涨的方法是在产业链上你涨了 A 就得 B 跌，涨七姐妹存储和光就得跌……美股剧烈波动下跌之后，美债收益率才明显回落。"}]}, {"id": "I2", "col": 1, "type": "input", "source_kind": "public", "source_kind_label": "公开新闻与IPO", "bucket": "industry_fin", "title": "AI 债折价 × 明星 IPO 折价/暂缓 × 9月数据减速", "summary": "8 月起新发 AI 数据中心债少于 Q2，9–10 月自由现金流较差企业的存量数据中心债二级市场折价（票面 8% 卖至 14%）；Anthropic 说明会后估值由 2 万亿下调至 1.5 万亿；澳洲英伟达参投新数据中心公司大几十亿 IPO 与智能戒指 Oura Ring（150 亿）预路演后暂缓；台积电 9 月营收环比降；9 月下旬新闻称美拟建数据中心近半延宕或搁浅。", "provenance": "源", "tags": ["AI数据中心债", "Anthropic估值下调", "Oura暂缓IPO", "台积电环比降"], "quotes": [{"ts": "34:10", "text": "从今年 8 月份以来，新发的数据中心债数量明显少于二季度；进 9、10 月后，现金流较差企业的存量债在二级市场大幅折价，票面收益率 8% 被卖到了 14%。"}, {"ts": "35:05", "text": "Anthropic 说明会后立刻传出 IPO 估值从 2 万亿调低到 1.5 万亿；澳洲知名新数据中心公司大几十亿美金 IPO 暂停延迟；智能戒指 Oura Ring 150 亿美金预路演后也决定暂缓。"}, {"ts": "48:26", "text": "台积电 9 月营收同比仍好，但环比 8 月出现了下降……9 月下旬社会新闻披露，美国今年拟投建的数据中心大概接近一半会被延宕或搁浅。"}]}, {"id": "I3", "col": 1, "type": "input", "source_kind": "public", "source_kind_label": "公开政策与地缘", "bucket": "politics", "title": "中美元首缓和 × Polymarket 中选赔率 × 数据中心抗议", "summary": "9 月中美元首会谈将中美关税竞争缓和延至明年初；Polymarket 押注 11 月初美国中期选举共和党丢众议院概率近 90%、丢参议院超 50%；美国至少两个民主党州抗议数据中心建设，纽约对 Anthropic 上市提异议；央行行长潘功胜表态汇率与经常账户非线性关联，叠加 9 月大顺差下外储降小几百亿美元。", "provenance": "源", "tags": ["中美元首会谈", "Polymarket", "美国中选", "潘功胜表态"], "quotes": [{"ts": "05:59", "text": "得益于 9 月份进行的中美元首会谈，把中美关税竞争的激烈程度降下来了，并且把相对缓和的时间点最少延到了明年初。"}, {"ts": "46:19", "text": "以 Polymarket 来看，丢掉众议院几乎是 90% 的概率，参议院超过一半的概率丢……最近有两个民主党州在抗议数据中心建设，纽约也对 Anthropic 上市提出不同意见。"}, {"ts": "01:04:17", "text": "央行行长潘功胜特意讲了人民币汇率与一般账户之间不是线性关联……9 月超高增长进出口和更大顺差基础上，外汇储备反出现小几百亿美金下降。"}]}, {"id": "I4", "col": 1, "type": "input", "source_kind": "public", "source_kind_label": "公开中国数据与监管", "bucket": "china_macro", "title": "中国 9 月社融财政 × 助贷/公募新规 × 港股破发", "summary": "9 月直接融资占 49% 再超贷款；前 8 月财政收入 +5%、支出仅 +1.x%；CPI 0.9；非银金融存款减 1.9 万亿；居民短贷剧烈负增长；8 月 1 日助贷新规落地（年化红线从 24% 降至 4 倍 LPR）；公募防风格漂移/宽基窄投新规 12 月 1 日实行；国务院发新质生产力文件；港股近一个半月新股大面积破发、茶百道案冻结 40 余亿停牌；社保赴港支持离岸产品。", "provenance": "源", "tags": ["直接融资49%", "非银减1.9万亿", "8/1助贷新规", "12/1公募新规"], "quotes": [{"ts": "00:33", "text": "债券和股票相关的直接融资占比达到 49%，又一次超过贷款……前八月财政收入增加 5%，财政支出大概同比百分之一点几；9 月非银金融存款减少了 1.9 万亿。"}, {"ts": "13:30", "text": "今年把（助贷利率）上限调到了四倍 LPR，8 月 1 号开始执行助贷和互联网贷款平台新规……从 7 月份以来居民端短贷增量急剧减少、出现负增长。"}, {"ts": "54:25", "text": "公募基金关于风格偏离和漂移的管理办法从 12 月 1 号开始实行，给一年缓冲期……香港过去一个半月多新股绝大部分破发，最近还冻结四十多亿查茶百道。"}]}, {"id": "I5", "col": 1, "type": "input", "source_kind": "team", "source_kind_label": "团队跟踪与数据拆解", "bucket": "liquidity", "title": "内部跟踪：海外股汇异动 × 出口结构与 ARR 倒推", "summary": "群内持续跟踪转发新兴市场汇率与法国国债异动；将 Anthropic Q3 号称 50% 增速与确认过的 7 月 ARR 对齐倒推，发现 9 月增速很低；细拆中国 8–9 月海关出口数据，发现 AI/数字处理设备 8 月起“价增量减”，9 月对出口增长贡献率低于 8 月。", "provenance": "源", "tags": ["群内跟踪", "Anthropic分月倒推", "出口价增量减"], "quotes": [{"ts": "30:03", "text": "就像我们转到咱们群里的一样，新兴市场汇率大部分受压、日韩股市动荡，包括也转到群里讨论的法国国债出现了收益率危机。"}, {"ts": "48:00", "text": "Anthropic 虽然三季度号称增长了 50%，但以它原来确认过的 7 月 ARR（年化收入）拆下来看，9 月份是非常低的增长。"}, {"ts": "01:04:53", "text": "从 8 月份数据就已经能看出来，AI 或数字处理设备相关在中国出口里出现‘价增量减’，量微弱环比下降；9 月其对增长的贡献率已小于 8 月。"}]}, {"id": "I6", "col": 1, "type": "input", "source_kind": "private", "source_kind_label": "一级圈层非公开体感", "bucket": "china_macro", "title": "圈层体感：催收清零 · 港股配合作局邀约 · 美一级遇冷", "summary": "① 因董监高信息公开，去年底至今年 5 月日均收十几二十条催收短信，8 月中/9 月新规后一条全无；② 部分上市项目曾邀李丰个人参与“一月赚一倍”短炒（需公司配合，被拒）；③ 一级市场切身反馈：中国 8 月起不再一窝蜂躁动，美国新公司（含早期）与新基金融资同步变难。", "provenance": "源", "tags": ["催收短信清零", "短炒配合邀约", "美国一级募资难"], "quotes": [{"ts": "12:57", "text": "因为董监高信息在企查查上，从去年年底到今年 5 月每天收十几二十条催收短信；大概从 8 月中、9 月以来到现在一条都没收到过，一下子事情安静了。"}, {"ts": "01:03:44", "text": "我们有些公司上市，也有人来找我问要不要个人参与（一个月赚一倍的短炒），虽然我没有参与……这种东西是需要公司配合的。"}, {"ts": "01:25:50", "text": "过去这段时间美国一级市场出现两个问题：第一新公司（包括早期）没那么好融资了，第二新基金也没那么好融资了。"}]}, {"id": "F0", "col": 2, "type": "framing", "bucket": "noise_filter", "title": "【筛噪定性】十一旅游口径不可比 & 新质生产力非踩刹车", "summary": "两处主动筛噪：① 拒绝在十一旅游消费涨跌上耗精力——去年中秋国庆连休 8 天，今年拆分加拼假（3+3+7），出境游大增但无法切分，直接定性“同口径差不多”；② 纠偏国务院“新质生产力”文件“多禁止=踩刹车”的误读，定性为防扎堆极窄未来产业、引导传统/新兴/未来均衡投资。", "provenance": "源", "tags": ["口径不可比", "政策纠偏", "筛噪规则"], "quotes": [{"ts": "23:03", "text": "我们不花时间讨论十一旅游消费高了还是低了，去年中秋国庆连休 8 天，今年拆分加拼 3+3+7，完全不同口径很难同比，就认为总量略高、同口径差不多。"}, {"ts": "01:22:17", "text": "国务院关于新质生产力的政策指导虽提了很多不准和禁止，但跟 54 号文很像——不是踩刹车，而是防止所有人一窝蜂扎堆极窄的未来产业，要求传统/新兴/未来均衡布局。"}]}, {"id": "F1", "col": 2, "type": "framing", "bucket": "liquidity", "title": "【桶1·美元潮汐】全球进入“无新水、互抽水”流动性见顶期", "summary": "2020–21 人类历史最大放水后，各蓄水池水位皆已推顶（资产贵+止盈盘增，再推一格需更大流动性）；无新增“天降甘霖”下只能互相抽水，连美元抽水也遇边际递减（9 月动荡远弱于 3–5 月战争+转向那波）与内部股债/AI债/IPO 互博，谁都解不了渴。", "provenance": "源", "tags": ["无新水互抽水", "流动性见顶", "边际效应递减", "股债互博"], "quotes": [{"ts": "27:12", "text": "结论就是今天到了几乎谁的钱都不够用的时候……20 到 21 年印了人类历史上最多的钱，把每个蓄水池推高后，既然没有天降甘霖，全世界只能互相抽水。"}, {"ts": "38:16", "text": "数据中心发债支撑今天经济增长，顺利发行美债又是财政维继根本，这两件事在钱总量不够的情况下是个互博的过程……即便是对美元资产来看也到了顶的阶段。"}, {"ts": "41:04", "text": "每往上推一点止盈的钱越多、单价越贵，再往上举就需要比原来更大的流动性，但看起来没有……9 月升息抽水动荡已远小于 3–5 月，边际效应不断递减。"}]}, {"id": "F2", "col": 2, "type": "framing", "bucket": "politics", "title": "【桶2·政治周期】美国中选分裂风险 × 中美货币循环断裂", "summary": "① 美国中选若丢一院/两院，进入两党博弈并凸显联储独立性，且民主党“管控 AI 安全”叙事与州级数据中心抗议将压制 AI 野蛮扩张；② 贸易战剪断过去 20 年“中国实物压美通胀 ↔ 外储买美债供美财政军事”循环，叠加各国厌倦被美元潮汐收割，共推双币结算与去美元化（美元贸易占比降至 ~50%）。", "provenance": "源", "tags": ["两党博弈", "AI安全叙事", "中美循环断裂", "广义去美元化"], "quotes": [{"ts": "46:31", "text": "丢掉一院就进入两党博弈，联储独立位置变得更特别；且民主党有个重要叙事是要控制和管理人工智能的安全问题，不是野蛮发展。"}, {"ts": "01:12:12", "text": "过去 20 多年中国提供实物商品换回多印的美元，再买美债回流支持美国财政和军事；美国率先打断贸易端，中国就剪断回流买美债这一端。"}, {"ts": "01:15:39", "text": "各国都意识到被美元潮汐收割的痛苦，都有意愿用双币结算换取汇率自主权——国际贸易中美元结算占比已降至约 50%，本质上是广义去美元化。"}]}, {"id": "F3", "col": 2, "type": "framing", "bucket": "industry_fin", "title": "【桶3·产业金融】AI CAPEX 从“FOMO 奖励”逆转为“花穿惩罚”", "summary": "Q1 末–Q2 中科技巨头极度 FOMO（Token Maxing）激进宣布 CAPEX，Q2 末英伟达开启以租代买/信贷支持；但电力基建、内存涨价与居民抗议卡住近半数据中心落地，7 月半年报起资本市场规则反转——由“谁投得多谁涨”变“谁花穿现金流谁挨罚”，最不 AI 的苹果反涨，8 月后热潮速冷。", "provenance": "源", "tags": ["TokenMaxing", "以租代买", "自由现金流惩罚", "苹果反涨"], "quotes": [{"ts": "48:55", "text": "今年一季度末到二季度中科技行业进入最 FOMO 的季度，各大厂搞 Token Maxing、激进宣布 AI CAPEX，二季度末英伟达也开始做以租代买和信贷支持。"}, {"ts": "51:59", "text": "资本市场反馈反转了：年初是谁投得多谁股价涨得多，7 月发半年报后变成谁把自由现金流花穿了谁就被惩罚，相对最不 AI 的苹果反而在不断涨。"}, {"ts": "52:37", "text": "综合数据中心受电力涨价抗议延宕、资本市场负反馈和钱不够，大家的热潮在进了 8 月份之后就迅速冷下来了。"}]}, {"id": "F4", "col": 2, "type": "framing", "bucket": "china_macro", "title": "【桶4·中国宏观】外贸撑底 × 金融主动出清 × A股提前防御", "summary": "中国宏观与金融双线“提前拆弹”：① 经济呈“消费温和走出通缩 + 出口主力拉动 + 财政投资后置偏弱”；② 8 月助贷新规穿透监管、一把切掉高息多头借贷影子银行；③ A 股借 12/1 公募均衡新规 + 险资红利股 FVOCI 会计优势（不计当期波动）+ 国家队收回 90% 平准子弹提前防御；④ 双币结算（占华贸易约半）+ 企业顺差出海投资 + 香港离岸产品解构“顺差与外储非线性”。", "provenance": "源", "tags": ["财政靠后", "影子银行出清", "险资红利会计", "国家队平准"], "quotes": [{"ts": "08:31", "text": "中国今年经济差不多就长这样：消费走出通缩微弱恢复（CPI 0.9），靠进出口超预期贡献主要增长，政府投资靠后、投资整体成负拉动项。"}, {"ts": "14:00", "text": "8 月 1 号助贷新规穿透监管、严控多头借贷和以贷养贷，把银行和借款人之间的影子银行层一把切掉，能还的凑钱还、还不了的一次切坏账。"}, {"ts": "58:23", "text": "保险买分红率 4%–5%+ 的红利股，当期股价波动不计损益表，成为稳指数长期底仓；买科技股做价差则全计当期损益……加上 8 月公募再平衡引导与国家队收回 90% 平准子弹，A 股提前做了防御。"}]}, {"id": "M1", "col": 3, "type": "synthesis", "subkind": "splice", "bucket": "liquidity", "title": "【核心拼接】全球抽水抢钱网 × 中美台三线验证 AI 降温", "summary": "横向拼接“升息抽水 → 新兴股汇/法债危机 → 美债高息不降/美股跷跷板/AI债折价至14%/Anthropic与Oura受挫/美一级难募资”证明全局缺水；纵向拼接“台积电9月环比降 × Anthropic 9月ARR倒推低增 × 中国8–9月AI设备出口价增量减”，三地交叉验证 AI 热潮已于 8–9 月转冷。", "provenance": "源", "tags": ["全局缺水拼图", "三地交叉验证", "催化共振"], "quotes": [{"ts": "33:12", "text": "美国抽过来的水第一对美债没解渴，第二进美股也只能产业链轮流涨 A 跌 B，同时 AI 债折价到 14%、明星 IPO 折价暂缓——全部指向同一件事：全球流动性到底。"}, {"ts": "47:46", "text": "美联储月底议息、大公司三季报和美国中期选举这三件事是互相影响和扣起来的。"}, {"ts": "01:04:47", "text": "中国 8–9 月出口里 AI 数字处理设备出现‘价增量减’与增长贡献率下滑，从另一个维度与台积电 9 月环比降、Anthropic 9 月低增交叉验证了三季报动荡风险。"}]}, {"id": "M2", "col": 3, "type": "synthesis", "subkind": "history", "bucket": "china_macro", "title": "【历史四组对照】97 亚危机 · 00 切坏账 · 08 危机 · 21 出口撑盘", "summary": "① 1997–99 亚洲金融危机护港币教训 → 2012 前强制结汇攒 3–4 万亿外储（代价是丢货币自主权），2014 汇改吸取单向升值引热钱套利教训转双向波动；② 2000 年国有银行一把切掉国企坏账 → 对照 8/1 助贷新规切影子银行；③ 2008 危机后 VC 疯抢“立刻赚钱+先收钱”生意（如教育）对照本轮大周期；④ 2021 年出口超预期致财政投资靠后 → 对照今年前 8 月财政支出缓慢。", "provenance": "源", "tags": ["97亚危机与汇改", "2000切坏账", "2008危机", "2021出口撑盘"], "quotes": [{"ts": "03:00", "text": "过去几年唯一一次政府投资靠后是 2021 年，因为出口特别超预期三季度才加速；今年外贸同样超预期、前 8 月财政支出缓慢，跟 2021 年有一点像。"}, {"ts": "13:43", "text": "8 月 1 号助贷新规执行之后，几乎就像 2000 年国有银行一把切掉国资和地方企业放贷坏账一样，也是一把给它切掉。"}, {"ts": "25:38", "text": "上一次跌宕起伏的大金融周期在 08 年（15–17 较小），当时所有 VC/PE 突然只看立刻赚钱且先收钱的生意（如教育）……而在汇率上，99 年扛亚洲危机教训促成 2012 前强制结汇，汇改后又吸取单向升值引热钱套利教训。"}]}, {"id": "M3", "col": 3, "type": "synthesis", "subkind": "books", "bucket": "industry_fin", "title": "【明引制度与市场锚点】94 分税制 · 18 资管新规 · 54 号文 · 明星标的", "summary": "本期无明引书名，但高频调用制度文本、人物与标的锚点：① 制度锚：1994 分税制（吃饭/办事财政）、2018 资管新规（打掉银行资金池/防脱媒）、国资股权投资 54 号文、CIPS 双币结算、USAID；② 人物与平台锚：央行行长潘功胜、Polymarket；③ 标的/案例锚：英伟达、Anthropic、Oura Ring、台积电、苹果、长鑫科技、宇树、茶百道、秒针（08 年个人入行经历）、社保赴港、法国国债。", "provenance": "源", "tags": ["94分税制", "18资管新规", "54号文", "长鑫/宇树/茶百道", "社保赴港"], "quotes": [{"ts": "04:14", "text": "94 年分税制后形成‘吃饭财政’与靠房地产的‘办事财政’；2018 年资管新规打掉了银行资金池，今天同样不允许互联网平台在自己和银行间再建资金池（防脱媒）。"}, {"ts": "01:00:49", "text": "A 股的长鑫科技、宇树及两家上市大模型公司都属‘未解禁 + 既红又专’稀缺标的，易聚短期共识剧烈波动；港股茶百道因配合短炒被停牌冻结四十多亿。"}, {"ts": "01:19:47", "text": "最近社保也要去香港支持离岸人民币相关产品——社保是中国最大最重要的钱，它能参与的事必须非常重要且不能出问题。"}]}, {"id": "M4", "col": 3, "type": "synthesis", "subkind": "axioms", "bucket": "liquidity", "title": "【隐含底层公理】金融唯一基本面 · 涨慢跌快 · 筹码结构稳波动", "summary": "从全篇推理反推的 4 条隐含底层公理（不在单一原句框架直述，全程驱动判断）：① 金融市场唯一基本面是“钱有多少、去了哪里”，泡沫上限由流动性而非技术远景封顶；② 共识靠多年正循环慢聚、溃散靠外部黑天鹅快崩，顶部必经 2–4 次反弹而非直接坍塌；③ 资本市场稳定依赖长/中/短多层筹码结构，极端短炒共识必致暴涨暴跌；④ 汇率与外储安全靠“计价对冲 + 供需支撑 + 双向波动”而非硬行政干预。", "provenance": "推", "tags": ["流动性唯一基本面", "涨慢跌快", "筹码结构铁律", "双向波动防套利"], "quotes": [{"ts": "28:48", "text": "AI 技术创新是长线过程，但 AI 公司肯定有泡沫，泡沫大小永远只取决于钱的多少；金融的基本面就只有一个问题，就是钱有多少和去了哪里。"}, {"ts": "44:24", "text": "周期到顶之后的下跌都不是一下咔嚓下来的，要经过两三四次反弹才由外部黑天鹅触发向下共识；每个周期上去花很多时间，下来远快于上去。"}, {"ts": "01:03:32", "text": "资本市场的发展需要靠几层不同的筹码结构来构成，不能大家过度集中于越来越短的共识赚越来越快的钱。"}]}, {"id": "O1", "col": 4, "type": "output", "subkind": "bet", "bucket": "liquidity", "title": "【硬押注 #1】未来两周半超级动荡 × 三季报 8–9 月不及预期", "summary": "锁定 10 月底至 11 月初“美联储议息 × 科技巨头三季报 × 美国中期选举”两周半三重窗口将迎超级动荡；预判中美科技巨头三季报整体同比仍增，但 8–9 月分月增速将不及过高预期，且若 10 月联储再升息，其抽水扰动将弱于 9 月（边际递减）。", "provenance": "源", "bet_window": "2026-10 末 ~ 2026-11 中", "bet_status": "待验证", "tags": ["两周半动荡窗", "三季报8-9月减速", "10月升息边际递减"], "quotes": [{"ts": "43:56", "text": "接下来的这两周半是超级动荡的两周半（月底议息、大公司三季报、下月初美国中期选举），到下一期做的时候这些事应该都揭晓了。"}, {"ts": "43:16", "text": "如果 10 月份美联储再升一次息，可能起到的扰动效果仍然有，但边际效应递减，会比 9 月份升息起到的扰动再小一点。"}, {"ts": "52:58", "text": "三季度财报我猜大家都还增长，但如果分月看，尤其到了 8、9 月份之后可能增长不如预期，过了顶点就开始另一半程了。"}]}, {"id": "O2", "col": 4, "type": "output", "subkind": "bet", "bucket": "china_macro", "title": "【硬押注 #2】全年 GDP 4%–4.5% · 助贷 10 月底切账 · 人民币波动升值", "summary": "立下四条中国可验证节点：① 外贸全年高增、GDP 落 4%–4.5%（CPI 温和走出通缩）；② 居民助贷出清按 T+3 延续至 10 月底，逾期 3–6 个月集中切为坏账；③ 公募借三季报与 12 月 1 日新规前夕从拥挤科技股再平衡回流被抽水板块；④ 人民币对美元基本不贬、对其他货币双向波动中小幅升值。", "provenance": "源", "bet_window": "2026 Q4 ~ 2027 Q1", "bet_status": "待验证", "tags": ["GDP 4-4.5%", "10月底切坏账", "12/1公募调仓", "人民币波动升值"], "quotes": [{"ts": "09:32", "text": "今年全年外贸都能高增长，消费温和走出通缩，投资负拉动，最后 GDP 大概到 4 到 4.5 跟我的直观感受差不多。"}, {"ts": "16:16", "text": "（居民助贷清理）以 T+3 来算，8、9、10 月大概延续到这个月底，逾期三到六个月仍然不能还的就全部处理为坏账一次性冲掉。"}, {"ts": "01:21:31", "text": "人民币肯定还会保持相对美元最少持续不太贬值，对其他货币保持在双向波动中的小幅升值，但绝不能单向升值以防资金套利。"}]}, {"id": "O3", "col": 4, "type": "output", "subkind": "action", "bucket": "liquidity", "title": "【仓位动作】持有极小仓单倍裸空英伟达 + 暂缓加空等靴子落地", "summary": "① 保留两期前建仓并在 9 月底高点加倍的“单倍无摩擦裸空英伟达”极小仓位（目前微盈），作为全市场流动性周期观测标尺；② 原计划继续加空，但决定等未来两周半（议息/三季报/中选）剧烈震荡过去、靴子落地后再动；③ 建议个人与机构提前做均衡再平衡以抵御顶部回撤。", "provenance": "源", "tags": ["裸空英伟达", "暂缓加空", "提前再平衡"], "quotes": [{"ts": "37:13", "text": "我在两期前买了单倍无摩擦裸空英伟达，9 月底高点又加了一倍，仓位很小只作为观察整个流动性周期的标尺，今天还赚一丢丢。"}, {"ts": "44:03", "text": "我其实是打算加英伟达单倍裸空的，但没加的原因就是要等这两周半的跌宕起伏过完、靴子落地再看。"}, {"ts": "56:21", "text": "如果在流动性到顶的阶段，个人和机构提前把过度集中的科技股做均衡再平衡，假定到顶向下时受到的冲击会小很多。"}]}, {"id": "O4", "col": 4, "type": "output", "subkind": "second_order", "bucket": "china_macro", "title": "【二阶传导】A 股再平衡抗跌 · 去美元化推升购金 · 美 IPO 折价传回中国", "summary": "① 若流动性见顶急跌，高涨幅科技股跌最快，中国因提前引导公募再平衡+国家队握 90% 平准子弹，此前被抽水板块反而有望止跌微涨、整体抗跌；② 美元贸易占比下滑叠加外储减美债，持续强化各国央行（中国/巴西/哈萨克斯坦等）购金及香港离岸人民币产品扩容逻辑；③ 美 AI 明星 IPO 定价折价与一级募资遇冷，将反向传导压制中国拟上市 AI 公司。", "provenance": "源", "tags": ["被抽水板块止跌", "各国央行购金", "离岸人民币扩容", "IPO定价权传导"], "quotes": [{"ts": "57:31", "text": "一旦快速下跌，涨得最高的科技股掉最快，而在政策提前推动再平衡与国家队握有 90% 平准子弹下，原来被抽水很厉害的领域会止跌甚至小涨。"}, {"ts": "01:17:16", "text": "双币结算本质上是广义去美元化，若美元结算和储备占比长期下降且暂无单一替代品，各国央行（含中国、巴西、哈萨克斯坦）减美债增黄金及香港离岸金融产品扩容逻辑持续强化。"}, {"ts": "01:25:24", "text": "美国 AI 明星公司 IPO 定价折价、节奏受阻且一级市场同步难融资，因为定价权在那边，肯定也会传导影响中国拟上市的同类公司。"}]}, {"id": "O5", "col": 4, "type": "output", "subkind": "calibration", "bucket": "noise_filter", "title": "【边界与校准】6 处显性不知声明 + 严格区分“见顶”与“崩溃”", "summary": "显性盲区与诚实划界：① 政府发债与财政支出错配的具体原因“不知道”，专项债化债占比未细分；② 银行个贷不良率与影子银行切掉比例“看不到/不确定”；③ 传闻“险资 7 月追高 9 月卖科技”明确说“不确定”；④ 人民币汇率解析自陈“只是一个片面角度”；⑤ GDP 4%–4.5% 声明仅凭直觉“不是很确定”；⑥ 严格校准情绪——强调流动性“到顶”不等于“崩溃临界点”，顶部不会立刻咔嚓直跌。", "provenance": "源", "tags": ["显性边界", "见顶非崩溃", "数据不可得声明", "传闻存疑"], "quotes": [{"ts": "04:06", "text": "政府发债不低但财政支出慢，我不知道这里面有什么原因，专项债里用来化债的也没去细分比例……银行个贷不良占多少我也看不到，没有这样的数。"}, {"ts": "39:26", "text": "即便是对最能吸水的美元和美元资产来看也到了顶的阶段，但并不是说它到了崩溃的临界点，只是大家都抽不到足够多水了。"}, {"ts": "53:30", "text": "最近号称保险资金 7 月追高科技、9 月卖出，这个我不确定……（关于人民币汇率）我讲的这也只是一个角度和一个片面。"}]}], "edges": [{"from": "I1", "to": "F1", "label": "全球抽水失灵"}, {"from": "I2", "to": "F1", "label": "AI债/IPO抢水失败"}, {"from": "I2", "to": "F3", "label": "9月减速+数据中心搁浅"}, {"from": "I3", "to": "F2", "label": "中选分裂+AI安全阻力"}, {"from": "I3", "to": "F4", "label": "关税缓和撑出口"}, {"from": "I4", "to": "F0", "label": "十一/新质政策筛噪"}, {"from": "I4", "to": "F4", "label": "社融/助贷/公募防御"}, {"from": "I5", "to": "F1", "label": "法债与新兴股汇受压"}, {"from": "I5", "to": "F3", "label": "出口/ARR交叉减速"}, {"from": "I6", "to": "F4", "label": "催收清零+短炒出清"}, {"from": "I6", "to": "F1", "label": "美一级融资遇冷"}, {"from": "F1", "to": "M1", "label": "股债/AI债全局拼接"}, {"from": "F1", "to": "M4", "label": "流动性封顶泡沫"}, {"from": "F2", "to": "M2", "label": "97危机/汇改历史对照"}, {"from": "F2", "to": "M3", "label": "分裂博弈与制度锚"}, {"from": "F3", "to": "M1", "label": "三地微观减速印证"}, {"from": "F3", "to": "M4", "label": "正循环慢建与涨慢跌快"}, {"from": "F4", "to": "M2", "label": "00切坏账/21出口对照"}, {"from": "F4", "to": "M3", "label": "分税制/54号文/资管新规"}, {"from": "F4", "to": "M4", "label": "筹码结构稳波动"}, {"from": "F2", "to": "O1", "label": "议息×中选×财报共振"}, {"from": "M1", "to": "O1", "label": "三线减速验三季报"}, {"from": "M4", "to": "O1", "label": "顶部震荡非单边直跌"}, {"from": "F4", "to": "O2", "label": "外贸撑底+助贷T+3+汇率"}, {"from": "M2", "to": "O2", "label": "21撑盘与00切账参照"}, {"from": "O1", "to": "O3", "label": "等两周半靴子落地"}, {"from": "F1", "to": "O3", "label": "英伟达空仓作流动性尺"}, {"from": "F4", "to": "O4", "label": "再平衡+平准抗跌"}, {"from": "F2", "to": "O4", "label": "去美元化→央行购金"}, {"from": "M3", "to": "O4", "label": "社保赴港+离岸扩容"}, {"from": "I6", "to": "O4", "label": "美一级/IPO折价传导"}, {"from": "F0", "to": "O5", "label": "口径筛噪划清边界"}, {"from": "I4", "to": "O5", "label": "财政/不良/险资传闻待验"}, {"from": "F1", "to": "O5", "label": "区分“见顶”与“崩溃”"}]}, {"schema_version": "1.0", "episode": {"id": "ep113", "macro_num": 113, "vol": "Vol.240", "title": "中国资本市场的提前再平衡与全球股市波动（10.30录制）", "recorded_date": "2026-10-30", "published_date": "2026-11-03", "duration_min": 69.9, "transcript_file": "transcripts/2026-11-03_宏观漫谈113.txt", "one_line_thesis": "美股已处“全球无水 × 市值/M2达3.5倍”的流动性尾部宽幅震荡（尚非急跌），中国正借公募新规/险资/主动ETF提前再平衡，并同步将地产与银行存贷推向全面市场化与金融国际化，一级与产业政策全面转向“企业主创 + 场景落地”。", "audio_url": "https://media.xyzcdn.net/62c6ae08c4eaa82b112b9c84/lqlF4PXdQ6EjWHQIV1MDr1hSE-wn.m4a", "xyz_episode_url": "https://www.xiaoyuzhoufm.com/episode/6ae99c15c96c8942ec16a53d", "apple_url": "https://podcasts.apple.com/us/podcast/vol-240-%E5%AE%8F%E8%A7%82%E6%BC%AB%E8%B0%88113-%E4%B8%AD%E5%9B%BD%E8%B5%84%E6%9C%AC%E5%B8%82%E5%9C%BA%E7%9A%84%E6%8F%90%E5%89%8D%E5%86%8D%E5%B9%B3%E8%A1%A1%E4%B8%8E%E5%85%A8%E7%90%83%E8%82%A1%E5%B8%82%E6%B3%A2%E5%8A%A8-10-30%E5%BD%95%E5%88%B6/id1635271946?i=1000799572589&uo=4"}, "buckets": [{"id": "liquidity", "name": "美元流动性周期", "color": "#2563EB", "bg": "#EFF6FF"}, {"id": "politics", "name": "政治周期与地缘", "color": "#7C3AED", "bg": "#F5F3FF"}, {"id": "industry_fin", "name": "AI 产业与金融杠杆", "color": "#D97706", "bg": "#FFFBEB"}, {"id": "china_macro", "name": "中国宏观与资产重配", "color": "#059669", "bg": "#ECFDF5"}, {"id": "noise_filter", "name": "筛噪与边界校准", "color": "#64748B", "bg": "#F1F5F9"}], "time_anchors": [{"id": "t_hist_00", "label": "1929 / 2000 / 2008", "sub": "美股/M2达3.5倍极值 · 雅虎估值对照", "phase": "past", "node_ids": ["M1", "M2"]}, {"id": "t_hist_jp", "label": "1990–2015", "sub": "日本地产出清25年 · 2014中国金改影子银行教训", "phase": "past", "node_ids": ["M2", "F3"]}, {"id": "t_hist_21", "label": "2021–2025", "sub": "主动拆地产 · 22.11两周期叠加 · 25极度共识", "phase": "past", "node_ids": ["M1", "M2", "M4"]}, {"id": "t_now", "label": "2026-10-30", "sub": "本期录制锚点（三季报与金融街峰会后）", "phase": "present", "node_ids": ["I1", "I2", "I3", "I4", "I5", "I6", "F0", "O2", "O4"]}, {"id": "t_fut_12m", "label": "2026-11–12", "sub": "11.16 AI三季报收官 · 12.1公募新规 · 12月联储议息", "phase": "future", "node_ids": ["I1", "I2", "F1", "F2", "O1"]}, {"id": "t_fut_h1", "label": "2027 Q1–Q2", "sub": "巴菲特8–10月窗验真 · 一线地产触底 · 具身智能半年检", "phase": "future", "node_ids": ["O1", "O3", "F4"]}], "nodes": [{"id": "I1", "col": 1, "type": "input", "source_kind": "public", "source_kind_label": "公开市场数据与财报", "bucket": "liquidity", "title": "美股 AI 财报承压 × 超级抽血 × 联储高息困境", "summary": "谷歌大跌、亚马逊 FCF 预计转负，微软发 250 亿美元债吐回涨幅（英伟达等三季报至 11.16 收官）；Anthropic IPO 估值由 2 万亿争议降至 1.5 万亿，OpenAI 拟百亿级私募融资；10 月议息不变但又引导 12 月升息，美房贷利率 7%–8% 致 9 月起地产销售下滑。", "provenance": "源", "tags": ["AI三季报", "Anthropic IPO", "微软发债", "联储12月升息"], "quotes": [{"ts": "00:29", "text": "谷歌已经是有一个比较大幅的下跌了，甚至包括亚马逊，也号称他的自由现金流也要为负了……市场最少不奖励激进资本开支这件事。"}, {"ts": "03:31", "text": "（Anthropic）先开始说 2 万亿，前一段时间又说 1 万 5……OpenAI 虽然不上市，但他要赶紧筹集一笔几百亿美金、大概 1 万多亿估值的私募融资。"}, {"ts": "03:53", "text": "微软在资本开支上算谨慎了，市场也给予了奖励；但紧接着微软披露要融一笔 250 亿美金的债，原来的奖励也就向下跌了一些。"}]}, {"id": "I2", "col": 1, "type": "input", "source_kind": "public", "source_kind_label": "公开监管与A股数据", "bucket": "china_macro", "title": "公募12.1新规 × 险资三季报巨震 × 主动ETF与指数限权", "summary": "8–9 月起监管处罚公募风格漂移/集中持仓，新规 12.1 实行；多家大险企三季报净利大降（账面投资减值）；主动 ETF 集中募资运作；6 月年中指数调入大批高位科技股，近期新规限制单股权重 ≤15%（针对 3–4 万亿长鑫及将上市的长存）；近两周宽基放量。", "provenance": "源", "tags": ["公募管理办法", "险资三季报", "主动ETF", "15%权重上限"], "quotes": [{"ts": "11:48", "text": "从 7 月份那次大跌之后，从 8、9 月份开始，对公募基金的风格漂移和集中持仓做了个例处罚，出了公募基金管理办法，12 月 1 号开始实行。"}, {"ts": "13:22", "text": "在三季报发布的时候，大家已经看到一些大型保险公司损益表上体现出来的净利润出现了较大幅度的下降，最大归因是投资账面减值。"}, {"ts": "25:18", "text": "在指数构成当中有一条很有意思：单只股票在指数中占的权重不能超过 15%……这是针对长鑫的，因为长鑫一进入股指就占了 15% 以上。"}]}, {"id": "I3", "col": 1, "type": "input", "source_kind": "public", "source_kind_label": "公开中国政策与金融数据", "bucket": "china_macro", "title": "地产150万贴息 × 外资行改口 × 非银存款骤降1.9万亿", "summary": "150 万总价/120 平首套房贷财政贴息 1 个点（自查北京 200 万以下占交易一半），北上杭蓉深等多城因城施策；外资投行 9–10 月改口看今年底/明年初一线企稳；9 月非银金融存款骤降 1.9 万亿，银行定存/大额存单逼近 2%，9 月财政部千亿注资国有大行与险企。", "provenance": "源", "tags": ["150万贴息", "外资行改口", "非银存款-1.9万亿", "财政部千亿注资"], "quotes": [{"ts": "40:41", "text": "最后出了这个政策，是 150 万总价和 120 平米的首套，这两个条件约束内的首套可以做财政贴息，贴一个点。"}, {"ts": "41:20", "text": "我去查了一下数，还有点诧异：北京 200 万以下的总价房屋，居然也占了北京房屋交易的一半。"}, {"ts": "46:41", "text": "9 月份非银金融存款（券商、理财、保险等）减少了 1.9 万亿……9 月份有很多定期和大额存单利率明显提高了，已经快接近 2% 年化。"}]}, {"id": "I4", "col": 1, "type": "input", "source_kind": "public", "source_kind_label": "公开金融与产业政策", "bucket": "politics", "title": "金融街/外滩峰会全面放开 × 两办科技文件与54号文", "summary": "金融街峰会宣布取消存贷款指导利率全面市场化、清算牌照授 Visa、外管局放宽外汇管理、外资行 3 年大额存单推至 1.92%–1.93%、花旗新开券商、社保赴港撑离岸债、国泰+海通等券商合并；8 月来两办发新质生产力/科创文件及国资 54 号文（“一禁止三不准”）。", "provenance": "源", "tags": ["金融街峰会", "Visa清算牌照", "两办文件", "国资54号文"], "quotes": [{"ts": "46:04", "text": "在金融街峰会上央行行长和外管局局长的发言……第一个是取消了存贷款指导利率，原则上把存贷款利率完全推向市场化。"}, {"ts": "52:40", "text": "在金融街峰会开幕前，中国把底层清结算牌照给了 Visa……加上外管局对境内外外汇和未结汇的新规，展现出更多对外资金融机构开放的信号。"}, {"ts": "01:00:29", "text": "最近关于新质生产力和两办支持科技创新的文件，加上国资管理 54 号文……官媒解读特别突出要让企业、尤其是民营企业作为科技创新的主体。"}]}, {"id": "I5", "col": 1, "type": "input", "source_kind": "team", "source_kind_label": "峰瑞内部研究与实盘", "bucket": "liquidity", "title": "团队研究与实盘：巴菲特8–10月现金窗 & 4人仓位对照", "summary": "内部研究统计巴菲特现金占比峰值距市场急跌约 8–10 个月（本轮峰值在 3 月，恰临窗口；5 月买谷歌优先股 350→280）；二级团队 4 人中其余人极轻仓（±2%–3%），李丰超 50% 仓且过早切老登略亏；英伟达单倍裸空均价 ~223、月磨损 ~3% 至 ~217，仅微赚。", "provenance": "源", "tags": ["巴菲特现金窗口", "团队实盘", "英伟达单倍裸空", "重置磨损"], "quotes": [{"ts": "18:39", "text": "我和同事研究过巴菲特高现金仓位和资本市场急速下跌的时间差，大概是 8 到 10 个月……他的现金占比最高点是 3 月，加一加正好到了这个窗口。"}, {"ts": "35:34", "text": "包括我在内的四个二级市场同事，大部分人仓位都非常轻，基本在 1 附近（正负 2–3%）；我算仓位比较多的，超过 50%。"}, {"ts": "06:50", "text": "我买英伟达单倍裸空平均价格大概在 223 块左右，经过一个月每日重置磨损把成本降到了大概 217 块左右，现在仍然是赚的但赚很少，仓位很小。"}]}, {"id": "I6", "col": 1, "type": "input", "source_kind": "private", "source_kind_label": "一级圈层与董事一手调研", "bucket": "industry_fin", "title": "一手核实：B站董事发债经验 × 具身智能急冻 × 听众实盘反馈", "summary": "结合任 B 站董事亲历解释中资大厂赴港发优先/可转债成本极低且银团含中资离岸美元；向被投企业核实机器人与数采商循环交易曝光后部分基金 9 月起停投具身智能；圈内朋友三季度止盈美股科技后追问为何空英伟达不空高杠杆新云 CoreWeave。", "provenance": "源", "tags": ["B站董事视角", "具身智能停投", "CoreWeave", "圈层反馈"], "quotes": [{"ts": "10:42", "text": "因为我在 B 站做董事，他们也做了优先级别债务发行，在香港主上市地融资成本非常低，而且通常挂可转债或优先权安排，银团中肯定有中资银行离岸美元。"}, {"ts": "01:05:21", "text": "突然出现机器人和数据采集商之间有各种循环交易之后，我问了一下我们的被投企业，有的基金从 9 月份开始就说今年不再投具身智能机器人了。"}, {"ts": "07:21", "text": "有两个多年的朋友三季度及时止盈没亏损，问我为什么空英伟达而不空 CoreWeave 这样的新云——我们 8 月做研究时杠杆风险最高的确实是新云。"}]}, {"id": "F0", "col": 2, "type": "framing", "bucket": "noise_filter", "title": "【筛噪定性】美股尚处尾部震荡（非急跌）× 拆穿一二级共识分裂", "summary": "先降噪定性：当下只是“推石头上坡推不动但未滚落”的宽幅震荡，肯定不是急跌窗口；触发急跌的多是无法预测节点的外部黑天鹅。同时解构“二级股债大佬（肯·格里芬）认泡沫 vs 一级/创业者认这次不一样”的分裂——前者盯金融流动性，后者被财富效应绑架为纯技术归因。", "provenance": "源", "tags": ["非急跌定性", "外部黑天鹅", "一二级共识分裂"], "quotes": [{"ts": "04:11", "text": "现在肯定不是急速下跌，只是个股的大幅波动……就像推着石头往上滚推不动了，但石头也还没掉下来；一旦开始急速下落，钱会大量涌出。"}, {"ts": "05:03", "text": "每一次触发急速下落的事件都不是市场本身的事情，通常是外部事件触发避险或连锁反应——一般不是这条路上的黑天鹅，而是别的地方突然闯进来一个。"}, {"ts": "34:25", "text": "纯看金融和流动性（如做二级或债的）会意识到资本周期的存在；而被技术里的财富效应凝聚出来的共识，就会把它解释为纯技术。"}]}, {"id": "F1", "col": 2, "type": "framing", "bucket": "liquidity", "title": "【桶1·美元潮汐】资金风向逆转 × 全球无水 × 高息长尾杀伤", "summary": "市场叙事从“比谁更 AI”切向“查谁有回报、惩罚激进负债 CAPEX”；全球央行被迫跟随升息护汇率/抑通胀，全局已缺水，联储维持强势美元抽血有限，反抬高国债、房贷（7%–8%）与数据中心发债成本，放大资金抽血脆弱性。", "provenance": "源", "tags": ["CAPEX考核转向", "全球被迫升息", "7-8%房贷", "数据中心融资成本"], "quotes": [{"ts": "01:18", "text": "大家从原来计较看到底谁更 AI，到今天计较谁能靠 AI 获得收入与预期回报……本质是资本周期到了尾部钱不够了，融资愿望又显著更多。"}, {"ts": "38:56", "text": "9 月份升息抽的血不够，因为全球为了本币汇率或抑制通胀都在被迫升息，全球的钱已经都比较缺了，维持美元强势能抽的血是有限的。"}, {"ts": "39:35", "text": "但升息造成的实质长期影响是利息成本升高：美国房贷利息到 7%–8% 致 9 月起卖房持续下滑，同时把国债和数据中心发债的融资成本也提起来了。"}]}, {"id": "F2", "col": 2, "type": "framing", "bucket": "china_macro", "title": "【桶4·中国宏观】A股提前再平衡机制 × 险资会计与主动ETF补丁", "summary": "7 月大跌后监管借 12.1 公募新规倒逼资金 9–11 月均衡化；拆解险资“差价入当期损益 vs 分红入其他收益”记账法（叠加分红险 2.6%–3% vs 债息 ~2%），三季报巨震倒逼长钱买蓝筹；主动 ETF 修复年初国家队卖 1.2 万亿宽基反“双倍抽血”蓝筹的教训；15% 单股上限防大市值绑架指数。", "provenance": "源", "tags": ["提前再平衡", "险资记账准则", "主动ETF平准补丁", "蓝筹双倍抽血"], "quotes": [{"ts": "14:14", "text": "保险买股票分两种记账法：买差价当期必须记入损益，买蓝筹拿分红股价波动不记入当期损益……三季报利润巨震会倒逼保险多买分红稳的长钱资产。"}, {"ts": "21:41", "text": "年初国家队为平准科技拉高指数被迫卖掉 1.2 万亿宽基（大多是蓝筹），导致蓝筹被双倍抽血；现在放主动 ETF，是在修补只能靠被动 ETF 平准的教训。"}, {"ts": "24:02", "text": "6 月股指调仓正好卡在科技股接近顶部时调入大批高价科技股，导致再平衡下跌更显著带下来股指；新规限单股权重不超 15%，就是怕大幅回撤不好平准。"}]}, {"id": "F3", "col": 2, "type": "framing", "bucket": "politics", "title": "【桶2·制度转向】地产与间接金融全面市场化 × 金融国际化新周期", "summary": "将过去一年半零散政策串成整局：① 地产去预售/高杠杆后，房企、土地财政、银行全面推向市场化，财政只贴息托底最弱两端；② 存贷利率市场化前，先千亿注资国有大行 + 压助贷至 4 倍 LPR/禁银行脱媒，防中小行“高息短存+资产黑箱”爆雷；③ 放行 Visa/外资行/花旗 + 促券商合并 + 确立香港离岸人民币中心。", "provenance": "源", "tags": ["全面市场化", "禁止银行脱媒", "金融国际化", "香港离岸人民币"], "quotes": [{"ts": "42:35", "text": "政府把房地产开发、地方土地财政和银行开发贷全部推向完全市场化，只在能力最弱的供需两方（弱地方与低总价刚需）拿财政做贴息托底。"}, {"ts": "48:48", "text": "9 月先给国有大行和险企千亿注资补血，去年 10 月起出清助贷、利率压到 4 倍 LPR 且禁止银行脱媒当资金池，都是为今天存贷款利率全面市场化铺垫。"}, {"ts": "56:30", "text": "中国金融进了新周期：推银行市场化与国泰海通等券商合并提竞争力，同时对 Visa/外资行/花旗放口子，并确立香港作为资本项目全放开前的离岸人民币金融中心。"}]}, {"id": "F4", "col": 2, "type": "framing", "bucket": "industry_fin", "title": "【桶3·产业转向】两办定调“民企主创+三层落地” × 一级拆泡沫", "summary": "产业政策发生重大现实主义转向：从“只追前沿/防卡脖子”转向“进入经济主体做应用”；明确民营企业为科创与转化主体（企业提需求、院所配合），54 号文严禁地方一哄而上招商；科技按三层嵌入（传统制造、成规模新兴产业、未来产业多元探索商业模式），直接加速具身智能等高热赛道去泡沫。", "provenance": "源", "tags": ["民企科创主体", "三层场景落地", "反一哄而上", "一级去泡沫"], "quotes": [{"ts": "01:01:02", "text": "官媒解读特别突出要让企业、尤其是民营企业作为科技创新的主体，由企业提出需求，科研院所配合攻关，并在企业端完成转化。"}, {"ts": "01:02:16", "text": "结合国资 54 号文‘一禁止三不准’不要一哄而上招商，科技一定要进三类场景：规模性中附加值制造业、已有规模的新兴产业（新能源/商业航天），以及未来产业多元路线探索商业模式。"}, {"ts": "01:04:05", "text": "最大变化是从之前只追前沿、防卡脖子，指向要进入中国经济主体和基础规模产业里去做应用——更现实主义一点。"}]}, {"id": "M1", "col": 3, "type": "synthesis", "subkind": "splice", "bucket": "industry_fin", "title": "【核心拼接】长期技术周期 × 史上最大资本周期（皮肉分离法）", "summary": "北大授课核心方法论：把真实长期的 AI 技术周期，与占全球广义货币 1/5 的人类史上最大资本周期做“皮肉分离”；后者制造的巨额财富效应把短期技术外延极度加杠杆，22.11 起步慢（23–24 中国大模型无人投），25 年以来演化为“不允许非共识”的线性外推。", "provenance": "源", "tags": ["皮肉分离法", "广义货币1/5", "不允许非共识", "线性外推"], "quotes": [{"ts": "31:23", "text": "我前两天在北大讲课讲到，技术周期和资本周期要分开来看……这次资本周期聚集的钱占全世界广义货币的五分之一，是人类历史上最大杠杆。"}, {"ts": "32:12", "text": "它通过制造巨大财富效应极大放大了短周期内的技术周期外延；短期放大杠杆是由资本做的，大家却很难把皮和肉分开来。"}, {"ts": "33:54", "text": "23–24 年中国大模型几乎只有国资投、毫无共识；到 25 年以来巨大财富效应让共识变成‘不允许非共识’，大家只能线性外推，不再考虑别的选项。"}]}, {"id": "M2", "col": 3, "type": "synthesis", "subkind": "history", "bucket": "liquidity", "title": "【历史四组对照】市值/M2=3.5倍 · 雅虎vsAnthropic · 日本25年 · 14年金改", "summary": "① 美股总市值/美国 M2 达 3.5 倍，对齐大萧条/2000/2008 三大顶部；② 雅虎千亿 vs Anthropic 1.5–2 万亿（M2 扩 6–7 倍 + 2020 全球印钱回流放大至 ~10 倍）；③ 2021 主动刺破地产（几年触底）对照日本市场化破灭（至安倍经济学 ~25 年）；④ 2014 金改放宽影子银行对照本轮“先清助贷再放利率”。", "provenance": "源", "tags": ["市值/M2=3.5倍", "雅虎vsAnthropic", "日本25年出清", "2014金改"], "quotes": [{"ts": "37:04", "text": "今天美国 M2 是雅虎当年的 6 到 7 倍，叠加 2020 全球印钱回流使市值高了 10 倍；美股总市值对应美国 M2 已达 3.5 倍，历史上只有大萧条、互联网泡沫、08 金融危机摸过这高值。"}, {"ts": "29:08", "text": "21 年主动刺破地产泡沫很痛苦但几年就近触底；如果允许泡沫市场化到尽头再破灭，大概就是日本状况——直到安倍经济学前经历了约 25 年。"}, {"ts": "50:11", "text": "2014 年金融改革调整导致中间冒出助贷/影子银行这一层；今天存贷全面市场化前先把中间层变薄出清，避免中小行沦为高息短存资金池。"}]}, {"id": "M3", "col": 3, "type": "synthesis", "subkind": "books", "bucket": "politics", "title": "【明引人物与标杆案例】巴菲特 · 肯·格里芬 · 韩国权重 · DeepSeek/宇树", "summary": "人物锚点：巴菲特（保险底仓决定长钱价值投资，及 8–10 月现金律与接班人买谷歌回撤）、肯·格里芬（二级喊泡沫代表）、朱啸虎（北大同场授课非共识参照）；市场/企业案例：韩国指数（前两大占 40%–50% 权重巨震）与美股（前三占近 20%、前十占近 40%）、B 站、CoreWeave、长鑫/长存、国泰+海通、DeepSeek/宇树。", "provenance": "源", "tags": ["巴菲特", "肯·格里芬", "朱啸虎", "韩国指数权重", "DeepSeek/宇树"], "quotes": [{"ts": "18:02", "text": "巴菲特之所以能永久持有、看重自由现金流与分红回购，最底层是因为他的底仓资金是自己的保险资金——这就是长钱长投。"}, {"ts": "26:12", "text": "韩国前两家（三星等）贡献了指数权重 40%–50%，一波动大盘恨不得上下熔断；美国前三（苹果微软英伟达）占近 20%、前十占近 40%，也会放大涨跌幅。"}, {"ts": "01:01:35", "text": "确立民企为科创主体，跟过去一段时间在最重要科技领域的竞争有关——包括 DeepSeek、宇树以及芯片企业，当然还有长鑫、长存这种国资重资本开支。"}]}, {"id": "M4", "col": 3, "type": "synthesis", "subkind": "axioms", "bucket": "liquidity", "title": "【隐含底层公理】资金属性定行为 · 主动拆雷换时间 · 极度共识即分叉点", "summary": "从全篇推理反推的 3 条隐含公理（未点名学派但贯穿全局）：① 资金负债与会计考核属性决定投资策略（巴菲特保险长钱与中资险资记账规则同源）；② 提前主动拆泡沫/再平衡是用短期剧痛换取数倍的长期出清速度；③ 共识统一到“不允许非共识”时，赔率倒挂，必须沿分叉路径布局。", "provenance": "推", "tags": ["资金属性铁律", "主动拆雷换时间", "极度共识寻分叉"], "quotes": [{"ts": "18:25", "text": "他的投资方法底层是因为最底层的资金是保险资金，决定了长钱长投。（跨段呼应险资损益记账规则决定其权益配置转向）"}, {"ts": "29:55", "text": "你提前爆掉大概就是这几年，如果你像日本一样爆掉就是更长时间（约 25 年）——大概就是这个区别。"}, {"ts": "01:09:18", "text": "当认同高度统一、25 年以来大家习惯顺着一条路直线延长往前看的时候，我们就看一些分叉出去的路——比如变构的模型和方法。"}]}, {"id": "O1", "col": 4, "type": "output", "subkind": "bet", "bucket": "china_macro", "title": "【硬押注】一线地产年底/明年初触底 × 具身智能半年退潮 × 巴菲特窗口临近", "summary": "① 中国一线地产在贴息与因城施策下已近触底（年底/2027 年初企稳），将解除消费最大约束；② 具身智能再看半年估值难回泡沫高点，唯“左手干活落地 + 右手联合院所攻关”者胜出；③ 巴菲特 3 月现金峰值 + 8–10 个月窗口直指年底至明年初美股高危期。", "provenance": "源", "bet_window": "2026-11 ~ 2027 Q2", "bet_status": "待验证", "tags": ["一线地产触底", "具身智能半年退潮", "巴菲特8-10月窗"], "quotes": [{"ts": "43:27", "text": "房地产这个盘子，我的观点是已经差不多了，外资行一致口径今年底明年初（一线企稳）——这个触底就解决了制约消费的最大问题。"}, {"ts": "01:07:05", "text": "机器人企业再看半年，多半只能长成左手能落地干活、右手联合院所搞科研命题，但估值应该很难再有以前的热度和泡沫水平了。"}, {"ts": "18:54", "text": "（巴菲特）现金占持仓比例最高点是 3 月，把时间加一加，大概正好到了 8 到 10 个月到危机急速下跌的这个窗口。"}]}, {"id": "O2", "col": 4, "type": "output", "subkind": "action", "bucket": "liquidity", "title": "【一二级操作】二级轻仓避尾部 × 空头防轧空磨损 × 一级看端侧与变构", "summary": "二级：流动性尾部最难赚钱，宜轻仓控波动；观测空仓应选最不拥挤的头部（英伟达）而非拥挤新云（CoreWeave），单日重置工具磨损大忌长持、仅在单边急跌黑天鹅确立时考虑加码。一级：押注生物医药、AI 2C 端侧/消费电子/芯片，并逆共识布局新型传感器与非 Transformer 变构架构。", "provenance": "源", "tags": ["尾部轻仓", "空头防轧空", "AI端侧2C", "非Transformer变构"], "quotes": [{"ts": "05:44", "text": "流动性周期的最后一波钱是最难赚的，很难选准个股，会经历大幅波动……这个时候非常难赚钱。"}, {"ts": "07:51", "text": "CoreWeave 等新云是空仓最拥挤个股，会面临巨大轧空波动；我选最不拥挤的英伟达单倍裸空作观测，单日重置工具涨跌磨损大，不适合长持，除非确定单向下跌。"}, {"ts": "01:08:16", "text": "一级除了生物医药，重点看 AI 2C 应用/端侧芯片/消费电子（能收到钱）；并看分叉路线——制造新数据的传感器和非 Transformer 变构模型架构。"}]}, {"id": "O3", "col": 4, "type": "output", "subkind": "second_order", "bucket": "china_macro", "title": "【二阶推演】美股崩盘时A股抗跌性 × 大行/高分红受益 × 固收理财承压", "summary": "① 提前再平衡虽致近期高位科技跌得快且深，但当美股真现泡沫破裂急跌时，中国股市虽难免跟跌，跌幅与烈度将显著缓和；② 存贷市场化短期利好网点与低资金成本占优的国有大行，居民赎回理财转高息定存施压固收理财与险企新单；③ 三季报教训叠加政策推动险资持续流向高分红蓝筹。", "provenance": "源", "tags": ["A股抗跌缓震", "国有大行受益", "固收理财承压", "险资买蓝筹"], "quotes": [{"ts": "28:19", "text": "如果你提前进行再配置，在外围美股泡沫破裂最急速下跌时，你仍然会下跌，但下跌的幅度和激烈程度可能会减缓一些。"}, {"ts": "47:49", "text": "银行定存利率逼近 2% 抢走理财赎回，对险企新单和底层是债的固收理财压力较大；存贷市场化短期利好网点多、品牌高、资金成本低的国有大行。"}, {"ts": "16:28", "text": "大型险企三季报经历巨幅利润波动后，会更推动他们在持仓结构里显著提高蓝筹或高分红股票占权益投资的比例。"}]}, {"id": "O4", "col": 4, "type": "output", "subkind": "calibration", "bucket": "noise_filter", "title": "【边界与自我校准】坦承实盘微亏与磨损 · 标明多处揣测与不可测边界", "summary": "自我校准：坦承自己在团队 4 人中表现最差（仓位超 50% 且二季度过早从科技切去“老登”被抽血，整体波动 ±3%–4%），实盘披露英伟达单倍裸空一月磨损 ~3%。显性边界：明确标出“急跌节点判断不了”“险资买蓝筹与金融街政策串联均属个人揣测”“巴菲特已退休规律或被打破”“朱啸虎当前观点不确定”。", "provenance": "源", "tags": ["实盘自省", "3%磨损披露", "政策揣测免责", "拐点不可测"], "quotes": [{"ts": "36:01", "text": "我们四个同事里我算表现差的，因为我仓位超 50% 且二季度过早调到了避险老登里被猛抽了一回血，波动幅度在正负三四个点。"}, {"ts": "05:03", "text": "问现在是不是确定急速下跌的开始？我说这个应该判断不了……很难确定下跌的节点。"}, {"ts": "45:48", "text": "在开完金融街峰会把所有政策连起来，我大概才搞清楚了——当然这是我的揣测，供大家理解。"}]}], "edges": [{"from": "I1", "to": "F0", "label": "尾部震荡定性"}, {"from": "I1", "to": "F1", "label": "抽血×高息杀伤"}, {"from": "I2", "to": "F2", "label": "再平衡与新规补丁"}, {"from": "I3", "to": "F3", "label": "地产贴息+理财回流"}, {"from": "I4", "to": "F3", "label": "利率放开+金融开放"}, {"from": "I4", "to": "F4", "label": "两办+54号文转向"}, {"from": "I5", "to": "F0", "label": "实盘与现金窗印证"}, {"from": "I6", "to": "F3", "label": "港股离岸融资生态"}, {"from": "I6", "to": "F4", "label": "具身智能停投核实"}, {"from": "I6", "to": "O2", "label": "防新云轧空选英伟达"}, {"from": "F0", "to": "M1", "label": "一二级共识撕裂"}, {"from": "F1", "to": "M1", "label": "史上最大资本杠杆"}, {"from": "F1", "to": "M2", "label": "市值/M2=3.5倍极值"}, {"from": "F2", "to": "M2", "label": "主动拆雷vs日本25年"}, {"from": "F2", "to": "M3", "label": "韩国权重×巴菲特长钱"}, {"from": "F2", "to": "M4", "label": "记账规则定配置"}, {"from": "F3", "to": "M2", "label": "14年影子银行教训"}, {"from": "F3", "to": "M4", "label": "主动出清缩周期"}, {"from": "F4", "to": "M3", "label": "DeepSeek/宇树标杆"}, {"from": "F4", "to": "M4", "label": "极度共识寻分叉"}, {"from": "F0", "to": "O2", "label": "尾部难赚宜轻仓"}, {"from": "I5", "to": "O1", "label": "巴菲特8-10月窗口"}, {"from": "M1", "to": "O2", "label": "反共识看端侧与变构"}, {"from": "M2", "to": "O1", "label": "地产出清近触底"}, {"from": "M2", "to": "O3", "label": "提前再平衡缓急跌"}, {"from": "M3", "to": "O2", "label": "避拥挤空仓学长钱"}, {"from": "M4", "to": "O2", "label": "逆线性外推找分叉"}, {"from": "F4", "to": "O1", "label": "机器人半年退潮"}, {"from": "F2", "to": "O3", "label": "险资回流高分红蓝筹"}, {"from": "F3", "to": "O3", "label": "大行受益×理财承压"}, {"from": "F0", "to": "O4", "label": "急跌时点不可测"}, {"from": "F3", "to": "O4", "label": "政策串联属揣测"}, {"from": "I5", "to": "O4", "label": "实盘微亏与磨损校准"}]}, {"schema_version": "1.0", "episode": {"id": "ep114", "macro_num": 114, "vol": "Vol.244", "title": "这一轮AI泡沫已经在破裂了吗？（11.20录制）", "recorded_date": "2026-11-20", "published_date": "2026-11-23", "duration_min": 94.4, "transcript_file": "transcripts/2026-11-23_宏观漫谈114.txt", "one_line_thesis": "黄仁勋辞职还不是黑天鹅，但“流动性尾部升息失效 × 分裂政府查账拆杠杆 × 4万亿AI表外债证券化”三层共振已让系统性破裂逼近（半年窗口），中美股市均宜极轻仓歇着。", "audio_url": "https://media.xyzcdn.net/62c6ae08c4eaa82b112b9c84/llIorZ28mkS-Gm0--ambph1iBFyp.m4a", "xyz_episode_url": "https://www.xiaoyuzhoufm.com/episode/6b04203d4ecad672d41056aa", "apple_url": "https://podcasts.apple.com/us/podcast/vol-244-%E5%AE%8F%E8%A7%82%E6%BC%AB%E8%B0%88114-%E8%BF%99%E4%B8%80%E8%BD%AEai%E6%B3%A1%E6%B2%AB%E5%B7%B2%E7%BB%8F%E5%9C%A8%E7%A0%B4%E8%A3%82%E4%BA%86%E5%90%97-11-20%E5%BD%95%E5%88%B6/id1635271946?i=1000803587726&uo=4"}, "buckets": [{"id": "liquidity", "name": "美元流动性周期", "color": "#2563EB", "bg": "#EFF6FF"}, {"id": "politics", "name": "政治周期与地缘", "color": "#7C3AED", "bg": "#F5F3FF"}, {"id": "industry_fin", "name": "AI 产业与金融杠杆", "color": "#D97706", "bg": "#FFFBEB"}, {"id": "china_macro", "name": "中国宏观与资产重配", "color": "#059669", "bg": "#ECFDF5"}, {"id": "noise_filter", "name": "筛噪与边界校准", "color": "#64748B", "bg": "#F1F5F9"}], "time_anchors": [{"id": "t_hist_00", "label": "1999–2001", "sub": "尾部升息 · 科网基建泡沫", "phase": "past", "node_ids": ["M1", "M2", "M3"]}, {"id": "t_hist_08", "label": "2004–2009", "sub": "次贷证券化 · 分裂政府", "phase": "past", "node_ids": ["M1", "M2", "M3", "F2"]}, {"id": "t_hist_15", "label": "2014–2020", "sub": "上轮抽水未破 · 疫情叠放水", "phase": "past", "node_ids": ["F1", "M2"]}, {"id": "t_now", "label": "2026-11-20", "sub": "本期录制锚点", "phase": "present", "node_ids": ["I1", "I2", "I3", "I4", "I5", "I6", "F0", "O3", "O5"]}, {"id": "t_fut_12m", "label": "2026-12", "sub": "美联储议息落地检验", "phase": "future", "node_ids": ["O1", "I1"]}, {"id": "t_fut_q2", "label": "2027 Q1–Q2", "sub": "民主党掌国会 · 监管法案 · 半年黑天鹅窗", "phase": "future", "node_ids": ["F2", "O1", "O2", "O3", "O4"]}, {"id": "t_fut_1y", "label": "2027-11", "sub": "一年期标杆出清/国有化验真", "phase": "future", "node_ids": ["O2", "O4"]}], "nodes": [{"id": "I1", "col": 1, "type": "input", "source_kind": "public", "source_kind_label": "公开市场数据", "bucket": "liquidity", "title": "联储激进加息预期 × 美债尾差 × 全球抽水", "summary": "联储口径连跳至“或连加3~4次”；DXY 创一年半新高至~104；10Y 美债拍卖 ~5.15% 现向上尾差；金银/比特币/日韩/港股齐跌，道指连跌。", "provenance": "源", "tags": ["美联储", "美债拍卖尾差", "美元指数", "道指背离"], "quotes": [{"ts": "07:32", "text": "联储官员的语气又变成了不仅要激进地加一次息，可能会连续加息三到四次……美元指数来到过去一年半新高，大概在104左右。"}, {"ts": "09:22", "text": "十年期国债拍卖出现了一点尾差（预期中标利率约5.15%，最后中标利率比公布利率还高一点）……抽走的流动性肯定也没有集中去美债。"}, {"ts": "11:09", "text": "道琼斯指数出现了延续几天的跌……在纳指也没太涨的情况下道指还连跌，说明抽出来的流动性总量没有那么大。"}]}, {"id": "I2", "col": 1, "type": "input", "source_kind": "public", "source_kind_label": "公开新闻与IPO", "bucket": "industry_fin", "title": "Anthropic 打折 IPO × 芯片巨头连环风波", "summary": "Anthropic 上市（估值由2万亿打折至1.5万亿，募资~900亿）；黄仁勋辞职致英伟达连跌且表外债引中外媒热议；英特尔遭集体诉讼；AMD 遭做空指控循环融资。", "provenance": "源", "tags": ["Anthropic IPO", "英伟达", "英特尔", "AMD"], "quotes": [{"ts": "00:17", "text": "昨天晚上 Anthropic 上市，IPO 虽然比预期打了点折，但从募资金额看仍是有史以来最大科技 IPO（连公开发行带定向抽走约900亿）。"}, {"ts": "47:24", "text": "除了黄仁勋的事之外，之后接连发生了对英特尔的集体诉讼和披露、做空认为 AMD 也做了循环融资……美国执掌芯片的四个华裔公司三家出风波。"}, {"ts": "01:00:06", "text": "黄仁勋刚辞掉之后，中外文媒体都开始讨论英伟达表内债务1000多亿、表外5000多亿。"}]}, {"id": "I3", "col": 1, "type": "input", "source_kind": "public", "source_kind_label": "公开政策与地缘", "bucket": "politics", "title": "APEC 中美俄和平宣言 × 美国中选翻蓝", "summary": "深圳 APEC 峰会发和平宣言、俄乌美伊谈判推进、欧洲上调 GDP 预期~20%；民主党将于明年 1 月掌国会，三大数据中心税收优惠州已有两州（含德州）翻蓝。", "provenance": "源", "tags": ["APEC", "美国中选", "州级税收政策", "地缘缓和"], "quotes": [{"ts": "36:45", "text": "中美俄这个会议主要都是和平宣言……昨天和平声明里对全世界影响较大的是能源安全与地缘关系。"}, {"ts": "42:27", "text": "一个小新闻：欧洲把今年 GDP 稍微上调了一点点，仍是上调了 20% 的样子。"}, {"ts": "51:07", "text": "拟建数据中心最集中的佐治亚、弗吉尼亚和德克萨斯给了超高税务优惠，其中最意外德克萨斯也被翻蓝，已有两个翻蓝。"}]}, {"id": "I4", "col": 1, "type": "input", "source_kind": "team", "source_kind_label": "峰瑞内部研究", "bucket": "industry_fin", "title": "团队专项报告：分裂政府统计 & 4万亿 AI 表外债", "summary": "内部同事整理：① 历史约 6 次“共和党总统+民主党国会”美股表现统计；② 11 家 AI 巨头表外负债均值达表内 5 倍、总规模 ~4 万亿美元及再证券化/CDS 与折旧拉长。", "provenance": "源", "tags": ["分裂政府统计", "11家巨头表外债", "折旧年限", "CDS"], "quotes": [{"ts": "43:12", "text": "同事相对花心思查了一遍历史上的分裂政府……如果是共和党总统、民主党国会，发生过大概六次，历史上股市表现肯定是最差/下跌的。"}, {"ts": "01:02:19", "text": "同事报告涉及的这 11 个公司，表内大几千亿负债已把现金流拖负，表外负债平均大概是表内的五倍……直接债务这一层大概有 4 万亿美金规模。"}, {"ts": "01:10:40", "text": "过去两年大家调了很多计量方式：把数据中心整体折旧从 15 年调到 25 年，把芯片折旧周期从三四年调到五六年甚至六七年。"}]}, {"id": "I5", "col": 1, "type": "input", "source_kind": "public", "source_kind_label": "公开中国数据与财报", "bucket": "china_macro", "title": "中国 10 月数据 × 主动 ETF 持仓 × 联想三季报", "summary": "居民杠杆率 62→56；地产体量 13万亿→7~8万亿；9月 150万贴息；新批主动 ETF 初次持仓重仓茅台/宁德/美的；联想及手机厂三季报受硬件涨价拖累。", "provenance": "源", "tags": ["居民去杠杆", "主动ETF", "150万贴息", "联想三季报"], "quotes": [{"ts": "01:25:42", "text": "新批主动 ETF 已经申报初次持仓，排最前面的是茅台、宁德时代、美的……按政策引导做了平衡和防御型配置。"}, {"ts": "01:27:31", "text": "中国居民去杠杆去得挺严重，居民杠杆率大概从 62 降到了最新的 56……房地产均值从 13 万亿掉到 7、8 万亿。"}, {"ts": "01:33:35", "text": "联想刚发财报还有手机公司三季度不赚钱，受上游硬件涨价拖累太大。"}]}, {"id": "I6", "col": 1, "type": "input", "source_kind": "private", "source_kind_label": "一级圈层非公开调研", "bucket": "china_macro", "title": "圈层打听：H200 搭配国产卡 & 政府 LP 反馈", "summary": "向一级市场同行打听 H200 合法进口须搭配国产卡（1:1/1:2/1:4）及国产卡偏推理/后训练；与政府 LP 讨论中美 AI 融资与算力各差一个量级（10倍）。", "provenance": "源", "tags": ["H200禁售", "国产卡配比", "政府LP", "一级市场调研"], "quotes": [{"ts": "01:17:21", "text": "我在一级市场到处打听出来的消息：H200 有官方进口通道后，买一块 H200 大概需配买一、两或四块国产卡。"}, {"ts": "01:18:56", "text": "听做这个行业的人讲，国产卡基本完不成预训练，主要做后训练和推理——这个我们就不评价了。"}, {"ts": "01:19:21", "text": "我们有一些政府 LP 也问我……我们的同类公司比美国至少少融 10 倍的钱，且少 10 倍的卡。"}]}, {"id": "F0", "col": 2, "type": "framing", "bucket": "noise_filter", "title": "【筛噪定性】黄仁勋辞职 ≠ 黑天鹅", "summary": "先降权热点事件：纳指年内仍为正；真黑天鹅须满足“非行业业绩事件 + 触发系统性流动性转向 + 比谁跑得快”，当下只是黑天鹅临近的导火索切片。", "provenance": "源", "tags": ["筛噪规则", "黑天鹅定义"], "quotes": [{"ts": "01:24", "text": "大家都说这是黑天鹅，黄仁勋这个事肯定不是黑天鹅……但由它引起的一些其他现象，可能导致黑天鹅离得比较近了。"}, {"ts": "05:44", "text": "所谓的黑天鹅是一个非行业业绩性事件，但它要系统性冲击流动性……不是波动起伏，而是比谁跑得快的过程。"}]}, {"id": "F1", "col": 2, "type": "framing", "bucket": "liquidity", "title": "【桶1·美元潮汐】尾部升息失效 & “一次半”超级泡沫", "summary": "全球已近“无水可抽”，尾部升息抽到的水抵不过高利率锁死的水；08–12 近 8 万亿放水因疫情未破，叠 20 年 10 万亿+，累计近 20 万亿基础货币（多出近 100 万亿广义货币）。", "provenance": "源", "tags": ["无水可抽", "尾部升息", "20万亿基础货币"], "quotes": [{"ts": "16:23", "text": "为什么泡沫破前都有一轮升息？因为这轮升息最终抽到的水，不足以抵消它阻碍住的水……现在明显处在全世界已几乎无水可抽的第二种情况。"}, {"ts": "25:29", "text": "08–12 年放水不到 8 万亿的泡沫没破，叠加 20 年第二次十万亿出头扩表，接近 20 万亿基础货币，比 2000 年多涨近 100 万亿广义货币。"}]}, {"id": "F2", "col": 2, "type": "framing", "bucket": "politics", "title": "【桶2·政治周期】川普“攘内必先安外” × 分裂国会拆杠杆", "summary": "外交促俄乌/美伊停战反削弱美元避险；民主党 1 月掌国会按政治议程（从州级环保/税收边缘切入 → 金融/税务/会计严管）精准拆大企业杠杆。", "provenance": "源", "tags": ["攘内必先安外", "分裂政府", "查账拆杠杆"], "quotes": [{"ts": "38:11", "text": "站在川普的鞋里看，他可能正好反过来叫“攘内必须安外”——摆平外部停战既腾出手脚又攒不受国会干扰的政绩。"}, {"ts": "42:04", "text": "如果地缘冲突问题摆平停战，避险钱的动力就小了，钱会开始重配、部分离开纯美元市场。"}, {"ts": "48:15", "text": "民主党执掌国会通常：① 严密审查金融机构；② 推加税；③ 修正大企业利用漏洞做的损益表/现金流记账——通常泡沫就是这么被拆掉一节杠杆刺破的。"}]}, {"id": "F3", "col": 2, "type": "framing", "bucket": "industry_fin", "title": "【桶3·产业金融】AI 多层表外债务漩涡与折旧虚增", "summary": "漩涡链：亏损基模（Anthropic 8000亿 / OpenAI 6000–7000亿算力承诺）→ 大云/新云 → 芯片商（残值兜底/照付不议）→ 金融机构认购后再证券化+CDS；拉长折旧虚增利润，新云融资已至年化 10%+。", "provenance": "源", "tags": ["表外杠杆", "新云", "残值兜底", "折旧虚增"], "quotes": [{"ts": "01:03:51", "text": "最中心是亏损基模承诺照付不议算力租约 → 外层是大云与加杠杆的新云 → 再外是芯片商提供租约/残值担保 → 最外是金融机构认购后再证券化出表且每层挂 CDS。"}, {"ts": "01:08:28", "text": "无大厂照付不议担保的新云已被作低评级资产，融资成本来到年化十几个点，担保很脆弱。"}, {"ts": "01:11:10", "text": "CAPEX 巨大时稍微拉长折旧就会出现巨大账面利润；一旦转负向，芯片可能一两年就折完，会计监管一收紧风险立刻暴露。"}]}, {"id": "F4", "col": 2, "type": "framing", "bucket": "china_macro", "title": "【桶4·中国宏观】外资回流三层审查 × 中国 AI 追赶条件", "summary": "避险外资看中国严守三序：① 排雷（地方债置换迹象过雷+居民杠杆降）→ ② 换锚（新质生产力对冲地产 5–6 万亿缺口过平衡点，但明年 AI 出口承压）→ ③ 增长；美泡沫破反给中国“应用+芯片百花齐放”打开追赶窗。", "provenance": "源", "tags": ["排雷换锚增长", "资产负债表修复", "国产AI追赶"], "quotes": [{"ts": "01:28:18", "text": "资产负债表企稳分两端：房地产企稳了资产，居民还贷降低了负债，变成“分母不动、分子减小”。"}, {"ts": "01:30:28", "text": "避险外资先考虑安全：① 债务置换过没过雷；② 经济结构换没换过来；③ 哪有增长——顺序是先一再二再三。"}, {"ts": "01:23:47", "text": "泡沫没破中国缺钱缺卡很难追；泡沫破了大家都没有加速器，中国才可能靠导入应用与芯片百花齐放慢慢追击。"}]}, {"id": "M1", "col": 3, "type": "synthesis", "subkind": "splice", "bucket": "industry_fin", "title": "【核心拼接】2000 过度基建形态 × 2007 多层证券化手段", "summary": "明确修正李翔“更像00年不像08年”的单一类比：科技基建过剩与“以租代买”像 2000 年思科/北电（黑光缆）；但表外残值兜底、多层再证券化与挂 CDS 放杠杆完全复刻 2007 次贷。", "provenance": "源", "tags": ["结构拼接", "思科以租代买", "次贷证券化"], "quotes": [{"ts": "01:14:55", "text": "思科当年只是以租代买，那时还没经历金融工程爆发；今天是思科模式之上再叠残值兜底和多层保险。"}, {"ts": "01:16:19", "text": "从科技本身造成的泡沫形态看，它更像 00 年；但从制造供需紧缺和证券化、加金融杠杆手段看，它更像 07 年。"}]}, {"id": "M2", "col": 3, "type": "synthesis", "subkind": "history", "bucket": "liquidity", "title": "【历史三组对照】尾部升息 · 14–18 预演 · 07/19 分裂政府", "summary": "① 99–00 与 04–06 尾部升息刺破泡沫；② 14–15 地缘冲突（克里米亚/ISIS）+ 15–17 升息对照 22–24（烈度全升一级，且 19 年因疫情中断）；③ 07–09 与 19–21 分裂政府对照 2027。", "provenance": "源", "tags": ["99-00周期", "14-18对照", "07-09分裂政府"], "quotes": [{"ts": "13:54", "text": "不幸的现实是：01 年泡沫破经历了 99–00 最后一轮升息，07 年经历了 04–06 最后一轮升息。"}, {"ts": "21:00", "text": "14–15 年地缘风险（以色列/ISIS/克里米亚）+ 15 年底美元升息，与 22 年形态地区完全类似，只是当时强度小一个级别。"}, {"ts": "46:02", "text": "共和党总统+民主党国会：07–09 翻了两院兑现危机；19–21 翻了一院原本要刺破泡沫，却凑巧赶上疫情放水打断。"}]}, {"id": "M3", "col": 3, "type": "synthesis", "subkind": "books", "bucket": "politics", "title": "【明引书架与案例】《大而不能倒》· 巴菲特 · 《伟大的长征》", "summary": "明引书目/媒体：《大而不能倒》类书籍、08 金融技术官僚回忆录、电视剧《伟大的长征》（蒋介石“攘外必先安内”反推川普）；人物/企业锚点：巴菲特、孙正义、小布什、雷曼/贝尔斯登/两房/AIG、思科/北电、Uber、诺基亚、万科。", "provenance": "源", "tags": ["《大而不能倒》", "08官僚回忆录", "巴菲特", "《伟大的长征》", "思科/AIG"], "quotes": [{"ts": "32:24", "text": "这就是原来很多书里写到的“大而不能倒”，其中有被牺牲的样板（贝尔斯登、雷曼），也有被迫注资国有化的（两房、AIG）。"}, {"ts": "37:52", "text": "最近看电视剧《伟大的长征》，蒋介石提攘外必先安内；站在川普鞋里看，他正好反过来是“攘内必须安外”。"}, {"ts": "24:45", "text": "上一轮叙事是移动互联网和 O2O，孙正义道歉、Uber 曾估值跌破水下（我们当时做过 Uber 专项基金，印象很深）。"}]}, {"id": "M4", "col": 3, "type": "synthesis", "subkind": "axioms", "bucket": "liquidity", "title": "【隐含底层公理】叙事主轴铁律 · 涨慢跌快 · 杠杆反身性", "summary": "从全篇推理反推的 3 条隐含公理（未点名作者但全程驱动推演）：① 每轮泡沫必有中心叙事轴，崩盘时离轴最近者先爆；② 共识靠财富效应慢聚，溃散是流动性踩踏快崩；③ 顺周期资产残值/折旧掩盖杠杆，逆周期“负时全负”。", "provenance": "推", "tags": ["叙事主轴铁律", "涨慢跌快", "反身性翻转"], "quotes": [{"ts": "33:28", "text": "每一轮泡沫形成都需要被抓住的中心轴，最后爆掉的时候都是离轴越近的越容易出问题——07 是地产金融，这轮是 AI。"}, {"ts": "35:06", "text": "一般向下的速度比向上快：形成共识需要长时间与财富效应凝聚，溃散时大家争先恐后跑。"}, {"ts": "01:09:54", "text": "一旦正的时候全正，一旦负的时候全负……除非你主营赚钱业务跟 AI 不相关（如谷歌靠搜索）。"}]}, {"id": "O1", "col": 4, "type": "output", "subkind": "bet", "bucket": "liquidity", "title": "【硬押注 #1】半年内黑天鹅逼近，美股/纳指急跌 35%–50%", "summary": "短期先看 12 月底议息落地（加25/50/不加）及 DXY ~104 能否续涨；中短期（1~2 至 2~3 季度，约半年内）流动性崩塌或致纳指相对高点急跌 35%–50%。", "provenance": "源", "bet_window": "2026-12 ~ 2027 Q2", "bet_status": "待验证", "tags": ["纳指35-50%急跌", "12月议息", "DXY104"], "quotes": [{"ts": "02:46", "text": "很快也很难讲，可能一两个季度，也可能两三个季度……已经到很难预测具体哪天的阶段，可能就在半年之内。"}, {"ts": "04:22", "text": "如果真是流动性周期崩溃，对年内高点或平均指数而言，大概会跌一半或三四十、四五十下来。"}, {"ts": "12:41", "text": "最短期观察两个指标：12 月底议息会议到底加 25、50 还是不加；以及预期顶到极限后美元指数还要不要继续涨。"}]}, {"id": "O2", "col": 4, "type": "output", "subkind": "bet", "bucket": "industry_fin", "title": "【硬押注 #2】一年内 AI 标杆巨头或核心金融机构破产/国有化", "summary": "立一年期硬验证旗（2027-11 回看）：当前被视作 AI 标杆的巨型科技公司或核心金融机构中，会出现破产消失或被迫由美国政府注资国有化；先行信号盯新云违约与明年 Q2 民主党金融/会计法案。", "provenance": "源", "bet_window": "2027 Q2 ~ 2027-11", "bet_status": "待验证", "tags": ["标杆破产/国有化", "新云违约", "明年Q2法案"], "quotes": [{"ts": "31:03", "text": "我们过一年回过头来看：今天被视为 AI 标杆的这些巨型公司里，第一会不会有人消失，第二会不会有人被国有化。"}, {"ts": "01:30:12", "text": "民主党 1 月上台后一般一个季度（明年 Q2 前后）可能会出金融、税务、会计相关法案刺破泡沫。"}]}, {"id": "O3", "col": 4, "type": "output", "subkind": "action", "bucket": "liquidity", "title": "【仓位动作】中美股市均切“极轻仓歇着” + 极小空仓体验", "summary": "放弃此前“多空平衡/买老登”对冲策略：现在至明年年初/年中中美股市都应降仓歇着，风险大于回报；对团队二级同事仅要求按风控配极小空仓体会历史周期。", "provenance": "源", "tags": ["极轻仓", "停止博反弹", "极小空仓"], "quotes": [{"ts": "02:58", "text": "之前还可以做点多空平衡（买老登+空别的），现在不确定何时多激烈爆发，只能把仓位比较多的降下来，尽量轻仓。"}, {"ts": "01:31:57", "text": "总而言之结论是：现在到明年年中或年初，不管买中国还是美国，都应该歇着、仓位轻一点，抓反弹风险大于回报。"}]}, {"id": "O4", "col": 4, "type": "output", "subkind": "second_order", "bucket": "china_macro", "title": "【二阶赢家】黄金→港股→A股回流顺序 & 消费电子毛利反转", "summary": "① 美崩后重放水，外资先短配黄金，再看排雷→换锚→增长，港股先受益，A 股因提前再平衡跌幅轻于美股；② 硬件暴跌后，低存货消费电子厂毛利大修复；③ 国产卡短期利弊参半，长期靠应用+百花齐放追赶。", "provenance": "源", "tags": ["黄金→港股→A股", "消费电子修复", "A股抗跌"], "quotes": [{"ts": "01:25:05", "text": "一旦崩溃黄金先受益但时间短，随后资金重配；香港因资产丰富进出方便先受益，A 股因提前再平衡跌幅远轻于美股。"}, {"ts": "01:33:57", "text": "一旦泡沫崩了上游硬件价格跌得找不着北，低存货的消费电子产业反而会突然毛利空间大一块。"}]}, {"id": "O5", "col": 4, "type": "output", "subkind": "calibration", "bucket": "noise_filter", "title": "【边界与校准】5 处显性不知 + 当场修正地产预测", "summary": "显性盲区/诚实声明：① 民主党故意戳破泡沫属个人揣测；② 表外债再证券化具体层数查不到；③ OpenAI 未上市无官方数；④ 地方债置换无宏观统计；⑤ 国产卡技术细节不评价。当期校准：修正年初地产企稳预测为“仅量稳、价未稳”；英伟达空仓转正但非预期诱因。", "provenance": "源", "tags": ["显性边界", "阴谋论免责", "地产预测校准", "英伟达空仓"], "quotes": [{"ts": "52:48", "text": "第二句话我是有阴谋论的，这是我的纯个人揣测（让泡沫破在分裂政府这一任手里）。"}, {"ts": "01:06:23", "text": "再往下这件事卖了多少层我就不知道了，我们只追溯了一层直接债务，OpenAI 也查不到官方数。"}, {"ts": "01:27:44", "text": "今年年初做预测说房地产年内企稳（纠正李翔：不是去年），今天只是从量上看企稳，价上看好像没企稳。"}]}], "edges": [{"from": "I1", "to": "F1", "label": "尾部抽水失效"}, {"from": "I2", "to": "F0", "label": "降权筛噪"}, {"from": "I2", "to": "F1", "label": "IPO抽血验水位"}, {"from": "I2", "to": "F2", "label": "芯片巨头风波"}, {"from": "I2", "to": "F3", "label": "表外债曝光"}, {"from": "I3", "to": "F2", "label": "停战+中选翻蓝"}, {"from": "I4", "to": "F2", "label": "6次分裂统计"}, {"from": "I4", "to": "F3", "label": "4万亿表外/折旧"}, {"from": "I5", "to": "F4", "label": "去杠杆+主动ETF"}, {"from": "I6", "to": "F4", "label": "配比+10倍差距"}, {"from": "F0", "to": "O1", "label": "黑天鹅阈值"}, {"from": "F1", "to": "M2", "label": "尾部升息历史"}, {"from": "F1", "to": "M4", "label": "涨慢跌快"}, {"from": "F2", "to": "M2", "label": "07/19分裂对照"}, {"from": "F2", "to": "M3", "label": "长征/攘内安外"}, {"from": "F3", "to": "M1", "label": "00基建×07次贷"}, {"from": "F3", "to": "M3", "label": "思科/AIG/大而不能倒"}, {"from": "F3", "to": "M4", "label": "叙事轴+反身性"}, {"from": "M2", "to": "O1", "label": "共振触发急跌"}, {"from": "M4", "to": "O1", "label": "流动性踩踏"}, {"from": "M1", "to": "O2", "label": "杠杆断裂出清"}, {"from": "M3", "to": "O2", "label": "雷曼/AIG剧本"}, {"from": "M4", "to": "O2", "label": "离轴最近先爆"}, {"from": "F2", "to": "O2", "label": "Q2法案拆杠杆"}, {"from": "O1", "to": "O3", "label": "风险>回报"}, {"from": "O2", "to": "O3", "label": "防御降仓"}, {"from": "F4", "to": "O4", "label": "排雷→换锚→追赶"}, {"from": "I5", "to": "O4", "label": "硬件跌→消费电子"}, {"from": "I4", "to": "O5", "label": "深层数据不可查"}, {"from": "F2", "to": "O5", "label": "声明政治揣测"}, {"from": "F4", "to": "O5", "label": "地产量稳价未稳"}]}]; // 按时间升序排列
+
+const BUCKETS = [
+  { id: 'liquidity', name: '美元流动性周期', color: '#2563EB', bg: '#EFF6FF' },
+  { id: 'politics', name: '政治周期与地缘', color: '#7C3AED', bg: '#F5F3FF' },
+  { id: 'industry_fin', name: 'AI 产业与金融杠杆', color: '#D97706', bg: '#FFFBEB' },
+  { id: 'china_macro', name: '中国宏观与资产重配', color: '#059669', bg: '#ECFDF5' },
+  { id: 'noise_filter', name: '筛噪 · 边界 · 校准', color: '#64748B', bg: '#F1F5F9' }
+];
+const bucketMap = Object.fromEntries(BUCKETS.map(b => [b.id, b]));
+const epMap = Object.fromEntries(EPISODES.map(e => [e.episode.id, e]));
+
+const state = {
+  view: 'atlas',
+  atlasFilter: 'core',
+  focusLane: null,
+  activeTag: null,
+  searchQuery: '',
+  currentEpId: EPISODES[EPISODES.length - 1].episode.id,
+  singleFilter: 'all',
+  singleTimeAnchor: null,
+  singleHoveredId: null,
+  singleSelectedId: null,
+  ledgerTab: 'sources'
+};
+
+// 初始化顶部信息
+const firstEp = EPISODES[0].episode;
+const lastEp = EPISODES[EPISODES.length - 1].episode;
+const totalHours = (EPISODES.reduce((s, e) => s + (e.episode.duration_min || 0), 0) / 60).toFixed(1);
+document.getElementById('brandBadge').textContent = `${EPISODES.length} 期合集 · #${firstEp.macro_num}–#${lastEp.macro_num}`;
+document.getElementById('brandSub').textContent = `${firstEp.published_date} → ${lastEp.published_date} · 共 ${totalHours} 小时`;
+
+// 工具函数：徽章
+function badgeHtml(n) {
+  if (n.type === 'input') {
+    const cls = n.source_kind === 'public' ? 'mb-public' : (n.source_kind === 'team' ? 'mb-team' : 'mb-private');
+    const dot = n.source_kind === 'public' ? '●' : (n.source_kind === 'team' ? '◆' : '▲');
+    return `<span class="mini-badge ${cls}">${dot} ${n.source_kind_label || '信源'}</span>`;
+  }
+  if (n.type === 'framing') {
+    return `<span class="mini-badge">加工归类</span>`;
+  }
+  if (n.type === 'synthesis') {
+    const map = {
+      splice: ['mb-splice', '🔀 拼接'],
+      history: ['mb-splice', '⏳ 历史'],
+      books: ['mb-books', '📚 书架'],
+      axioms: ['mb-axioms', '⚙️ 公理']
+    };
+    const [cls, lb] = map[n.subkind] || ['', '综合'];
+    return `<span class="mini-badge ${cls}">${lb}</span>`;
+  }
+  if (n.type === 'output') {
+    const map = {
+      bet: ['mb-bet', `🎯 押注 · ${n.bet_window || ''}`],
+      action: ['', '💼 仓位动作'],
+      second_order: ['mb-public', '🌊 二阶推演'],
+      calibration: ['', '🧭 边界校准']
+    };
+    const [cls, lb] = map[n.subkind] || ['', '结论'];
+    return `<span class="mini-badge ${cls}">${lb}</span>`;
+  }
+  return '';
+}
+
+function nodeMatchesAtlasFilter(n, f) {
+  if (f === 'all') return true;
+  if (f === 'core') return n.type === 'framing' || n.subkind === 'bet' || n.subkind === 'action' || n.subkind === 'calibration';
+  if (f === 'sources') return n.type === 'input';
+  if (f === 'splice') return n.subkind === 'splice' || n.subkind === 'history';
+  if (f === 'books') return n.subkind === 'books' || n.subkind === 'axioms';
+  if (f === 'bets') return n.subkind === 'bet' || n.subkind === 'action' || n.subkind === 'calibration';
+  return true;
+}
+
+function nodeMatchesSearch(n) {
+  const q = (state.searchQuery || '').trim().toLowerCase();
+  const tag = state.activeTag;
+  if (!q && !tag) return null; // 无筛选
+  const blob = `${n.title} ${n.summary} ${(n.tags || []).join(' ')} ${(n.quotes || []).map(x => x.text).join(' ')}`.toLowerCase();
+  const okQ = !q || blob.includes(q);
+  const okT = !tag || (n.tags || []).includes(tag) || blob.includes(tag.toLowerCase());
+  return okQ && okT;
+}
+
+// 计算跨期共振高频主题词
+function renderResonanceBar() {
+  const presets = ['美元', '美联储', '美债', 'AI', '英伟达', '黄金', '港股', 'A股', '地产', '主动ETF', '巴菲特', '07', '00年', '表外'];
+  const bar = document.getElementById('resonanceBar');
+  const chips = presets.map(term => {
+    // 统计出现在几期
+    const epHits = EPISODES.filter(ep =>
+      ep.nodes.some(n => `${n.title} ${n.summary} ${(n.tags || []).join(' ')}`.toLowerCase().includes(term.toLowerCase()))
+    ).length;
+    if (epHits < 2) return '';
+    const active = state.activeTag === term ? 'active' : '';
+    return `<button class="res-chip ${active}" data-term="${term}">${term} <span style="opacity:.65">(${epHits}期)</span></button>`;
+  }).join('');
+  bar.innerHTML = `<span class="res-label">跨期共振高频词（点击看跨期演变）：</span>${chips}`;
+  bar.querySelectorAll('.res-chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const t = btn.dataset.term;
+      state.activeTag = state.activeTag === t ? null : t;
+      renderAtlas();
+    });
+  });
+}
+
+// ================= 渲染视图 1：时间轴 × 主题泳道大图 =================
+function renderAtlas() {
+  renderResonanceBar();
+  document.querySelectorAll('#atlasFilters .btn-ghost').forEach(b => {
+    b.classList.toggle('active', b.dataset.af === state.atlasFilter);
+  });
+
+  const grid = document.getElementById('atlasGrid');
+  grid.style.setProperty('--ep-count', EPISODES.length);
+
+  const totalNodes = EPISODES.reduce((s, e) => s + e.nodes.length, 0);
+  const totalQuotes = EPISODES.reduce((s, e) => s + e.nodes.reduce((sq, n) => sq + (n.quotes || []).length, 0), 0);
+
+  let html = `
+    <div class="atlas-corner">
+      <div>
+        <div class="atlas-corner-title">时间主轴 →<br/>主题泳道 ↓</div>
+        <div class="atlas-corner-stats">
+          共 ${EPISODES.length} 期 · ${totalNodes} 节点<br/>
+          ${totalQuotes} 条时间戳原话
+        </div>
+      </div>
+    </div>
+  `;
+
+  // 顶部期数头
+  EPISODES.forEach(ep => {
+    const e = ep.episode;
+    const pubCnt = ep.nodes.filter(n => n.type === 'input' && n.source_kind === 'public').length;
+    const teamCnt = ep.nodes.filter(n => n.type === 'input' && n.source_kind === 'team').length;
+    const privCnt = ep.nodes.filter(n => n.type === 'input' && n.source_kind === 'private').length;
+    html += `
+      <div class="ep-col-head">
+        <div>
+          <div class="ep-col-top">
+            <span class="ep-num-pill">宏观漫谈 ${e.macro_num}</span>
+            <span class="ep-date">${e.published_date}</span>
+          </div>
+          <div class="ep-col-title" style="margin-top:6px;">${e.title}</div>
+          <div class="ep-col-thesis" style="margin-top:4px;" title="${e.one_line_thesis}">${e.one_line_thesis}</div>
+        </div>
+        <div class="ep-col-foot">
+          <div class="src-mix" title="信源构成：公开 / 团队研究 / 圈层调研">
+            <span style="color:#047857">●公开${pubCnt}</span>
+            <span style="color:#B45309">◆团队${teamCnt}</span>
+            <span style="color:#C2410C">▲圈层${privCnt}</span>
+          </div>
+          <button class="open-single-btn" onclick="jumpToSingle('${e.id}')">单期图 ↗</button>
+        </div>
+      </div>
+    `;
+  });
+
+  // 5 条泳道行
+  const visibleBuckets = state.focusLane ? BUCKETS.filter(b => b.id === state.focusLane) : BUCKETS;
+  visibleBuckets.forEach(b => {
+    const laneTotal = EPISODES.reduce((s, ep) => s + ep.nodes.filter(n => n.bucket === b.id && nodeMatchesAtlasFilter(n, state.atlasFilter)).length, 0);
+    const isFocus = state.focusLane === b.id;
+    html += `
+      <div class="lane-label" style="--lane-color:${b.color};--lane-bg:${b.bg}">
+        <div class="lane-name">${b.name}</div>
+        <div class="lane-count">当前视图 ${laneTotal} 张卡片</div>
+        <button class="lane-focus-btn ${isFocus ? 'active' : ''}" onclick="toggleFocusLane('${b.id}')">
+          ${isFocus ? '← 显示全部泳道' : '只看本泳道'}
+        </button>
+      </div>
+    `;
+
+    EPISODES.forEach((ep, epIdx) => {
+      const cells = ep.nodes.filter(n => n.bucket === b.id && nodeMatchesAtlasFilter(n, state.atlasFilter));
+      const lastCls = epIdx === EPISODES.length - 1 ? 'last-col' : '';
+      if (!cells.length) {
+        html += `<div class="lane-cell empty-cell ${lastCls}" style="--lane-color:${b.color}"><span class="empty-dot">本期此视角无节点</span></div>`;
+        return;
+      }
+      const cardsHtml = cells.map(n => {
+        const m = nodeMatchesSearch(n);
+        const cls = m === null ? '' : (m ? 'matched' : 'dimmed');
+        const provCls = n.provenance === '推' ? 'prov-inf' : 'prov-src';
+        const tagsHtml = (n.tags || []).slice(0, 3).map(t => {
+          const act = state.activeTag === t ? 'active' : '';
+          return `<span class="mini-tag ${act}" onclick="event.stopPropagation();toggleTag('${t.replace(/'/g, "\\'")}')">${t}</span>`;
+        }).join('');
+        return `
+          <div class="mini-card ${cls}" style="--lane-color:${b.color}" onclick="openDrawer('${ep.episode.id}','${n.id}')">
+            <div class="mini-top">
+              ${badgeHtml(n)}
+              <span class="prov-badge ${provCls}">【${n.provenance}】</span>
+            </div>
+            <div class="mini-title">${n.title}</div>
+            <div class="mini-sum">${n.summary}</div>
+            <div class="mini-tags">${tagsHtml}</div>
+          </div>
+        `;
+      }).join('');
+      html += `<div class="lane-cell ${lastCls}" style="--lane-color:${b.color}">${cardsHtml}</div>`;
+    });
+  });
+
+  grid.innerHTML = html;
+}
+
+function toggleFocusLane(id) {
+  state.focusLane = state.focusLane === id ? null : id;
+  renderAtlas();
+}
+
+function toggleTag(t) {
+  state.activeTag = state.activeTag === t ? null : t;
+  renderAtlas();
+}
+
+function jumpToSingle(epId) {
+  state.currentEpId = epId;
+  state.singleFilter = 'all';
+  state.singleTimeAnchor = null;
+  state.singleSelectedId = null;
+  switchView('single');
+}
+
+// ================= 渲染视图 2：单期 4 列因果流图 =================
+let singleCardEls = {};
+let singleEdgeEls = [];
+let singleOutAdj = {}, singleInAdj = {}, singleNodeMap = {};
+
+function renderSingleView() {
+  const ep = epMap[state.currentEpId] || EPISODES[EPISODES.length - 1];
+  const e = ep.episode;
+
+  // 期号切换器
+  const sw = document.getElementById('epSwitcher');
+  sw.innerHTML = `<span style="font-size:11.5px;color:var(--text-faint);font-weight:600;margin-right:4px;">切换期数：</span>` +
+    EPISODES.map(x => {
+      const act = x.episode.id === e.id ? 'active' : '';
+      return `<button class="btn-ghost ${act}" onclick="selectSingleEp('${x.episode.id}')">#${x.episode.macro_num} (${x.episode.published_date.slice(5)})</button>`;
+    }).join('');
+
+  document.querySelectorAll('#singleFilters .btn-ghost').forEach(b => {
+    b.classList.toggle('active', b.dataset.sf === state.singleFilter && !state.singleTimeAnchor);
+  });
+
+  document.getElementById('singleEpHeader').innerHTML = `
+    <div>
+      <div style="font-weight:700;font-size:14.5px;margin-bottom:3px;">${e.vol} 宏观漫谈${e.macro_num}｜${e.title} <span style="font-size:12px;font-weight:500;color:var(--text-faint);margin-left:6px;">录制 ${e.recorded_date} · 发布 ${e.published_date} · ${e.duration_min} 分钟</span></div>
+      <div style="font-size:12.5px;color:var(--text-muted);"><strong style="color:var(--text)">本期总论：</strong>${e.one_line_thesis}</div>
+    </div>
+    <span style="font-size:11px;color:var(--text-faint)">悬浮卡片高亮双向因果链 · 点击看逐字稿原话</span>
+  `;
+
+  // 时间跨度条
+  const tl = document.getElementById('singleTimeline');
+  tl.innerHTML = (ep.time_anchors || []).map(t => {
+    const act = state.singleTimeAnchor === t.id ? 'active' : '';
+    return `<button class="t-node phase-${t.phase} ${act}" onclick="toggleSingleTime('${t.id}')"><div class="t-date">${t.label}</div><div class="t-sub" title="${t.sub}">${t.sub}</div></button>`;
+  }).join('');
+
+  // 构建邻接表
+  singleNodeMap = Object.fromEntries(ep.nodes.map(n => [n.id, n]));
+  singleOutAdj = {}; singleInAdj = {};
+  ep.nodes.forEach(n => { singleOutAdj[n.id] = []; singleInAdj[n.id] = []; });
+  (ep.edges || []).forEach((ed, idx) => {
+    ed._idx = idx;
+    singleOutAdj[ed.from]?.push(ed);
+    singleInAdj[ed.to]?.push(ed);
+  });
+
+  // 渲染 4 列
+  const colsEl = document.getElementById('singleColumns');
+  colsEl.innerHTML = `
+    <div class="col" data-col="1"><div class="col-header"><span class="col-title">01 · 客观输入</span><span class="col-sub">事件 · 政策 · 信源</span></div></div>
+    <div class="col" data-col="2"><div class="col-header"><span class="col-title">02 · 归类加工</span><span class="col-sub">大桶归纳 · 筛噪</span></div></div>
+    <div class="col" data-col="3"><div class="col-header"><span class="col-title">03 · 拼接与武器</span><span class="col-sub">历史对照 · 书/人 · 公理</span></div></div>
+    <div class="col" data-col="4"><div class="col-header"><span class="col-title">04 · 推演与验证</span><span class="col-sub">押注 · 动作 · 边界校准</span></div></div>
+  `;
+
+  singleCardEls = {};
+  ep.nodes.forEach(n => {
+    const colEl = colsEl.querySelector(`.col[data-col="${n.col}"]`);
+    const b = bucketMap[n.bucket] || { color: '#64748B' };
+    const card = document.createElement('article');
+    card.className = 'card';
+    card.style.setProperty('--bucket-color', b.color);
+    const provCls = n.provenance === '推' ? 'prov-inf' : 'prov-src';
+    const tagsHtml = (n.tags || []).slice(0, 3).map(t => `<span class="mini-tag">${t}</span>`).join('');
+    card.innerHTML = `
+      <div class="card-top">${badgeHtml(n)}<span class="prov-badge ${provCls}">【${n.provenance}】</span></div>
+      <div class="card-title">${n.title}</div>
+      <div class="card-summary">${n.summary}</div>
+      <div class="card-foot"><div class="mini-tags" style="margin:0">${tagsHtml}</div><span style="font-size:10.5px;color:var(--text-faint);white-space:nowrap">${(n.quotes || []).length} 原话 →</span></div>
+    `;
+    card.addEventListener('mouseenter', () => { state.singleHoveredId = n.id; updateSingleHighlight(); });
+    card.addEventListener('mouseleave', () => { state.singleHoveredId = null; updateSingleHighlight(); });
+    card.addEventListener('click', () => openDrawer(e.id, n.id));
+    colEl.appendChild(card);
+    singleCardEls[n.id] = card;
+  });
+
+  setTimeout(() => drawSingleEdges(ep), 30);
+}
+
+function drawSingleEdges(ep) {
+  const svg = document.getElementById('singleSvg');
+  const wrap = document.getElementById('singleBoardWrap');
+  if (!wrap.offsetWidth) return;
+  const wrapRect = wrap.getBoundingClientRect();
+  svg.innerHTML = `
+    <defs>
+      <marker id="s-arrow-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#94A3B8" /></marker>
+      <marker id="s-arrow-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#18181B" /></marker>
+    </defs>
+  `;
+  singleEdgeEls = [];
+  (ep.edges || []).forEach(ed => {
+    const fEl = singleCardEls[ed.from], tEl = singleCardEls[ed.to];
+    if (!fEl || !tEl) return;
+    const r1 = fEl.getBoundingClientRect(), r2 = tEl.getBoundingClientRect();
+    const sameCol = singleNodeMap[ed.from].col === singleNodeMap[ed.to].col;
+    let d, lx, ly;
+    if (sameCol) {
+      const x1 = r1.right - wrapRect.left, y1 = r1.top + r1.height * 0.55 - wrapRect.top;
+      const x2 = r2.right - wrapRect.left, y2 = r2.top + r2.height * 0.45 - wrapRect.top;
+      d = `M ${x1} ${y1} C ${x1 + 26} ${y1}, ${x2 + 26} ${y2}, ${x2} ${y2}`;
+      lx = x1 + 30; ly = (y1 + y2) / 2;
+    } else {
+      const x1 = r1.right - wrapRect.left, y1 = r1.top + r1.height / 2 - wrapRect.top;
+      const x2 = r2.left - wrapRect.left, y2 = r2.top + r2.height / 2 - wrapRect.top;
+      const dx = Math.max(34, (x2 - x1) * 0.46);
+      d = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+      lx = (x1 + x2) / 2; ly = (y1 + y2) / 2;
+    }
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', d);
+    path.setAttribute('class', 'edge-path');
+    path.setAttribute('marker-end', 'url(#s-arrow-m)');
+    svg.appendChild(path);
+
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.setAttribute('class', 'edge-label-group');
+    const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    txt.setAttribute('x', lx); txt.setAttribute('y', ly);
+    txt.setAttribute('class', 'edge-label-text');
+    txt.textContent = ed.label || '';
+    const bg = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    const w = Math.max(44, (ed.label || '').length * 10.5 + 12);
+    bg.setAttribute('x', lx - w / 2); bg.setAttribute('y', ly - 9);
+    bg.setAttribute('width', w); bg.setAttribute('height', 18);
+    bg.setAttribute('class', 'edge-label-bg');
+    g.appendChild(bg); g.appendChild(txt);
+    svg.appendChild(g);
+    singleEdgeEls.push({ edge: ed, path, labelGroup: g });
+  });
+  updateSingleHighlight();
+}
+
+function traceSingleChain(startId) {
+  const nodes = new Set([startId]), edges = new Set();
+  const q1 = [startId];
+  while (q1.length) {
+    const c = q1.shift();
+    for (const e of (singleInAdj[c] || [])) { edges.add(e._idx); if (!nodes.has(e.from)) { nodes.add(e.from); q1.push(e.from); } }
+  }
+  const q2 = [startId];
+  while (q2.length) {
+    const c = q2.shift();
+    for (const e of (singleOutAdj[c] || [])) { edges.add(e._idx); if (!nodes.has(e.to)) { nodes.add(e.to); q2.push(e.to); } }
+  }
+  return { nodes, edges };
+}
+
+function updateSingleHighlight() {
+  const ep = epMap[state.currentEpId];
+  if (!ep) return;
+  const focusId = state.singleHoveredId || state.singleSelectedId;
+  if (focusId && singleNodeMap[focusId]) {
+    const ch = traceSingleChain(focusId);
+    const col = (bucketMap[singleNodeMap[focusId].bucket] || {}).color || '#18181B';
+    ep.nodes.forEach(n => {
+      const el = singleCardEls[n.id];
+      el.classList.toggle('selected', n.id === state.singleSelectedId);
+      el.classList.toggle('highlighted', ch.nodes.has(n.id));
+      el.classList.toggle('dimmed', !ch.nodes.has(n.id));
+    });
+    singleEdgeEls.forEach(({ edge, path, labelGroup }) => {
+      const act = ch.edges.has(edge._idx);
+      path.classList.toggle('highlighted', act);
+      path.classList.toggle('dimmed', !act);
+      path.style.stroke = act ? col : '';
+      path.setAttribute('marker-end', act ? 'url(#s-arrow-a)' : 'url(#s-arrow-m)');
+      labelGroup.classList.toggle('visible', act && (edge.from === focusId || edge.to === focusId));
+    });
+    return;
+  }
+
+  let matchSet = null;
+  if (state.singleTimeAnchor) {
+    const t = (ep.time_anchors || []).find(x => x.id === state.singleTimeAnchor);
+    matchSet = new Set(t ? t.node_ids : []);
+  } else if (state.singleFilter !== 'all') {
+    matchSet = new Set(ep.nodes.filter(n => nodeMatchesAtlasFilter(n, state.singleFilter)).map(n => n.id));
+  } else if ((state.searchQuery || '').trim()) {
+    matchSet = new Set(ep.nodes.filter(n => nodeMatchesSearch(n)).map(n => n.id));
+  }
+
+  ep.nodes.forEach(n => {
+    const el = singleCardEls[n.id];
+    el.classList.remove('selected');
+    if (!matchSet) el.classList.remove('dimmed', 'highlighted');
+    else { el.classList.toggle('highlighted', matchSet.has(n.id)); el.classList.toggle('dimmed', !matchSet.has(n.id)); }
+  });
+  singleEdgeEls.forEach(({ edge, path, labelGroup }) => {
+    path.style.stroke = '';
+    path.setAttribute('marker-end', 'url(#s-arrow-m)');
+    labelGroup.classList.remove('visible');
+    if (!matchSet) path.classList.remove('dimmed', 'highlighted');
+    else {
+      const act = matchSet.has(edge.from) && matchSet.has(edge.to);
+      path.classList.toggle('highlighted', act);
+      path.classList.toggle('dimmed', !act);
+    }
+  });
+}
+
+function selectSingleEp(id) {
+  state.currentEpId = id;
+  state.singleTimeAnchor = null;
+  state.singleSelectedId = null;
+  renderSingleView();
+}
+function toggleSingleTime(tid) {
+  state.singleTimeAnchor = state.singleTimeAnchor === tid ? null : tid;
+  renderSingleView();
+}
+
+// ================= 渲染视图 3：跨期聚合账本 =================
+function renderLedger() {
+  document.querySelectorAll('#ledgerTabs .btn-ghost').forEach(b => {
+    b.classList.toggle('active', b.dataset.lt === state.ledgerTab);
+  });
+
+  const allNodes = EPISODES.flatMap(ep => ep.nodes.map(n => ({ ep: ep.episode, node: n })));
+  const inputs = allNodes.filter(x => x.node.type === 'input');
+  const pubInputs = inputs.filter(x => x.node.source_kind === 'public').length;
+  const bets = allNodes.filter(x => x.node.subkind === 'bet');
+  const books = allNodes.filter(x => x.node.subkind === 'books' || x.node.subkind === 'axioms');
+  const cals = allNodes.filter(x => x.node.subkind === 'calibration');
+
+  document.getElementById('kpiRow').innerHTML = `
+    <div class="kpi-card"><div class="kpi-label">覆盖期数</div><div class="kpi-val">${EPISODES.length} 期</div><div class="kpi-sub">#${firstEp.macro_num}–#${lastEp.macro_num} · ${totalHours}h</div></div>
+    <div class="kpi-card"><div class="kpi-label">公开信源占比 (2.2)</div><div class="kpi-val">${Math.round(pubInputs / Math.max(1, inputs.length) * 100)}%</div><div class="kpi-sub">公开 ${pubInputs} / 总信源 ${inputs.length}</div></div>
+    <div class="kpi-card"><div class="kpi-label">拼接与历史对照 (2.3)</div><div class="kpi-val">${allNodes.filter(x => x.node.subkind === 'splice' || x.node.subkind === 'history').length}</div><div class="kpi-sub">跨周期与跨事件锚点</div></div>
+    <div class="kpi-card"><div class="kpi-label">书架与公理切片 (2.6)</div><div class="kpi-val">${books.length}</div><div class="kpi-sub">含【源】明引与【推】公理</div></div>
+    <div class="kpi-card"><div class="kpi-label">可证伪硬押注</div><div class="kpi-val">${bets.length}</div><div class="kpi-sub">另含 ${cals.length} 组边界与自我校准</div></div>
+  `;
+
+  const q = (state.searchQuery || '').trim().toLowerCase();
+  const filterByQ = list => !q ? list : list.filter(({ ep, node }) => `${ep.macro_num} ${node.title} ${node.summary} ${(node.tags || []).join(' ')}`.toLowerCase().includes(q));
+
+  let rows = [], headers = [];
+  if (state.ledgerTab === 'sources') {
+    headers = ['期数 / 日期', '信源类型', '信源与触发事件', '本期用途与摘要', '原话时间戳'];
+    rows = filterByQ(inputs).map(({ ep, node }) => `
+      <tr onclick="openDrawer('${ep.id}','${node.id}')">
+        <td style="white-space:nowrap"><strong>#${ep.macro_num}</strong><br/><span style="color:var(--text-faint);font-size:11px">${ep.published_date}</span></td>
+        <td style="white-space:nowrap">${badgeHtml(node)}</td>
+        <td><strong>${node.title}</strong></td>
+        <td>${node.summary}</td>
+        <td style="white-space:nowrap;color:#1D4ED8;font-family:monospace;font-size:11px">${(node.quotes || []).map(x => `[${x.ts}]`).join(' ')}</td>
+      </tr>
+    `);
+  } else if (state.ledgerTab === 'splice') {
+    headers = ['期数 / 日期', '类型', '拼接对比 / 历史对照', '推演逻辑说明', '标签'];
+    rows = filterByQ(allNodes.filter(x => x.node.subkind === 'splice' || x.node.subkind === 'history')).map(({ ep, node }) => `
+      <tr onclick="openDrawer('${ep.id}','${node.id}')">
+        <td style="white-space:nowrap"><strong>#${ep.macro_num}</strong><br/><span style="color:var(--text-faint);font-size:11px">${ep.published_date}</span></td>
+        <td style="white-space:nowrap">${badgeHtml(node)}</td>
+        <td><strong>${node.title}</strong></td>
+        <td>${node.summary}</td>
+        <td>${(node.tags || []).map(t => `<span class="mini-tag">${t}</span>`).join(' ')}</td>
+      </tr>
+    `);
+  } else if (state.ledgerTab === 'books') {
+    headers = ['期数 / 日期', '来源', '书架 / 人物 / 隐含公理', '完整说明', '关键词'];
+    rows = filterByQ(books).map(({ ep, node }) => `
+      <tr onclick="openDrawer('${ep.id}','${node.id}')">
+        <td style="white-space:nowrap"><strong>#${ep.macro_num}</strong><br/><span style="color:var(--text-faint);font-size:11px">${ep.published_date}</span></td>
+        <td style="white-space:nowrap"><span class="prov-badge ${node.provenance === '推' ? 'prov-inf' : 'prov-src'}">【${node.provenance}】</span></td>
+        <td><strong>${node.title}</strong></td>
+        <td>${node.summary}</td>
+        <td>${(node.tags || []).map(t => `<span class="mini-tag">${t}</span>`).join(' ')}</td>
+      </tr>
+    `);
+  } else if (state.ledgerTab === 'bets') {
+    headers = ['立旗期数', '验证窗口', '押注 / 仓位动作', '具体可证伪指标与判断', '状态'];
+    rows = filterByQ(allNodes.filter(x => x.node.subkind === 'bet' || x.node.subkind === 'action')).map(({ ep, node }) => `
+      <tr onclick="openDrawer('${ep.id}','${node.id}')">
+        <td style="white-space:nowrap"><strong>#${ep.macro_num}</strong><br/><span style="color:var(--text-faint);font-size:11px">${ep.published_date}</span></td>
+        <td style="white-space:nowrap">${node.bet_window || '当期策略'}</td>
+        <td><strong>${node.title}</strong></td>
+        <td>${node.summary}</td>
+        <td style="white-space:nowrap">${node.bet_status || '动作'}</td>
+      </tr>
+    `);
+  } else {
+    headers = ['期数 / 日期', '大桶', '边界 · 盲区 · 自我校准', '详细原话核实', '原话时间戳'];
+    rows = filterByQ(allNodes.filter(x => x.node.subkind === 'calibration' || x.node.bucket === 'noise_filter')).map(({ ep, node }) => `
+      <tr onclick="openDrawer('${ep.id}','${node.id}')">
+        <td style="white-space:nowrap"><strong>#${ep.macro_num}</strong><br/><span style="color:var(--text-faint);font-size:11px">${ep.published_date}</span></td>
+        <td style="white-space:nowrap">${badgeHtml(node)}</td>
+        <td><strong>${node.title}</strong></td>
+        <td>${node.summary}</td>
+        <td style="white-space:nowrap;color:#1D4ED8;font-family:monospace;font-size:11px">${(node.quotes || []).map(x => `[${x.ts}]`).join(' ')}</td>
+      </tr>
+    `);
+  }
+
+  document.getElementById('ledgerPanel').innerHTML = `
+    <table class="ledger-table">
+      <thead><tr>${headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+      <tbody>${rows.join('') || '<tr><td colspan="5" style="text-align:center;color:var(--text-faint);padding:24px">无匹配记录</td></tr>'}</tbody>
+    </table>
+  `;
+}
+
+// ================= 全局右侧原文溯源抽屉 =================
+const drawerEl = document.getElementById('drawer');
+const backdropEl = document.getElementById('drawerBackdrop');
+
+function openDrawer(epId, nodeId) {
+  const ep = epMap[epId];
+  if (!ep) return;
+  const n = ep.nodes.find(x => x.id === nodeId);
+  if (!n) return;
+
+  if (state.view === 'single' && state.currentEpId === epId) {
+    state.singleSelectedId = nodeId;
+    updateSingleHighlight();
+  }
+
+  const b = bucketMap[n.bucket] || { name: '', color: '#64748B' };
+  const provText = n.provenance === '推' ? '【推】跨段逻辑反推（需本人复核）' : '【源】逐字稿原话实证';
+  const provCls = n.provenance === '推' ? 'prov-inf' : 'prov-src';
+
+  document.getElementById('drawerMeta').innerHTML = `
+    <span class="ep-num-pill">宏观漫谈 ${ep.episode.macro_num} · ${ep.episode.published_date}</span>
+    ${badgeHtml(n)}
+    <span class="prov-badge ${provCls}">${provText}</span>
+  `;
+  document.getElementById('drawerTitle').textContent = n.title;
+
+  const nm = Object.fromEntries(ep.nodes.map(x => [x.id, x]));
+  const ups = (ep.edges || []).filter(ed => ed.to === nodeId && nm[ed.from]);
+  const downs = (ep.edges || []).filter(ed => ed.from === nodeId && nm[ed.to]);
+
+  const quotesHtml = (n.quotes || []).map((q, qIdx) => {
+    const sec = parseTsToSec(q.ts);
+    const seekSec = Math.max(0, sec - 2);
+    const audioUrl = ep.episode.audio_url || '';
+    const playBtn = audioUrl
+      ? `<button class="quote-play-btn" data-qidx="${qIdx}" onclick="playQuoteAudio('${epId}','${q.ts}',this)" title="页内流式秒播（提前2秒防切字）">▶ [${q.ts}] 听原声</button>`
+      : `<span class="quote-play-btn" style="cursor:default">[${q.ts}]</span>`;
+    const extLink = audioUrl
+      ? `<a class="quote-ext-link" href="${audioUrl}#t=${seekSec}" target="_blank" rel="noopener" title="在新标签页打开该时间点音频直链">直链 ↗</a>`
+      : '';
+    return `
+      <div class="quote-item" id="qi-${epId}-${nodeId}-${qIdx}" style="border-left-color:${b.color}">
+        <div class="quote-head">${playBtn}${extLink}</div>
+        <div class="quote-text">${q.text}</div>
+      </div>
+    `;
+  }).join('');
+
+  const upHtml = ups.length
+    ? ups.map(ed => `<button class="link-chip" onclick="openDrawer('${epId}','${ed.from}')">← ${nm[ed.from].title} <span style="color:var(--text-faint)">(${ed.label})</span></button>`).join('')
+    : '<span style="font-size:12px;color:var(--text-faint)">起点输入节点</span>';
+
+  const downHtml = downs.length
+    ? downs.map(ed => `<button class="link-chip" onclick="openDrawer('${epId}','${ed.to}')">→ ${nm[ed.to].title} <span style="color:var(--text-faint)">(${ed.label})</span></button>`).join('')
+    : '<span style="font-size:12px;color:var(--text-faint)">终点输出节点</span>';
+
+  const xyzLink = ep.episode.xyz_episode_url
+    ? `<a class="quote-ext-link" href="${ep.episode.xyz_episode_url}" target="_blank" rel="noopener">小宇宙单集 ↗</a>`
+    : '';
+
+  document.getElementById('drawerBody').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span style="font-size:11.5px;color:var(--text-faint)">所属泳道：<strong style="color:${b.color}">${b.name}</strong></span>
+      <div style="display:flex;align-items:center;gap:6px;">
+        ${xyzLink}
+        <button class="open-single-btn" onclick="closeDrawer();jumpToSingle('${epId}')">本期 4 列因果图 ↗</button>
+      </div>
+    </div>
+    <div>
+      <div class="drawer-sec-title">核心逻辑摘要</div>
+      <div class="drawer-summary">${n.summary}</div>
+    </div>
+    <div>
+      <div class="drawer-sec-title">逐字稿原话锚点（${ep.episode.transcript_file}）</div>
+      ${quotesHtml}
+    </div>
+    <div>
+      <div class="drawer-sec-title">本期上游来源</div>
+      <div class="link-chips">${upHtml}</div>
+    </div>
+    <div>
+      <div class="drawer-sec-title">本期下游延伸</div>
+      <div class="link-chips">${downHtml}</div>
+    </div>
+  `;
+
+  drawerEl.classList.add('open');
+  backdropEl.classList.add('open');
+}
+
+function closeDrawer() {
+  state.singleSelectedId = null;
+  drawerEl.classList.remove('open');
+  backdropEl.classList.remove('open');
+  if (state.view === 'single') updateSingleHighlight();
+}
+
+document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+backdropEl.addEventListener('click', closeDrawer);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+
+// 主视图切换
+function switchView(v) {
+  state.view = v;
+  document.querySelectorAll('#mainTabs .view-tab').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+  document.querySelectorAll('.view-section').forEach(s => s.classList.toggle('active', s.id === `view-${v}`));
+  if (v === 'atlas') renderAtlas();
+  if (v === 'single') renderSingleView();
+  if (v === 'ledger') renderLedger();
+}
+
+document.querySelectorAll('#mainTabs .view-tab').forEach(b => b.addEventListener('click', () => switchView(b.dataset.view)));
+document.querySelectorAll('#atlasFilters .btn-ghost').forEach(b => b.addEventListener('click', () => { state.atlasFilter = b.dataset.af; renderAtlas(); }));
+document.querySelectorAll('#singleFilters .btn-ghost').forEach(b => b.addEventListener('click', () => { state.singleFilter = b.dataset.sf; state.singleTimeAnchor = null; renderSingleView(); }));
+document.querySelectorAll('#ledgerTabs .btn-ghost').forEach(b => b.addEventListener('click', () => { state.ledgerTab = b.dataset.lt; renderLedger(); }));
+
+document.getElementById('searchInput').addEventListener('input', e => {
+  state.searchQuery = e.target.value;
+  if (state.view === 'atlas') renderAtlas();
+  if (state.view === 'single') updateSingleHighlight();
+  if (state.view === 'ledger') renderLedger();
+});
+
+document.getElementById('globalResetBtn').addEventListener('click', () => {
+  state.atlasFilter = 'core';
+  state.focusLane = null;
+  state.activeTag = null;
+  state.searchQuery = '';
+  state.singleFilter = 'all';
+  state.singleTimeAnchor = null;
+  document.getElementById('searchInput').value = '';
+  closeDrawer();
+  switchView(state.view);
+});
+
+window.addEventListener('resize', () => {
+  if (state.view === 'single') drawSingleEdges(epMap[state.currentEpId]);
+});
+
+renderAtlas();
+
+// ================= 互联网原声流式秒播引擎 =================
+const audioDockHtml = `
+  <div class="audio-dock" id="audioDock">
+    <div class="audio-dock-top">
+      <span class="audio-dock-title" id="audioDockTitle">原声播放</span>
+      <div class="audio-dock-actions">
+        <button class="audio-mini-btn" id="audioSpeedBtn" onclick="cycleAudioSpeed()">1.25x</button>
+        <a class="audio-mini-btn" id="audioExtBtn" href="#" target="_blank" rel="noopener">新窗口 ↗</a>
+        <button class="audio-mini-btn" onclick="closeAudioDock()">×</button>
+      </div>
+    </div>
+    <audio id="macroAudio" controls preload="metadata"></audio>
+  </div>
+`;
+document.body.insertAdjacentHTML('beforeend', audioDockHtml);
+
+const audioState = { epId: null, speedIdx: 1, speeds: [1.0, 1.25, 1.5, 1.75] };
+
+function parseTsToSec(ts) {
+  const parts = String(ts || '0:0').replace(/[\[\]]/g, '').trim().split(':').map(Number);
+  if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+  if (parts.length === 2) return parts[0] * 60 + parts[1];
+  return Number(parts[0]) || 0;
+}
+
+function playQuoteAudio(epId, ts, btnEl) {
+  const ep = epMap[epId];
+  if (!ep || !ep.episode.audio_url) return;
+  const url = ep.episode.audio_url;
+  const sec = parseTsToSec(ts);
+  const seekSec = Math.max(0, sec - 2);
+
+  const dock = document.getElementById('audioDock');
+  const audio = document.getElementById('macroAudio');
+  const titleEl = document.getElementById('audioDockTitle');
+  const extEl = document.getElementById('audioExtBtn');
+
+  dock.classList.add('open');
+  titleEl.textContent = `宏观漫谈 ${ep.episode.macro_num} · [${ts}] 原声（已提前 2 秒起播）`;
+  extEl.href = `${url}#t=${seekSec}`;
+
+  document.querySelectorAll('.quote-item.playing').forEach(x => x.classList.remove('playing'));
+  if (btnEl) btnEl.closest('.quote-item')?.classList.add('playing');
+
+  const speed = audioState.speeds[audioState.speedIdx];
+  const doSeekAndPlay = () => {
+    try { audio.currentTime = seekSec; } catch (_) {}
+    audio.playbackRate = speed;
+    audio.play().catch(() => {});
+  };
+
+  if (audioState.epId !== epId || audio.src !== url) {
+    audioState.epId = epId;
+    audio.src = url;
+    audio.addEventListener('loadedmetadata', doSeekAndPlay, { once: true });
+    audio.load();
+  } else if (audio.readyState >= 1) {
+    doSeekAndPlay();
+  } else {
+    audio.addEventListener('loadedmetadata', doSeekAndPlay, { once: true });
+  }
+}
+
+function cycleAudioSpeed() {
+  audioState.speedIdx = (audioState.speedIdx + 1) % audioState.speeds.length;
+  const spd = audioState.speeds[audioState.speedIdx];
+  document.getElementById('audioSpeedBtn').textContent = `${spd}x`;
+  const audio = document.getElementById('macroAudio');
+  if (audio) audio.playbackRate = spd;
+}
+
+function closeAudioDock() {
+  const audio = document.getElementById('macroAudio');
+  if (audio) audio.pause();
+  document.getElementById('audioDock').classList.remove('open');
+  document.querySelectorAll('.quote-item.playing').forEach(x => x.classList.remove('playing'));
+}
+</script>
+</body>
+</html>
