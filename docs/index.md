@@ -127,14 +127,6 @@ head:
   <h4 class="article-title">Flask + TensorFlow AI 服务实战</h4>
   <p class="article-summary">基于人脸识别项目，讲解如何用 Flask 构建高性能的 AI 推理服务，涵盖模型预加载、API 设计等核心实践。</p>
 </a>
-<a href="./flask/factory-blueprint" class="article-card">
-  <h4 class="article-title">应用工厂与蓝图模块化</h4>
-  <p class="article-summary">Flask 应用工厂模式和蓝图的最佳实践，解决测试困难、配置固定、循环导入等问题。</p>
-</a>
-<a href="./flask/blog-architecture" class="article-card">
-  <h4 class="article-title">Flask 博客系统架构设计</h4>
-  <p class="article-summary">讲解完整 Flask 博客系统的架构设计，包含管理员、分类、文章、评论的数据模型设计。</p>
-</a>
 
 
 

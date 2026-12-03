@@ -38,8 +38,6 @@
 ### 全栈与项目管理
 - [从项目困境到 PMP 认证：一个技术人的自我突破](https://leaf.name/growth/pmp-learning-journey.html): 项目管理体系学习与 AI 辅助方法论复盘。
 - [Flask + TensorFlow AI 服务实战](https://leaf.name/flask/ai-service.html): Flask 高性能 AI 推理服务设计。
-- [应用工厂与蓝图模块化](https://leaf.name/flask/factory-blueprint.html): Flask 工程模块化实践。
-- [Flask 博客系统架构设计](https://leaf.name/flask/blog-architecture.html): 数据模型与完整架构设计。
 
 ## 站点说明
 - 本站为个人非经营性技术与研究笔记网站，所有内容均代表作者个人观点与公开资料整理，不构成任何投资或专业建议。

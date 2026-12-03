@@ -15,8 +15,9 @@ async function generateFeed(config) {
   })
 
   const posts = await createContentLoader('**/*.md', { excerpt: true }).load()
+  const hiddenUrls = new Set(['/flask/factory-blueprint.html', '/flask/blog-architecture.html'])
   const articles = posts
-    .filter(p => p.url !== '/' && !p.url.endsWith('/contact.html') && !p.url.endsWith('/about.html'))
+    .filter(p => p.url !== '/' && !p.url.endsWith('/contact.html') && !p.url.endsWith('/about.html') && !hiddenUrls.has(p.url))
     .sort((a, b) => (b.frontmatter?.date || 0) - (a.frontmatter?.date || 0))
 
   for (const post of articles) {
@@ -37,6 +38,11 @@ export default defineConfig({
   title: 'Mao Ya',
   description: '3D可视化工程师 & 全栈开发者 & PMP项目经理',
   lang: 'zh-CN',
+
+  srcExclude: [
+    'flask/factory-blueprint.md',
+    'flask/blog-architecture.md'
+  ],
 
   sitemap: {
     hostname: 'https://leaf.name'

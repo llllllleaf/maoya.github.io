@@ -8,13 +8,6 @@ description: Flask 全栈开发系列，从博客系统架构到 AI 推理服务
 
 ## 系列文章
 
-### Web 应用开发
-
-| 文章 | 内容 |
-|------|------|
-| [Flask博客系统架构设计](./blog-architecture) | 项目结构、数据模型、功能模块 |
-| [应用工厂与蓝图模块化](./factory-blueprint) | 工厂模式、蓝图、扩展管理 |
-
 ### AI 服务开发
 
 | 文章 | 内容 |
@@ -84,6 +77,4 @@ Flask-api/
 
 ## 学习路径
 
-1. **入门**：[博客架构设计](./blog-architecture) → 理解 Flask 项目组织
-2. **进阶**：[蓝图模块化](./factory-blueprint) → 掌握工厂模式和蓝图
-3. **实战**：[AI服务实战](./ai-service) → 构建高性能 AI 推理服务
+1. **实战**：[AI服务实战](./ai-service) → 构建高性能 AI 推理服务
